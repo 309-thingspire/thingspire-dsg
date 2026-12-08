@@ -97,8 +97,9 @@ up to 0.1.1 ship without the directive; with those, import the
 components from your own client components.
 
 **Theme tokens in older versions:** versions up to 0.1.2 don't ship
-`theme-tokens.css`. With those, download it as described in §5 for the
-CLI and import your copy instead.
+`theme-tokens.css`. With those, download your own copy and import it
+instead:
+`curl -o styles/theme-tokens.css https://thingspire-dsg.vercel.app/r/theme-tokens.css`.
 
 ### Option B — CLI copy-paste
 
@@ -142,9 +143,13 @@ After step 1 you'll have a `design-library.json` at the project root:
 {
   "registry": "https://thingspire-dsg.vercel.app/r",
   "componentsDir": "components",
-  "tokensCss": "styles/tokens.css"
+  "stylesDir": "styles"
 }
 ```
+
+and the two CSS files the components need, `styles/theme-tokens.css`
+and `styles/reset.css` (see §5). If you skip `init`, the first `add`
+installs them.
 
 After step 2 each component lands at `components/<slug>/<slug>.tsx`
 along with its types, preview, and docs files.
@@ -162,8 +167,7 @@ of them: the Light values on `:root` and the Dark values under
 // npm package
 import '@309-thingspire/dsg/theme-tokens.css'
 
-// CLI copy — the CLI doesn't install it, so download it once:
-//   curl -o styles/theme-tokens.css https://thingspire-dsg.vercel.app/r/theme-tokens.css
+// CLI copy — `init` (or your first `add`) installs it to styles/
 import '@/styles/theme-tokens.css'
 ```
 
@@ -171,9 +175,15 @@ Without it the components still render, but only in light: each
 variable carries its Light value as a fallback. You need the file for
 dark mode and for overriding tokens per product (see §9).
 
+The CLI installs the CSS into `stylesDir` from `design-library.json`
+(default `styles`). It leaves files that already exist alone, so your
+copies survive later `add` runs; pass `--overwrite` to replace them
+with the registry versions.
+
 `tokens.css` (`@309-thingspire/dsg/tokens.css`, `/r/tokens.css`) is an
 older set of CSS variables (`--bg`, `--border`, `--accent`, …). The
-components don't read it, so import it only if your own CSS does.
+components don't read it and the CLI doesn't install it, so import it
+only if your own CSS does.
 
 ### Base reset
 
@@ -185,8 +195,7 @@ showcase site uses. Import `reset.css` once, before your own styles:
 // npm package
 import '@309-thingspire/dsg/reset.css'
 
-// CLI copy — download it next to theme-tokens.css:
-//   curl -o styles/reset.css https://thingspire-dsg.vercel.app/r/reset.css
+// CLI copy — installed next to theme-tokens.css
 import '@/styles/reset.css'
 ```
 
@@ -400,8 +409,8 @@ npx @309-thingspire/ui <command> [options]
 
 | Command | What it does |
 | --- | --- |
-| `init` | Create `design-library.json` in the cwd |
-| `add <slug…>` | Fetch component(s) from the registry into your project |
+| `init` | Create `design-library.json` in the cwd and install `theme-tokens.css` + `reset.css` into `stylesDir` |
+| `add <slug…>` | Fetch component(s) from the registry into your project. Installs `theme-tokens.css` + `reset.css` first if they're missing |
 | `list` | Print every available slug + label, grouped by category |
 | `search <query…>` | Find icons by name (Figma slug or `Icon*` form). Multiple terms narrow the result. |
 | `help` | Show command help |
@@ -409,7 +418,7 @@ npx @309-thingspire/ui <command> [options]
 | Flag | Effect |
 | --- | --- |
 | `--registry <url>` | Override the registry URL for this invocation |
-| `--overwrite` | Replace existing local files (default: skip on conflict) |
+| `--overwrite` | Replace existing local files, the CSS included (default: skip on conflict) |
 
 | Env var | Effect |
 | --- | --- |
@@ -456,6 +465,10 @@ whole tree-shakable library in your project at once.
 npx @309-thingspire/ui add button --overwrite
 ```
 
+`--overwrite` also replaces `styles/theme-tokens.css` and
+`styles/reset.css` with the registry versions, so keep your own token
+overrides in a separate stylesheet rather than editing those files.
+
 Because the components are plain source in your repo after
 installation, you can also:
 
@@ -486,13 +499,13 @@ your-project/
 │       ├── index.ts
 │       ├── types.ts
 │       └── icon-<kebab>.tsx × 2,278
-└── styles/
-    ├── theme-tokens.css              # downloaded once, see §5
-    └── reset.css                     # downloaded once, see §5
+└── styles/                           # stylesDir, installed by init / add
+    ├── theme-tokens.css
+    └── reset.css
 ```
 
 You can move folders around (e.g. into `src/components/`); just
-update `componentsDir` / `tokensCss` in `design-library.json` to
+update `componentsDir` / `stylesDir` in `design-library.json` to
 match your new layout, and the CLI will install there next time.
 
 ---

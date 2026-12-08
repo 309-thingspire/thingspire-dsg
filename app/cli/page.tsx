@@ -72,7 +72,9 @@ export default function CliPage() {
                 <td><code>init</code></td>
                 <td>
                   Create a <code>design-library.json</code> at the cwd with
-                  registry URL, components dir, and tokens path.
+                  registry URL, components dir, and styles dir, then install{' '}
+                  <code>theme-tokens.css</code> and <code>reset.css</code> into
+                  the styles dir.
                 </td>
               </tr>
               <tr>
@@ -81,7 +83,8 @@ export default function CliPage() {
                   Fetch one or more components from the registry into
                   <code style={{ marginInline: 4 }}>componentsDir</code>. On
                   conflict, existing files are skipped unless{' '}
-                  <code>--overwrite</code> is passed.
+                  <code>--overwrite</code> is passed. Also installs the CSS
+                  files if they&rsquo;re missing.
                 </td>
               </tr>
               <tr>
@@ -122,8 +125,8 @@ export default function CliPage() {
               <tr>
                 <td><code>--overwrite</code></td>
                 <td>
-                  Replace existing local files when running <code>add</code>{' '}
-                  (default: skip on conflict).
+                  Replace existing local files, the CSS included, when running{' '}
+                  <code>init</code> or <code>add</code> (default: skip on conflict).
                 </td>
               </tr>
               <tr>
@@ -150,7 +153,7 @@ export default function CliPage() {
           code={`{
   "registry": "https://thingspire-dsg.vercel.app/r",
   "componentsDir": "components",
-  "tokensCss": "styles/tokens.css"
+  "stylesDir": "styles"
 }`}
         />
       </section>
