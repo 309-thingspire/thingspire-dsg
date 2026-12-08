@@ -254,6 +254,7 @@ input, select, textarea {
 .hero p {
   font-size: 16px;
   color: hsl(var(--muted-foreground));
+  word-break: keep-all;
   max-width: 580px;
   margin: 0 0 28px;
 }
@@ -275,6 +276,19 @@ input, select, textarea {
   color: hsl(var(--muted-foreground));
 }
 .hero__cli code { color: hsl(var(--foreground)); }
+/* Shrinks to the longest command; both rows take that width. */
+.hero__cli-list {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.hero__cli-list code { flex: 1; }
+.hero__cli-label {
+  min-width: 28px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
 .hero__stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -326,6 +340,16 @@ input, select, textarea {
   font-size: 13px;
   color: hsl(var(--muted-foreground));
   margin: 0 0 12px;
+}
+.quickstart__note {
+  font-size: 13px;
+  color: hsl(var(--muted-foreground));
+  margin: 16px 0 0;
+}
+.quickstart__note a {
+  color: hsl(var(--foreground));
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 /* ==========================================================================
