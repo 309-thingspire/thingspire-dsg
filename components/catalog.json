@@ -11,7 +11,7 @@
     { "slug": "cell-item", "folder": "CellItem", "label": "Cell Item", "description": "Single sidebar navigation row with state, active, and indent variants." },
     { "slug": "checkbox", "folder": "Checkbox", "label": "Checkbox", "description": "Two- or three-state checkable input." },
     { "slug": "checkbox-label", "folder": "CheckboxLabel", "label": "CheckboxLabel", "description": "Checkbox composed with a text label." },
-    { "slug": "chip", "folder": "Chip", "label": "Chip", "description": "Selectable filter / tag chip (default, file icon, avatar); 3 sizes, rounded or pill, close icon when selected." },
+    { "slug": "chip", "folder": "Chip", "label": "Chip", "description": "Selectable filter / tag chip (default, file icon, avatar); 3 sizes, rounded or pill, close icon when selected, or a separate dismiss button." },
     { "slug": "icons", "folder": "IconLibrary", "label": "Icons", "description": "Tree-shakable React icon set (2,278 icons, line + fill variants)." },
     { "slug": "info-card", "folder": "InfoCard", "label": "Info Card", "description": "Sidebar bottom announcement / upgrade card (lg warning, sm trial+progress)." },
     { "slug": "input", "folder": "Input", "label": "Input", "description": "Single-line text input field." },
