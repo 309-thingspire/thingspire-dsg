@@ -80,8 +80,8 @@ Single Source of Truth:
 - `shadows.focusRing.lightDestructive.css`
 
 ### Reused Component Token Usage
-- Multi-select dropdown row의 체크 UI는 `Checkbox` 컴포넌트를 재사용합니다.
-- `Checkbox` 내부의 토큰(`background`, `border`, `focusRing`)도 동일하게 적용됩니다.
+- Multi-select dropdown row의 체크 UI는 `Checkbox`(size `sm`)와 같은 모양으로 그립니다. 토큰도 같습니다: `background.checkbox.default/checked`, `border.action.normal`, `text.button.primary`.
+- row 자체가 `role="option"` 버튼이므로 체크 UI는 `Checkbox` 컴포넌트(버튼)를 넣지 않고 `aria-hidden` 장식 요소로 렌더링합니다. 버튼 안에 버튼을 넣으면 HTML 규칙 위반이고 hydration 오류가 납니다. 선택 상태는 option의 `aria-selected`로 전달됩니다.
 
 ## Variants
 - `size`: `md | sm`
