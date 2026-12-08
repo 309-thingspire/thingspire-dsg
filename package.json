@@ -1,6 +1,6 @@
 {
   "name": "@309-thingspire/dsg",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Thingspire design library — 49 React components + 2,278 tree-shakable icons + design tokens.",
   "type": "module",
   "sideEffects": [
