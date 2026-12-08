@@ -38,7 +38,7 @@
     { "slug": "feature-card", "folder": "FeatureCard", "label": "Feature Card", "description": "Marketing card highlighting a feature." },
     { "slug": "link-button", "folder": "LinkButton", "label": "Link Button", "description": "Text link action with lead / tail icons and an optional count badge (default / destructive / brand, md / sm); a button when there is no href." },
     { "slug": "middle", "folder": "Middle", "label": "Middle", "description": "Sidebar middle region: caption-headed cell groups (1-4 blocks)." },
-    { "slug": "notification", "folder": "Notification", "label": "Notification", "description": "Inline notification card (400 wide): info / warning / destructive / success; md adds description + actions, sm is title only." },
+    { "slug": "notification", "folder": "Notification", "label": "Notification", "description": "Inline notification card (400 wide, or full width without shadow): info / warning / destructive / success; md adds description + actions, sm is title only." },
     { "slug": "pagination", "folder": "Pagination", "label": "Pagination", "description": "Page navigation controls." },
     { "slug": "quantity-stepper", "folder": "QuantityStepper", "label": "Quantity Stepper", "description": "Increment/decrement numeric input." },
     { "slug": "search-input", "folder": "SearchInput", "label": "Search Input", "description": "Input with a search icon affordance." },

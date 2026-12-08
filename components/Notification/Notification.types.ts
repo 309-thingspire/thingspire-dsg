@@ -9,8 +9,17 @@ export type NotificationStatus = (typeof NOTIFICATION_STATUS_OPTIONS)[number];
 export interface NotificationProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
   size?: NotificationSize;
   status?: NotificationStatus;
-  title?: string;
-  description?: string;
+  /** Text, or inline content such as a tooltip trigger or a few line spans. */
+  title?: ReactNode;
+  /** Rendered in `md` only. Text, or inline content. */
+  description?: ReactNode;
+  /**
+   * `true` (default) is the Figma card: 400px wide with the tooltip shadow, for a notification that floats over the page.
+   * `false` drops the shadow and fills the container's width, for a notice placed inside a page or panel.
+   */
+  floating?: boolean;
+  /** Keep the title on one line with an ellipsis. Defaults to `true` for `sm` and `false` for `md`. */
+  truncateTitle?: boolean;
   showLeadIcon?: boolean;
   showTailIcon?: boolean;
   showActions?: boolean;

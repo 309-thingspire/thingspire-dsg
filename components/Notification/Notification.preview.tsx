@@ -26,6 +26,7 @@ export default function NotificationPreviewPage() {
   const [showTailIcon, setShowTailIcon] = useState(true);
   const [showActions, setShowActions] = useState(true);
   const [dismissible, setDismissible] = useState(true);
+  const [floating, setFloating] = useState(true);
   const [visible, setVisible] = useState(true);
 
   return (
@@ -201,6 +202,25 @@ export default function NotificationPreviewPage() {
               backgroundColor: colors.semantic.theme.background.input.normal,
             }}
           >
+            <span>Floating (shadow, 400px)</span>
+            <input type="checkbox" checked={showActions} onChange={(event) => setShowActions(event.target.checked)} />
+          </label>
+
+          <label
+            style={{
+              minHeight: spacing.scale['40'],
+              borderStyle: 'solid',
+              borderWidth: border.width['1'],
+              borderColor: colors.semantic.theme.border.base.neutral,
+              borderRadius: radius.scale.md,
+              paddingInline: spacing.scale['12'],
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: spacing.scale['8'],
+              backgroundColor: colors.semantic.theme.background.input.normal,
+            }}
+          >
             <span>Dismissible</span>
             <input
               type="checkbox"
@@ -239,6 +259,7 @@ export default function NotificationPreviewPage() {
                 showLeadIcon={showLeadIcon}
                 showTailIcon={showTailIcon}
                 showActions={showActions}
+                floating={floating}
                 primaryActionLabel={primaryActionLabel}
                 secondaryActionLabel={secondaryActionLabel}
                 onDismiss={dismissible ? () => setVisible(false) : undefined}
