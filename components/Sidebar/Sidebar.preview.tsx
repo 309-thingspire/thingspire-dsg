@@ -61,12 +61,15 @@ export default function SidebarPreviewPage() {
             justifyContent: 'center',
           }}
         >
-          <Sidebar
-            fill={fill}
-            showTop={showTop}
-            showMiddle={showMiddle}
-            showBottom={showBottom}
-          />
+          {/* data-preview-fit: the docs site zooms the 280px instance down when the panel is narrower. */}
+          <figure data-preview-fit style={{ margin: spacing.scale['0'], minWidth: spacing.scale['0'] }}>
+            <Sidebar
+              fill={fill}
+              showTop={showTop}
+              showMiddle={showMiddle}
+              showBottom={showBottom}
+            />
+          </figure>
         </section>
 
         <section style={{ display: 'grid', gap: spacing.scale['12'] }}>
@@ -83,13 +86,32 @@ export default function SidebarPreviewPage() {
               justifyContent: 'center',
             }}
           >
-            <div style={{ display: 'grid', gap: spacing.scale['8'] }}>
+            {/* minWidth 0 lets each column shrink below 280px so the instance inside can be zoomed. */}
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'minmax(0, 1fr)',
+                gap: spacing.scale['8'],
+                minWidth: spacing.scale['0'],
+              }}
+            >
               <span style={{ color: colors.primitive.palette.gray['9a'] }}>fill=true</span>
-              <Sidebar fill={true} />
+              <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
+                <Sidebar fill={true} />
+              </figure>
             </div>
-            <div style={{ display: 'grid', gap: spacing.scale['8'] }}>
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'minmax(0, 1fr)',
+                gap: spacing.scale['8'],
+                minWidth: spacing.scale['0'],
+              }}
+            >
               <span style={{ color: colors.primitive.palette.gray['9a'] }}>fill=false</span>
-              <Sidebar fill={false} />
+              <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
+                <Sidebar fill={false} />
+              </figure>
             </div>
           </div>
         </section>

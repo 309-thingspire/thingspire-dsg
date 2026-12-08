@@ -79,7 +79,7 @@ export default function CheckboxPreviewPage() {
             backgroundColor: palette.gray['1'],
             padding: spacing.scale['16'],
             display: 'grid',
-            gridTemplateColumns: `repeat(auto-fit, minmax(${spacing.scale['224']}px, 1fr))`,
+            gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${spacing.scale['224']}px), 1fr))`,
             gap: spacing.scale['12'],
           }}
         >
@@ -242,7 +242,10 @@ export default function CheckboxPreviewPage() {
 
           <div style={{ display: 'grid', gap: spacing.scale['16'] }}>
             {SIZES.map((sizeItem) => (
-              <div key={sizeItem} style={{ display: 'grid', gap: spacing.scale['8'] }}>
+              <div
+                key={sizeItem}
+                style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['8'] }}
+              >
                 <span
                   style={{
                     color: textBase.staticDarkSecondary,
@@ -262,7 +265,8 @@ export default function CheckboxPreviewPage() {
                     style={{
                       display: 'grid',
                       gap: spacing.scale['8'],
-                      gridTemplateColumns: `repeat(${STATES.length}, minmax(${spacing.scale['40']}px, auto))`,
+                      // auto-fit: the state cells share the row width and wrap once 40px cells no longer fit.
+                      gridTemplateColumns: `repeat(auto-fit, minmax(${spacing.scale['40']}px, 1fr))`,
                       alignItems: 'center',
                     }}
                   >

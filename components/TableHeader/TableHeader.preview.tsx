@@ -85,7 +85,7 @@ export default function TableHeaderPreviewPage() {
             backgroundColor: palette.gray['1'],
             padding: spacing.scale['16'],
             display: 'grid',
-            gridTemplateColumns: `repeat(auto-fit, minmax(${spacing.scale['224']}px, 1fr))`,
+            gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${spacing.scale['224']}px), 1fr))`,
             gap: spacing.scale['12'],
           }}
         >
@@ -248,16 +248,20 @@ export default function TableHeaderPreviewPage() {
             Selected Variant
           </h2>
 
-          <TableHeader
-            direction={direction}
-            disabled={disabled}
-            title={title}
-            showCheckbox={showCheckbox}
-            checkboxChecked={checkboxChecked}
-            showSortIcon={showSortIcon}
-            onCheckboxCheckedChange={setCheckboxChecked}
-            onSortClick={() => undefined}
-          />
+          {/* data-preview-fit: zoomed down when the panel is narrower. justifySelf stretch overrides the
+              section's justifyItems start, which would size the figure to its content and stop it shrinking. */}
+          <figure data-preview-fit style={{ margin: spacing.scale['0'], justifySelf: 'stretch' }}>
+            <TableHeader
+              direction={direction}
+              disabled={disabled}
+              title={title}
+              showCheckbox={showCheckbox}
+              checkboxChecked={checkboxChecked}
+              showSortIcon={showSortIcon}
+              onCheckboxCheckedChange={setCheckboxChecked}
+              onSortClick={() => undefined}
+            />
+          </figure>
         </section>
 
         <section
@@ -283,20 +287,22 @@ export default function TableHeaderPreviewPage() {
 
           <div style={{ display: 'grid', gap: spacing.scale['12'] }}>
             {DIRECTIONS.map((item) => (
-              <div key={item} style={{ display: 'grid', gap: spacing.scale['4'] }}>
+              <div key={item} style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['4'] }}>
                 <span style={{ ...toTypography(typography.scale.captionM.medium), color: textBase.staticDarkSecondary }}>
                   {toTitle(item)}
                 </span>
-                <TableHeader
-                  direction={item}
-                  disabled={disabled}
-                  title={title}
-                  showCheckbox={showCheckbox}
-                  checkboxChecked={checkboxChecked}
-                  showSortIcon={showSortIcon}
-                  onCheckboxCheckedChange={setCheckboxChecked}
-                  onSortClick={() => undefined}
-                />
+                <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
+                  <TableHeader
+                    direction={item}
+                    disabled={disabled}
+                    title={title}
+                    showCheckbox={showCheckbox}
+                    checkboxChecked={checkboxChecked}
+                    showSortIcon={showSortIcon}
+                    onCheckboxCheckedChange={setCheckboxChecked}
+                    onSortClick={() => undefined}
+                  />
+                </figure>
               </div>
             ))}
           </div>

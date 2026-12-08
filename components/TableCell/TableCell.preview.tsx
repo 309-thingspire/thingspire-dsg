@@ -144,7 +144,7 @@ export default function TableCellPreviewPage() {
             backgroundColor: palette.gray['1'],
             padding: spacing.scale['16'],
             display: 'grid',
-            gridTemplateColumns: `repeat(auto-fit, minmax(${spacing.scale['224']}px, 1fr))`,
+            gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${spacing.scale['224']}px), 1fr))`,
             gap: spacing.scale['12'],
           }}
         >
@@ -476,23 +476,27 @@ export default function TableCellPreviewPage() {
             Selected Variant
           </h2>
 
-          <TableCell
-            type={type}
-            size={size}
-            direction={direction}
-            disabled={disabled}
-            showLeadIcon={showLeadIcon}
-            showAvatar={showAvatar}
-            showTailButton={showTailButton}
-            showCaption={showCaption}
-            checked={checked}
-            radioChecked={radioChecked}
-            toggleChecked={toggleChecked}
-            progressValue={progressValue}
-            onCheckedChange={setChecked}
-            onRadioCheckedChange={setRadioChecked}
-            onToggleCheckedChange={setToggleChecked}
-          />
+          {/* data-preview-fit: zoomed down when the panel is narrower. justifySelf stretch overrides the
+              section's justifyItems start, which would size the figure to its content and stop it shrinking. */}
+          <figure data-preview-fit style={{ margin: spacing.scale['0'], justifySelf: 'stretch' }}>
+            <TableCell
+              type={type}
+              size={size}
+              direction={direction}
+              disabled={disabled}
+              showLeadIcon={showLeadIcon}
+              showAvatar={showAvatar}
+              showTailButton={showTailButton}
+              showCaption={showCaption}
+              checked={checked}
+              radioChecked={radioChecked}
+              toggleChecked={toggleChecked}
+              progressValue={progressValue}
+              onCheckedChange={setChecked}
+              onRadioCheckedChange={setRadioChecked}
+              onToggleCheckedChange={setToggleChecked}
+            />
+          </figure>
         </section>
 
         <section
@@ -527,29 +531,32 @@ export default function TableCellPreviewPage() {
                 key={item}
                 style={{
                   display: 'grid',
+                  gridTemplateColumns: 'minmax(0, 1fr)',
                   gap: spacing.scale['4'],
                 }}
               >
                 <span style={{ ...toTypography(typography.scale.captionM.medium), color: textBase.staticDarkSecondary }}>
                   {toTitle(item)}
                 </span>
-                <TableCell
-                  type={type}
-                  size={size}
-                  direction={item}
-                  disabled={disabled}
-                  showLeadIcon={showLeadIcon}
-                  showAvatar={showAvatar}
-                  showTailButton={showTailButton}
-                  showCaption={showCaption}
-                  checked={checked}
-                  radioChecked={radioChecked}
-                  toggleChecked={toggleChecked}
-                  progressValue={progressValue}
-                  onCheckedChange={setChecked}
-                  onRadioCheckedChange={setRadioChecked}
-                  onToggleCheckedChange={setToggleChecked}
-                />
+                <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
+                  <TableCell
+                    type={type}
+                    size={size}
+                    direction={item}
+                    disabled={disabled}
+                    showLeadIcon={showLeadIcon}
+                    showAvatar={showAvatar}
+                    showTailButton={showTailButton}
+                    showCaption={showCaption}
+                    checked={checked}
+                    radioChecked={radioChecked}
+                    toggleChecked={toggleChecked}
+                    progressValue={progressValue}
+                    onCheckedChange={setChecked}
+                    onRadioCheckedChange={setRadioChecked}
+                    onToggleCheckedChange={setToggleChecked}
+                  />
+                </figure>
               </div>
             ))}
           </div>

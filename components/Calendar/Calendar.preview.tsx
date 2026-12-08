@@ -116,7 +116,7 @@ export default function CalendarPreviewPage() {
             backgroundColor: palette.gray['1'],
             padding: spacing.scale['16'],
             display: 'grid',
-            gridTemplateColumns: `repeat(auto-fit, minmax(${spacing.scale['224']}px, 1fr))`,
+            gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${spacing.scale['224']}px), 1fr))`,
             gap: spacing.scale['12'],
           }}
         >
@@ -287,18 +287,21 @@ export default function CalendarPreviewPage() {
             Active Selection
           </h2>
 
-          <Calendar
-            type={type}
-            month={month}
-            year={year}
-            currentDate={currentDate}
-            showTimeSelection={showTimeSelection}
-            selectedDate={selectedDate}
-            selectedRange={selectedRange}
-            disabledDate={disabledDate}
-            onSelectDate={setSelectedDate}
-            onSelectRange={setSelectedRange}
-          />
+          {/* data-preview-fit: the docs site zooms the 284px calendar down when the panel is narrower. */}
+          <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
+            <Calendar
+              type={type}
+              month={month}
+              year={year}
+              currentDate={currentDate}
+              showTimeSelection={showTimeSelection}
+              selectedDate={selectedDate}
+              selectedRange={selectedRange}
+              disabledDate={disabledDate}
+              onSelectDate={setSelectedDate}
+              onSelectRange={setSelectedRange}
+            />
+          </figure>
         </section>
 
         <section
@@ -326,26 +329,30 @@ export default function CalendarPreviewPage() {
             Variant Matrix
           </h2>
 
-          <div style={{ display: 'grid', gap: spacing.scale['16'] }}>
-            <Calendar
-              type="date"
-              month={1}
-              year={2024}
-              currentDate={createDate(2024, 1, 1)}
-              showTimeSelection
-              selectedDate={createDate(2024, 1, 2)}
-            />
-            <Calendar
-              type="dateRange"
-              month={1}
-              year={2024}
-              currentDate={createDate(2024, 1, 1)}
-              showTimeSelection
-              selectedRange={{
-                start: createDate(2024, 1, 2),
-                end: createDate(2024, 1, 7),
-              }}
-            />
+          <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['16'] }}>
+            <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
+              <Calendar
+                type="date"
+                month={1}
+                year={2024}
+                currentDate={createDate(2024, 1, 1)}
+                showTimeSelection
+                selectedDate={createDate(2024, 1, 2)}
+              />
+            </figure>
+            <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
+              <Calendar
+                type="dateRange"
+                month={1}
+                year={2024}
+                currentDate={createDate(2024, 1, 1)}
+                showTimeSelection
+                selectedRange={{
+                  start: createDate(2024, 1, 2),
+                  end: createDate(2024, 1, 7),
+                }}
+              />
+            </figure>
           </div>
         </section>
       </section>

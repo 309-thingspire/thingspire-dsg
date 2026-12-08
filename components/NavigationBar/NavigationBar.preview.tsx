@@ -114,7 +114,7 @@ export default function NavigationBarPreviewPage() {
             backgroundColor: colors.primitive.palette.gray['1'],
             padding: spacing.scale['16'],
             display: 'grid',
-            gridTemplateColumns: `repeat(auto-fit, minmax(${spacing.scale['224']}px, 1fr))`,
+            gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${spacing.scale['224']}px), 1fr))`,
             gap: spacing.scale['12'],
           }}
         >
@@ -261,7 +261,8 @@ export default function NavigationBarPreviewPage() {
             Selected Variant
           </h2>
 
-          <div style={{ overflowX: 'auto' }}>
+          {/* data-preview-fit: the docs site zooms the bar down to the panel width. */}
+          <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
             <NavigationBar
               type={type}
               width={width}
@@ -278,7 +279,7 @@ export default function NavigationBarPreviewPage() {
               }}
               onCtaClick={() => setLastAction('CTA: try-for-free')}
             />
-          </div>
+          </figure>
 
           <p
             style={{
@@ -340,7 +341,7 @@ export default function NavigationBarPreviewPage() {
               >
                 Type {variant}
               </span>
-              <div style={{ overflowX: 'auto' }}>
+              <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
                 <NavigationBar
                   type={variant}
                   width={spacing.scale['1024']}
@@ -357,7 +358,7 @@ export default function NavigationBarPreviewPage() {
                   }}
                   onCtaClick={() => setLastAction('CTA: try-for-free')}
                 />
-              </div>
+              </figure>
             </div>
           ))}
         </section>

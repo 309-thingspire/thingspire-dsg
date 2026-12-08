@@ -124,7 +124,7 @@ export default function FeatureCardPreviewPage() {
             backgroundColor: palette.gray['1'],
             padding: spacing.scale['16'],
             display: 'grid',
-            gridTemplateColumns: `repeat(auto-fit, minmax(${spacing.scale['224']}px, 1fr))`,
+            gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${spacing.scale['224']}px), 1fr))`,
             gap: spacing.scale['12'],
           }}
         >
@@ -265,14 +265,17 @@ export default function FeatureCardPreviewPage() {
             Active Selection
           </h2>
 
-          <FeatureCard
-            type={type}
-            alignment={alignment}
-            showBadge={showBadge}
-            showActions={showActions}
-            imageSlot={imageSlot}
-            customSlot={type === 'custom' ? <PreviewCustomSlot /> : undefined}
-          />
+          {/* data-preview-fit: the docs site zooms the card down when the panel is narrower. */}
+          <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
+            <FeatureCard
+              type={type}
+              alignment={alignment}
+              showBadge={showBadge}
+              showActions={showActions}
+              imageSlot={imageSlot}
+              customSlot={type === 'custom' ? <PreviewCustomSlot /> : undefined}
+            />
+          </figure>
         </section>
 
         <section
@@ -302,7 +305,10 @@ export default function FeatureCardPreviewPage() {
 
           <div style={{ display: 'grid', gap: spacing.scale['24'] }}>
             {TYPES.map((typeItem) => (
-              <div key={typeItem} style={{ display: 'grid', gap: spacing.scale['12'] }}>
+              <div
+                key={typeItem}
+                style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['12'] }}
+              >
                 <span
                   style={{
                     color: textTokens.staticDarkSecondary,
@@ -317,16 +323,18 @@ export default function FeatureCardPreviewPage() {
                 </span>
 
                 {typeItem === 'custom' ? (
-                  <FeatureCard type="custom" customSlot={<PreviewCustomSlot />} />
+                  <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
+                    <FeatureCard type="custom" customSlot={<PreviewCustomSlot />} />
+                  </figure>
                 ) : (
                   ALIGNMENTS.map((alignmentItem) => (
-                    <FeatureCard
+                    <figure
                       key={`${typeItem}-${alignmentItem}`}
-                      type={typeItem}
-                      alignment={alignmentItem}
-                      showBadge
-                      showActions
-                    />
+                      data-preview-fit
+                      style={{ margin: spacing.scale['0'] }}
+                    >
+                      <FeatureCard type={typeItem} alignment={alignmentItem} showBadge showActions />
+                    </figure>
                   ))
                 )}
               </div>

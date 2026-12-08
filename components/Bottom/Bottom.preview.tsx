@@ -59,7 +59,10 @@ export default function BottomPreviewPage() {
             justifyContent: 'center',
           }}
         >
-          <Bottom showCard={showCard} showCells={showCells} showUser={showUser} />
+          {/* data-preview-fit: the docs site zooms the 280px instance down when the panel is narrower. */}
+          <figure data-preview-fit style={{ margin: spacing.scale['0'], minWidth: spacing.scale['0'] }}>
+            <Bottom showCard={showCard} showCells={showCells} showUser={showUser} />
+          </figure>
         </section>
       </section>
     </main>

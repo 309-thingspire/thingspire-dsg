@@ -77,7 +77,10 @@ export default function AdditionalContentPreviewPage() {
             justifyContent: 'flex-start',
           }}
         >
-          <AdditionalContent type={type} />
+          {/* data-preview-fit: the docs site zooms the instance down when the panel is narrower. */}
+          <figure data-preview-fit style={{ margin: spacing.scale['0'], minWidth: spacing.scale['0'] }}>
+            <AdditionalContent type={type} />
+          </figure>
         </section>
 
         <section style={{ display: 'grid', gap: spacing.scale['12'] }}>
@@ -93,9 +96,11 @@ export default function AdditionalContentPreviewPage() {
             }}
           >
             {TYPES.map((t) => (
-              <div key={t} style={{ display: 'grid', gap: spacing.scale['4'] }}>
+              <div key={t} style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['4'] }}>
                 <span style={{ fontSize: 11, color: colors.primitive.palette.gray['9a'] }}>type={t}</span>
-                <AdditionalContent type={t} />
+                <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
+                  <AdditionalContent type={t} />
+                </figure>
               </div>
             ))}
           </div>

@@ -37,6 +37,25 @@ const sectionTitleStyle = {
   lineHeight: `${typography.scale.bodyS.medium.lineHeight}px`,
 };
 
+// data-preview-fit: the docs site zooms the panel down if its content overflows a narrow cell. The figure
+// takes the panel's own sizing (width 100%, max 400px) so the centred panel keeps its width.
+const modalFitStyle = {
+  margin: spacing.scale['0'],
+  minWidth: spacing.scale['0'],
+  width: '100%',
+  maxWidth: spacing.scale['400'],
+};
+
+// Below ~270px the panel's billing toggle no longer fits, so hold the panel at 288px and let the
+// figure zoom it down instead of squeezing it.
+function ModalFit({ children }: { children: React.ReactNode }) {
+  return (
+    <figure data-preview-fit style={modalFitStyle}>
+      <div style={{ minWidth: spacing.scale['288'] }}>{children}</div>
+    </figure>
+  );
+}
+
 function modalPropsFor(type: ModalType): ModalProps {
   return type === 'info' ? { type: 'info' } : ({ type } as ModalProps);
 }
@@ -112,15 +131,20 @@ export default function ModalPreviewPage() {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: `repeat(auto-fill, minmax(${spacing.scale['360']}px, 1fr))`,
+            gridTemplateColumns: `repeat(auto-fill, minmax(min(100%, ${spacing.scale['360']}px), 1fr))`,
             gap: spacing.scale['24'],
             alignItems: 'start',
           }}
         >
           {TYPES.map(({ type, label, height }) => (
-            <div key={type} style={{ display: 'grid', gap: spacing.scale['8'], justifyItems: 'center' }}>
+            <div
+              key={type}
+              style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['8'], justifyItems: 'center' }}
+            >
               <div style={{ display: 'flex', justifyContent: 'center', width: '100%' }}>
-                <Modal {...modalPropsFor(type)} inline showDisclosureButton={showDisclosureButton} />
+                <ModalFit>
+                  <Modal {...modalPropsFor(type)} inline showDisclosureButton={showDisclosureButton} />
+                </ModalFit>
               </div>
               <span style={captionStyle}>
                 Type={label} · Figma {height}px
@@ -134,48 +158,60 @@ export default function ModalPreviewPage() {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: `repeat(auto-fill, minmax(${spacing.scale['360']}px, 1fr))`,
+              gridTemplateColumns: `repeat(auto-fill, minmax(min(100%, ${spacing.scale['360']}px), 1fr))`,
               gap: spacing.scale['24'],
               alignItems: 'start',
             }}
           >
-            <div style={{ display: 'grid', gap: spacing.scale['8'], justifyItems: 'center' }}>
+            <div
+              style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['8'], justifyItems: 'center' }}
+            >
               <div style={{ display: 'flex', justifyContent: 'center', width: '100%' }}>
-                <Modal
-                  inline
-                  headline="변경사항을 저장할까요?"
-                  description="저장하지 않고 나가면 작성한 내용이 사라집니다."
-                  primaryAction={{ label: '저장' }}
-                  secondaryAction={{ label: '취소' }}
-                  closeButtonLabel="닫기"
-                />
+                <ModalFit>
+                  <Modal
+                    inline
+                    headline="변경사항을 저장할까요?"
+                    description="저장하지 않고 나가면 작성한 내용이 사라집니다."
+                    primaryAction={{ label: '저장' }}
+                    secondaryAction={{ label: '취소' }}
+                    closeButtonLabel="닫기"
+                  />
+                </ModalFit>
               </div>
               <span style={captionStyle}>info · Korean copy</span>
             </div>
-            <div style={{ display: 'grid', gap: spacing.scale['8'], justifyItems: 'center' }}>
+            <div
+              style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['8'], justifyItems: 'center' }}
+            >
               <div style={{ display: 'flex', justifyContent: 'center', width: '100%' }}>
-                <Modal inline headline="알림" description={null} secondaryAction={null} primaryAction={{ label: '확인' }} />
+                <ModalFit>
+                  <Modal inline headline="알림" description={null} secondaryAction={null} primaryAction={{ label: '확인' }} />
+                </ModalFit>
               </div>
               <span style={captionStyle}>info · description={'{null}'} · secondaryAction={'{null}'}</span>
             </div>
-            <div style={{ display: 'grid', gap: spacing.scale['8'], justifyItems: 'center' }}>
+            <div
+              style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['8'], justifyItems: 'center' }}
+            >
               <div style={{ display: 'flex', justifyContent: 'center', width: '100%' }}>
-                <Modal inline type="slot" aria-label="Custom slot">
-                  <div
-                    style={{
-                      display: 'grid',
-                      gap: spacing.scale['8'],
-                      padding: spacing.scale['16'],
-                      borderStyle: 'solid',
-                      borderWidth: border.width['1'],
-                      borderColor: colors.semantic.theme.border.base.divider,
-                      borderRadius: radius.scale.xl,
-                    }}
-                  >
-                    <span style={sectionTitleStyle}>Custom content</span>
-                    <span style={captionStyle}>Children replace the Slot placeholder.</span>
-                  </div>
-                </Modal>
+                <ModalFit>
+                  <Modal inline type="slot" aria-label="Custom slot">
+                    <div
+                      style={{
+                        display: 'grid',
+                        gap: spacing.scale['8'],
+                        padding: spacing.scale['16'],
+                        borderStyle: 'solid',
+                        borderWidth: border.width['1'],
+                        borderColor: colors.semantic.theme.border.base.divider,
+                        borderRadius: radius.scale.xl,
+                      }}
+                    >
+                      <span style={sectionTitleStyle}>Custom content</span>
+                      <span style={captionStyle}>Children replace the Slot placeholder.</span>
+                    </div>
+                  </Modal>
+                </ModalFit>
               </div>
               <span style={captionStyle}>slot · children</span>
             </div>

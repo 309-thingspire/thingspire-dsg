@@ -111,15 +111,17 @@ export default function TextRowsPreviewPage() {
             backgroundColor: colors.primitive.palette.base.white,
             display: 'flex',
             justifyContent: 'flex-start',
-            overflow: 'auto',
           }}
         >
-          <TextRows
-            rows={rows}
-            showHeadline={showHeadline}
-            showDot={showDot}
-            showDivider={showDivider}
-          />
+          {/* data-preview-fit: the docs site zooms the instance down when the panel is narrower. */}
+          <figure data-preview-fit style={{ margin: spacing.scale['0'], minWidth: spacing.scale['0'] }}>
+            <TextRows
+              rows={rows}
+              showHeadline={showHeadline}
+              showDot={showDot}
+              showDivider={showDivider}
+            />
+          </figure>
         </section>
 
         <section style={{ display: 'grid', gap: spacing.scale['12'] }}>
@@ -128,29 +130,37 @@ export default function TextRowsPreviewPage() {
             style={{
               display: 'grid',
               gap: spacing.scale['16'],
-              gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+              // TextRows is 432px wide (400 + 32); columns drop to one when two no longer fit.
+              gridTemplateColumns: `repeat(auto-fill, minmax(min(100%, ${spacing.scale['480']}px), 1fr))`,
               border: `1px solid ${colors.primitive.palette.gray['2']}`,
               borderRadius: spacing.scale['12'],
               padding: spacing.scale['16'],
               backgroundColor: colors.primitive.palette.base.white,
-              overflow: 'auto',
             }}
           >
-            <div style={{ display: 'grid', gap: spacing.scale['6'] }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['6'] }}>
               <span style={{ fontSize: 11, color: colors.primitive.palette.gray['9a'] }}>headline + dot + divider</span>
-              <TextRows rows={ALL_ROWS.slice(0, 5)} />
+              <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
+                <TextRows rows={ALL_ROWS.slice(0, 5)} />
+              </figure>
             </div>
-            <div style={{ display: 'grid', gap: spacing.scale['6'] }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['6'] }}>
               <span style={{ fontSize: 11, color: colors.primitive.palette.gray['9a'] }}>no headline</span>
-              <TextRows rows={ALL_ROWS.slice(0, 5)} showHeadline={false} />
+              <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
+                <TextRows rows={ALL_ROWS.slice(0, 5)} showHeadline={false} />
+              </figure>
             </div>
-            <div style={{ display: 'grid', gap: spacing.scale['6'] }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['6'] }}>
               <span style={{ fontSize: 11, color: colors.primitive.palette.gray['9a'] }}>no dot</span>
-              <TextRows rows={ALL_ROWS.slice(0, 5)} showDot={false} />
+              <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
+                <TextRows rows={ALL_ROWS.slice(0, 5)} showDot={false} />
+              </figure>
             </div>
-            <div style={{ display: 'grid', gap: spacing.scale['6'] }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['6'] }}>
               <span style={{ fontSize: 11, color: colors.primitive.palette.gray['9a'] }}>no divider</span>
-              <TextRows rows={ALL_ROWS.slice(0, 5)} showDivider={false} />
+              <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
+                <TextRows rows={ALL_ROWS.slice(0, 5)} showDivider={false} />
+              </figure>
             </div>
           </div>
         </section>

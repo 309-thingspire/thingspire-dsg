@@ -103,7 +103,7 @@ export default function ProgressBarPreviewPage() {
             backgroundColor: colors.primitive.palette.gray['1'],
             padding: spacing.scale['16'],
             display: 'grid',
-            gridTemplateColumns: `repeat(auto-fit, minmax(${spacing.scale['224']}px, 1fr))`,
+            gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${spacing.scale['224']}px), 1fr))`,
             gap: spacing.scale['12'],
           }}
         >
@@ -287,20 +287,23 @@ export default function ProgressBarPreviewPage() {
             Live Preview
           </h2>
 
-          <ProgressBar
-            direction={direction}
-            target={target}
-            size={size}
-            color={computedColor}
-            interactionState={interactionState}
-            progressValue={progressValue}
-            showLabel={showLabel}
-            showOptionalLabel={showOptionalLabel}
-            showProgressState={showProgressState}
-            showTailIcon={showTailIcon}
-            showHelper={showHelper}
-            shimmering={shimmering}
-          />
+          {/* data-preview-fit zooms the 400px bar down in narrow panels; stretch caps the figure at the cell. */}
+          <figure data-preview-fit style={{ margin: spacing.scale['0'], justifySelf: 'stretch' }}>
+            <ProgressBar
+              direction={direction}
+              target={target}
+              size={size}
+              color={computedColor}
+              interactionState={interactionState}
+              progressValue={progressValue}
+              showLabel={showLabel}
+              showOptionalLabel={showOptionalLabel}
+              showProgressState={showProgressState}
+              showTailIcon={showTailIcon}
+              showHelper={showHelper}
+              shimmering={shimmering}
+            />
+          </figure>
         </section>
 
         <section
@@ -329,7 +332,7 @@ export default function ProgressBarPreviewPage() {
           </h2>
 
           {DIRECTIONS.map((dir) => (
-            <div key={dir} style={{ display: 'grid', gap: spacing.scale['8'] }}>
+            <div key={dir} style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['8'] }}>
               <span
                 style={{
                   color: colors.semantic.theme.text.base.staticDarkSecondary,
@@ -346,18 +349,19 @@ export default function ProgressBarPreviewPage() {
               </span>
 
               {TARGETS.map((tar) => (
-                <ProgressBar
-                  key={`${dir}-${tar}`}
-                  direction={dir}
-                  target={tar}
-                  size="md"
-                  color={tar === 'destructive' ? 'red' : 'green'}
-                  progressValue={progressValue}
-                  showProgressState={tar === 'default'}
-                  showTailIcon={tar === 'default'}
-                  showHelper={dir === 'vertical'}
-                  interactionState={interactionState}
-                />
+                <figure key={`${dir}-${tar}`} data-preview-fit style={{ margin: spacing.scale['0'] }}>
+                  <ProgressBar
+                    direction={dir}
+                    target={tar}
+                    size="md"
+                    color={tar === 'destructive' ? 'red' : 'green'}
+                    progressValue={progressValue}
+                    showProgressState={tar === 'default'}
+                    showTailIcon={tar === 'default'}
+                    showHelper={dir === 'vertical'}
+                    interactionState={interactionState}
+                  />
+                </figure>
               ))}
             </div>
           ))}

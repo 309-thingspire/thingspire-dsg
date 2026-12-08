@@ -102,7 +102,7 @@ export default function TooltipPreviewPage() {
             backgroundColor: palette.gray['1'],
             padding: spacing.scale['16'],
             display: 'grid',
-            gridTemplateColumns: `repeat(auto-fit, minmax(${spacing.scale['224']}px, 1fr))`,
+            gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${spacing.scale['224']}px), 1fr))`,
             gap: spacing.scale['12'],
           }}
         >
@@ -281,7 +281,10 @@ export default function TooltipPreviewPage() {
               const placements = getSupportedPlacements(sizeItem);
 
               return (
-                <div key={sizeItem} style={{ display: 'grid', gap: spacing.scale['12'] }}>
+                <div
+                  key={sizeItem}
+                  style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['12'] }}
+                >
                   <span
                     style={{
                       color: textBase.staticDarkSecondary,
@@ -298,7 +301,7 @@ export default function TooltipPreviewPage() {
                   <div
                     style={{
                       display: 'grid',
-                      gridTemplateColumns: `repeat(auto-fit, minmax(${spacing.scale['224']}px, 1fr))`,
+                      gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${spacing.scale['224']}px), 1fr))`,
                       gap: spacing.scale['12'],
                     }}
                   >
@@ -366,7 +369,14 @@ export default function TooltipPreviewPage() {
             Trigger Variant Matrix
           </h2>
 
-          <div style={{ display: 'grid', gridTemplateColumns: `repeat(2, minmax(${spacing.scale['224']}px, 1fr))`, gap: spacing.scale['12'] }}>
+          <div
+            style={{
+              display: 'grid',
+              // Two cards side by side while 224px each fits, one per row below that.
+              gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${spacing.scale['224']}px), 1fr))`,
+              gap: spacing.scale['12'],
+            }}
+          >
             {[false, true].map((activeItem) => (
               <div
                 key={activeItem ? 'trigger-on' : 'trigger-off'}

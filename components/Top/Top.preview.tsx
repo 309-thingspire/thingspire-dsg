@@ -63,13 +63,16 @@ export default function TopPreviewPage() {
             justifyContent: 'center',
           }}
         >
-          <Top
-            showUser={showUser}
-            showDivider={showDivider}
-            showCaption={showCaption}
-            showButtonStack={showButtonStack}
-            showLabel={showLabel}
-          />
+          {/* data-preview-fit: the docs site zooms the 280px instance down when the panel is narrower. */}
+          <figure data-preview-fit style={{ margin: spacing.scale['0'], minWidth: spacing.scale['0'] }}>
+            <Top
+              showUser={showUser}
+              showDivider={showDivider}
+              showCaption={showCaption}
+              showButtonStack={showButtonStack}
+              showLabel={showLabel}
+            />
+          </figure>
         </section>
       </section>
     </main>

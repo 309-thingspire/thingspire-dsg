@@ -13,6 +13,11 @@ const STATES: Array<'auto' | InputVisualState> = ['auto', 'default', 'hover', 'f
 const palette = colors.primitive.palette;
 const textBase = colors.semantic.theme.text.base;
 
+// The Input fills its container, but with every accessory on (flag, dropdowns, icons, badge, button) it needs
+// ~300px before the text field gets any room. Hold it at 360px inside a data-preview-fit figure, which the docs
+// site zooms down in narrower panels instead of squeezing the field to zero.
+const INPUT_MIN_WIDTH = { minWidth: spacing.scale['360'] };
+
 function toTitle(value: string): string {
   return value.charAt(0).toUpperCase() + value.slice(1);
 }
@@ -85,7 +90,7 @@ export default function InputPreviewPage() {
             backgroundColor: palette.gray['1'],
             padding: spacing.scale['16'],
             display: 'grid',
-            gridTemplateColumns: `repeat(auto-fit, minmax(${spacing.scale['224']}px, 1fr))`,
+            gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${spacing.scale['224']}px), 1fr))`,
             gap: spacing.scale['12'],
           }}
         >
@@ -263,20 +268,24 @@ export default function InputPreviewPage() {
             Interactive
           </h2>
 
-          <Input
-            type={type}
-            size={size}
-            target={target}
-            state={state === 'auto' ? undefined : state}
-            value={value}
-            onValueChange={setValue}
-            showFlag={showFlag}
-            showLeadDropdown={showLeadDropdown}
-            showLeadIcon={showLeadIcon}
-            showBadge={showBadge}
-            showTailIcon={showTailIcon}
-            showTailDropdown={showTailDropdown}
-          />
+          <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
+            <div style={INPUT_MIN_WIDTH}>
+              <Input
+                type={type}
+                size={size}
+                target={target}
+                state={state === 'auto' ? undefined : state}
+                value={value}
+                onValueChange={setValue}
+                showFlag={showFlag}
+                showLeadDropdown={showLeadDropdown}
+                showLeadIcon={showLeadIcon}
+                showBadge={showBadge}
+                showTailIcon={showTailIcon}
+                showTailDropdown={showTailDropdown}
+              />
+            </div>
+          </figure>
         </section>
 
         <section
@@ -306,7 +315,10 @@ export default function InputPreviewPage() {
 
           <div style={{ display: 'grid', gap: spacing.scale['16'] }}>
             {TARGETS.map((matrixTarget) => (
-              <div key={matrixTarget} style={{ display: 'grid', gap: spacing.scale['12'] }}>
+              <div
+                key={matrixTarget}
+                style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['12'] }}
+              >
                 <h3
                   style={{
                     margin: spacing.scale['0'],
@@ -321,9 +333,12 @@ export default function InputPreviewPage() {
                   Target: {toTitle(matrixTarget)}
                 </h3>
 
-                <div style={{ display: 'grid', gap: spacing.scale['12'] }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['12'] }}>
                   {SIZES.map((matrixSize) => (
-                    <div key={matrixSize} style={{ display: 'grid', gap: spacing.scale['8'] }}>
+                    <div
+                      key={matrixSize}
+                      style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['8'] }}
+                    >
                       <span
                         style={{
                           color: textBase.staticDarkSecondary,
@@ -337,22 +352,29 @@ export default function InputPreviewPage() {
                         Size: {matrixSize.toUpperCase()}
                       </span>
 
-                      <div style={{ display: 'grid', gap: spacing.scale['12'] }}>
+                      <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['12'] }}>
                         {TYPES.map((matrixType) => (
-                          <Input
+                          <figure
                             key={`${matrixTarget}-${matrixSize}-${matrixType}`}
-                            type={matrixType}
-                            size={matrixSize}
-                            target={matrixTarget}
-                            state={state === 'auto' ? undefined : state}
-                            value={value}
-                            showFlag={showFlag}
-                            showLeadDropdown={showLeadDropdown}
-                            showLeadIcon={showLeadIcon}
-                            showBadge={showBadge}
-                            showTailIcon={showTailIcon}
-                            showTailDropdown={showTailDropdown}
-                          />
+                            data-preview-fit
+                            style={{ margin: spacing.scale['0'] }}
+                          >
+                            <div style={INPUT_MIN_WIDTH}>
+                              <Input
+                                type={matrixType}
+                                size={matrixSize}
+                                target={matrixTarget}
+                                state={state === 'auto' ? undefined : state}
+                                value={value}
+                                showFlag={showFlag}
+                                showLeadDropdown={showLeadDropdown}
+                                showLeadIcon={showLeadIcon}
+                                showBadge={showBadge}
+                                showTailIcon={showTailIcon}
+                                showTailDropdown={showTailDropdown}
+                              />
+                            </div>
+                          </figure>
                         ))}
                       </div>
                     </div>

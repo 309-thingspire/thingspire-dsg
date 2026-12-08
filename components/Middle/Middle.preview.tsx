@@ -66,7 +66,10 @@ export default function MiddlePreviewPage() {
             justifyContent: 'center',
           }}
         >
-          <Middle blocks={ALL_BLOCKS.slice(0, count)} />
+          {/* data-preview-fit: the docs site zooms the 280px instance down when the panel is narrower. */}
+          <figure data-preview-fit style={{ margin: spacing.scale['0'], minWidth: spacing.scale['0'] }}>
+            <Middle blocks={ALL_BLOCKS.slice(0, count)} />
+          </figure>
         </section>
       </section>
     </main>

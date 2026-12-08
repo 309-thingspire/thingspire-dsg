@@ -81,7 +81,10 @@ export default function CellItemPreviewPage() {
             backgroundColor: colors.primitive.palette.base.white,
           }}
         >
-          <CellItem type={type} forceState={state} active={active} target={target} />
+          {/* data-preview-fit: the docs site zooms the 280px instance down when the panel is narrower. */}
+          <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
+            <CellItem type={type} forceState={state} active={active} target={target} />
+          </figure>
         </section>
 
         <section style={{ display: 'grid', gap: spacing.scale['12'] }}>
@@ -89,7 +92,8 @@ export default function CellItemPreviewPage() {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(2, minmax(280px, 1fr))',
+              // CellItem is 280px wide; columns drop to one when two no longer fit.
+              gridTemplateColumns: `repeat(auto-fill, minmax(min(100%, ${spacing.scale['288']}px), 1fr))`,
               gap: spacing.scale['8'],
               border: `1px solid ${colors.primitive.palette.gray['2']}`,
               borderRadius: spacing.scale['12'],
@@ -98,9 +102,14 @@ export default function CellItemPreviewPage() {
             }}
           >
             {STATES.flatMap((s) => TARGETS.flatMap((t) => [false, true].map((a) => (
-              <div key={`${s}-${t}-${a}`} style={{ display: 'grid', gap: spacing.scale['4'] }}>
+              <div
+                key={`${s}-${t}-${a}`}
+                style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['4'] }}
+              >
                 <div style={{ fontSize: 11, color: colors.primitive.palette.gray['9a'] }}>{s} / {t} / active={String(a)}</div>
-                <CellItem forceState={s} target={t} active={a} />
+                <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
+                  <CellItem forceState={s} target={t} active={a} />
+                </figure>
               </div>
             ))))}
           </div>
@@ -111,6 +120,7 @@ export default function CellItemPreviewPage() {
           <div
             style={{
               display: 'flex',
+              flexWrap: 'wrap',
               gap: spacing.scale['8'],
               border: `1px solid ${colors.primitive.palette.gray['2']}`,
               borderRadius: spacing.scale['12'],

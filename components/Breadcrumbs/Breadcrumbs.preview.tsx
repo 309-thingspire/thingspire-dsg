@@ -66,7 +66,7 @@ export default function BreadcrumbsPreviewPage() {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: `repeat(auto-fit, minmax(${spacing.scale['224']}px, 1fr))`,
+            gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${spacing.scale['224']}px), 1fr))`,
             gap: spacing.scale['12'],
           }}
         >
@@ -175,17 +175,20 @@ export default function BreadcrumbsPreviewPage() {
               paddingBlock: spacing.scale['8'],
             }}
           >
-            <Breadcrumbs
-              size={size}
-              divider={divider}
-              forceState={state}
-              items={[
-                { label: 'Home', href: '#' },
-                { label: 'Design', href: '#' },
-                { label: 'Components', href: '#' },
-                { label: 'Breadcrumbs', current: true },
-              ]}
-            />
+            {/* data-preview-fit: the docs site zooms the single-line trail down when the panel is narrower. */}
+            <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
+              <Breadcrumbs
+                size={size}
+                divider={divider}
+                forceState={state}
+                items={[
+                  { label: 'Home', href: '#' },
+                  { label: 'Design', href: '#' },
+                  { label: 'Components', href: '#' },
+                  { label: 'Breadcrumbs', current: true },
+                ]}
+              />
+            </figure>
           </div>
         </section>
 
@@ -221,7 +224,10 @@ export default function BreadcrumbsPreviewPage() {
             }}
           >
             {SIZES.map((sizeItem) => (
-              <div key={sizeItem} style={{ display: 'grid', gap: spacing.scale['8'] }}>
+              <div
+                key={sizeItem}
+                style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['8'] }}
+              >
                 <span
                   style={{
                     color: colors.semantic.theme.text.base.secondary,
@@ -235,17 +241,18 @@ export default function BreadcrumbsPreviewPage() {
                 </span>
 
                 {DIVIDERS.map((dividerItem) => (
-                  <Breadcrumbs
-                    key={`${sizeItem}-${dividerItem}`}
-                    size={sizeItem}
-                    divider={dividerItem}
-                    forceState="default"
-                    items={[
-                      { label: 'Workspace', href: '#' },
-                      { label: 'Library', href: '#' },
-                      { label: 'Breadcrumbs', current: true },
-                    ]}
-                  />
+                  <figure key={`${sizeItem}-${dividerItem}`} data-preview-fit style={{ margin: spacing.scale['0'] }}>
+                    <Breadcrumbs
+                      size={sizeItem}
+                      divider={dividerItem}
+                      forceState="default"
+                      items={[
+                        { label: 'Workspace', href: '#' },
+                        { label: 'Library', href: '#' },
+                        { label: 'Breadcrumbs', current: true },
+                      ]}
+                    />
+                  </figure>
                 ))}
               </div>
             ))}

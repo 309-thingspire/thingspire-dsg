@@ -80,10 +80,12 @@ export default function ActionsPreviewPage() {
             backgroundColor: colors.primitive.palette.base.white,
             display: 'flex',
             justifyContent: 'flex-start',
-            overflow: 'auto',
           }}
         >
-          <Actions type={type} device={device} />
+          {/* data-preview-fit: the docs site zooms the instance down when the panel is narrower. */}
+          <figure data-preview-fit style={{ margin: spacing.scale['0'], minWidth: spacing.scale['0'] }}>
+            <Actions type={type} device={device} />
+          </figure>
         </section>
 
         <section style={{ display: 'grid', gap: spacing.scale['12'] }}>
@@ -91,22 +93,27 @@ export default function ActionsPreviewPage() {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+              // Columns drop to one when the widest variant (390px) no longer fits twice.
+              gridTemplateColumns: `repeat(auto-fill, minmax(min(100%, ${spacing.scale['390']}px), 1fr))`,
               gap: spacing.scale['16'],
               border: `1px solid ${colors.primitive.palette.gray['2']}`,
               borderRadius: spacing.scale['12'],
               padding: spacing.scale['16'],
               backgroundColor: colors.primitive.palette.base.white,
-              overflow: 'auto',
             }}
           >
             {TYPES.flatMap((t) =>
               DEVICES.map((d) => (
-                <div key={`${t}-${d}`} style={{ display: 'grid', gap: spacing.scale['6'] }}>
+                <div
+                  key={`${t}-${d}`}
+                  style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['6'] }}
+                >
                   <span style={{ fontSize: 11, color: colors.primitive.palette.gray['9a'] }}>
                     type={t} / device={d}
                   </span>
-                  <Actions type={t} device={d} />
+                  <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
+                    <Actions type={t} device={d} />
+                  </figure>
                 </div>
               )),
             )}
