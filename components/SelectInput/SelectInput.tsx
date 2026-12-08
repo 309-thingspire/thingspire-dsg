@@ -2,8 +2,6 @@ import React, { useCallback, useId, useLayoutEffect, useMemo, useRef, useState }
 
 import { border, colors, radius, shadows, spacing, typography } from '../../style-tokens';
 
-import { Checkbox } from '../Checkbox/Checkbox';
-
 import type {
   SelectInputItem,
   SelectInputProps,
@@ -15,6 +13,7 @@ import type {
 const palette = colors.primitive.palette;
 const textBase = colors.semantic.theme.text.base;
 const textStatus = colors.semantic.theme.text.status;
+const bgCheckbox = colors.semantic.theme.background.checkbox;
 
 const DEFAULT_ITEMS: SelectInputItem[] = [
   { id: 'option-1', label: 'Anna Green', supportText: '@anna_green', avatarLabel: 'AG' },
@@ -261,6 +260,62 @@ function CheckIcon({ color }: { color: string }) {
           strokeLinejoin="round"
         />
       </svg>
+    </span>
+  );
+}
+
+/**
+ * Check state of a multi-select row. The row itself is the interactive
+ * `role="option"` button, and a <button> may not contain another one, so
+ * this draws the `Checkbox` look (size sm, default / checked) as plain
+ * decoration instead of rendering the `Checkbox` component. Keep it in step
+ * with Checkbox.tsx.
+ */
+function OptionCheckbox({ checked }: { checked: boolean }) {
+  return (
+    <span
+      aria-hidden="true"
+      style={{
+        width: spacing.scale['16'],
+        height: spacing.scale['16'],
+        display: 'grid',
+        placeItems: 'center',
+        boxSizing: 'border-box',
+        borderStyle: 'solid',
+        borderWidth: checked ? border.width['0'] : border.width['1'],
+        borderColor: checked ? palette.base.transparent : colors.semantic.theme.border.action.normal,
+        borderRadius: radius.scale.xs,
+        backgroundColor: checked ? bgCheckbox.checked : bgCheckbox.default,
+      }}
+    >
+      {checked ? (
+        <span
+          style={{
+            display: 'inline-flex',
+            width: spacing.scale['8'],
+            height: spacing.scale['6'],
+            color: colors.semantic.theme.text.button.primary,
+            overflow: 'visible',
+          }}
+        >
+          <svg
+            preserveAspectRatio="none"
+            width="100%"
+            height="100%"
+            overflow="visible"
+            viewBox="0 0 9.16211 7.23481"
+            fill="none"
+            style={{ display: 'block' }}
+          >
+            <path
+              d="M0.58987 2.77053L3.50654 6.48481L8.58987 0.484813"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </span>
+      ) : null}
     </span>
   );
 }
@@ -857,7 +912,7 @@ export function SelectInput({
                   >
                     {type === 'multi-select' ? (
                       <span style={{ display: 'inline-flex', padding: spacing.scale['2'], flexShrink: 0 }}>
-                        <Checkbox size="sm" checked={selected} ariaLabel={`${item.label} checkbox`} />
+                        <OptionCheckbox checked={selected} />
                       </span>
                     ) : null}
 
