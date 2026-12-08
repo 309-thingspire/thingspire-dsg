@@ -5,7 +5,7 @@ import { LinkButton } from './LinkButton';
 import type { LinkButtonSize, LinkButtonTarget, LinkButtonVisualState } from './LinkButton.types';
 
 
-const TARGETS: LinkButtonTarget[] = ['default', 'destructive'];
+const TARGETS: LinkButtonTarget[] = ['default', 'destructive', 'brand'];
 const SIZES: LinkButtonSize[] = ['sm', 'md'];
 const STATES: LinkButtonVisualState[] = ['default', 'hover', 'focus', 'disabled'];
 
@@ -22,6 +22,8 @@ export default function LinkButtonPreviewPage() {
   const [showLeadIcon, setShowLeadIcon] = useState(true);
   const [showTailIcon, setShowTailIcon] = useState(true);
   const [showBadge, setShowBadge] = useState(true);
+  const [underline, setUnderline] = useState(false);
+  const [asLink, setAsLink] = useState(false);
 
   const disabled = state === 'disabled';
   const forceState = useMemo(() => state, [state]);
@@ -187,6 +189,46 @@ export default function LinkButtonPreviewPage() {
             <span>Badge</span>
             <input type="checkbox" checked={showBadge} onChange={(event) => setShowBadge(event.target.checked)} />
           </label>
+
+          <label
+            style={{
+              minHeight: spacing.scale['40'],
+              borderStyle: 'solid',
+              borderWidth: border.width['1'],
+              borderColor: colors.semantic.theme.border.base.neutral,
+              borderRadius: radius.scale.md,
+              paddingInline: spacing.scale['12'],
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: spacing.scale['8'],
+              backgroundColor: colors.semantic.theme.background.input.normal,
+              minWidth: spacing.scale['224'],
+            }}
+          >
+            <span>Underline</span>
+            <input type="checkbox" checked={showBadge} onChange={(event) => setShowBadge(event.target.checked)} />
+          </label>
+
+          <label
+            style={{
+              minHeight: spacing.scale['40'],
+              borderStyle: 'solid',
+              borderWidth: border.width['1'],
+              borderColor: colors.semantic.theme.border.base.neutral,
+              borderRadius: radius.scale.md,
+              paddingInline: spacing.scale['12'],
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: spacing.scale['8'],
+              backgroundColor: colors.semantic.theme.background.input.normal,
+              minWidth: spacing.scale['224'],
+            }}
+          >
+            <span>Href (renders a link)</span>
+            <input type="checkbox" checked={showBadge} onChange={(event) => setShowBadge(event.target.checked)} />
+          </label>
         </section>
 
         <section
@@ -211,6 +253,8 @@ export default function LinkButtonPreviewPage() {
             showTailIcon={showTailIcon}
             showBadge={showBadge}
             badgeLabel={badgeLabel}
+            underline={underline}
+            href={asLink ? '#' : undefined}
           >
             {label}
           </LinkButton>

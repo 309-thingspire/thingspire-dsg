@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import type { ButtonHTMLAttributes } from 'react';
 
 import { border, colors, radius, shadows, spacing, typography } from '../../style-tokens';
 import { Badge } from '../Badge/Badge';
@@ -83,6 +84,11 @@ function resolveTextColor(target: LinkButtonTarget, state: InteractionState): st
     return theme.text.status.destructive;
   }
 
+  // Brand links keep one colour; hover shows an underline instead of fading the text.
+  if (target === 'brand') {
+    return state === 'disabled' ? theme.text.base.quaternary : theme.text.brand;
+  }
+
   if (state === 'disabled') {
     return theme.text.base.quaternary;
   }
@@ -101,6 +107,10 @@ function resolveIconColor(target: LinkButtonTarget, state: InteractionState): st
     }
 
     return theme.icon.status.destructiveSecondary;
+  }
+
+  if (target === 'brand') {
+    return state === 'disabled' ? theme.icon.base.quaternary : theme.text.brand;
   }
 
   if (state === 'disabled') {
@@ -123,6 +133,8 @@ export function LinkButton({
   showBadge = true,
   badgeLabel = '16',
   inline = true,
+  underline = false,
+  htmlType = 'button',
   style,
   children = 'Button',
   onMouseEnter,
@@ -159,80 +171,43 @@ export function LinkButton({
   const isDestructiveBadge = target === 'destructive';
   const shouldRenderBadge = showBadge && (badge !== undefined || badgeLabel !== undefined);
 
-  return (
-    <a
-      {...props}
-      href={visualDisabled ? undefined : href ?? '#'}
-      aria-disabled={visualDisabled || undefined}
-      tabIndex={visualDisabled ? -1 : tabIndex}
-      data-target={target}
-      data-size={size}
-      data-state={interactionState}
-      onClick={(event) => {
-        if (visualDisabled) {
-          event.preventDefault();
-          event.stopPropagation();
-          return;
-        }
+  const showUnderline = underline || (target === 'brand' && interactionState === 'hover');
 
-        onClick?.(event);
-      }}
-      onMouseEnter={(event) => {
-        if (!visualDisabled) {
-          setHovered(true);
-        }
+  const rootStyle: React.CSSProperties = {
+    display: inline ? 'inline-flex' : 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: config.gap,
+    padding: spacing.scale['0'],
+    borderStyle: 'solid',
+    borderWidth: shouldShowFocusStyle ? border.width['1'] : border.width['0'],
+    borderColor: shouldShowFocusStyle ? border.color.theme.action.focus : palette.base.transparent,
+    borderRadius: radius.scale.xs,
+    backgroundColor: palette.base.transparent,
+    color: textColor,
+    fontFamily: config.typographyStyle.fontFamily,
+    fontSize: config.typographyStyle.fontSize,
+    fontWeight: config.typographyStyle.fontWeight,
+    lineHeight: `${config.typographyStyle.lineHeight}px`,
+    letterSpacing: `${config.typographyStyle.letterSpacing}px`,
+    textDecorationLine: showUnderline ? 'underline' : 'none',
+    // A standing underline stays faint so a paragraph with several links reads calmly; hover brings it to full strength.
+    textDecorationColor:
+      underline && interactionState !== 'hover' ? 'color-mix(in srgb, currentColor 35%, transparent)' : 'currentColor',
+    textDecorationThickness: border.width['1'],
+    textUnderlineOffset: spacing.primitive['3'],
+    textAlign: 'center',
+    whiteSpace: 'nowrap',
+    cursor: visualDisabled ? 'not-allowed' : 'pointer',
+    userSelect: 'none',
+    boxShadow: shouldShowFocusStyle ? shadows.focusRing.light.css : 'none',
+    outline: 'none',
+    overflow: shouldShowFocusStyle ? 'hidden' : 'visible',
+    ...style,
+  };
 
-        onMouseEnter?.(event);
-      }}
-      onMouseLeave={(event) => {
-        if (!visualDisabled) {
-          setHovered(false);
-        }
-
-        onMouseLeave?.(event);
-      }}
-      onFocus={(event) => {
-        if (!visualDisabled) {
-          setFocused(true);
-        }
-
-        onFocus?.(event);
-      }}
-      onBlur={(event) => {
-        if (!visualDisabled) {
-          setFocused(false);
-        }
-
-        onBlur?.(event);
-      }}
-      style={{
-        display: inline ? 'inline-flex' : 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        gap: config.gap,
-        padding: spacing.scale['0'],
-        borderStyle: 'solid',
-        borderWidth: shouldShowFocusStyle ? border.width['1'] : border.width['0'],
-        borderColor: shouldShowFocusStyle ? border.color.theme.action.focus : palette.base.transparent,
-        borderRadius: radius.scale.xs,
-        backgroundColor: palette.base.transparent,
-        color: textColor,
-        fontFamily: config.typographyStyle.fontFamily,
-        fontSize: config.typographyStyle.fontSize,
-        fontWeight: config.typographyStyle.fontWeight,
-        lineHeight: `${config.typographyStyle.lineHeight}px`,
-        letterSpacing: `${config.typographyStyle.letterSpacing}px`,
-        textDecorationLine: 'none',
-        textAlign: 'center',
-        whiteSpace: 'nowrap',
-        cursor: visualDisabled ? 'not-allowed' : 'pointer',
-        userSelect: 'none',
-        boxShadow: shouldShowFocusStyle ? shadows.focusRing.light.css : 'none',
-        outline: 'none',
-        overflow: shouldShowFocusStyle ? 'hidden' : 'visible',
-        ...style,
-      }}
-    >
+  const content = (
+    <>
       {showLeadIcon ? (
         <span aria-hidden="true" style={iconSlotStyle}>
           {leadIcon ?? <IconScan2Line />}
@@ -268,6 +243,89 @@ export function LinkButton({
           {tailIcon ?? <IconArrowRightLine />}
         </span>
       ) : null}
+    </>
+  );
+
+  const dataAttributes = {
+    'data-target': target,
+    'data-size': size,
+    'data-state': interactionState,
+  };
+
+  // Hover / focus tracking is the same for both elements; the handlers the caller passed are typed
+  // for an anchor, so the button branch hands them its event as is.
+  const track = {
+    onMouseEnter: (event: React.MouseEvent<HTMLElement>) => {
+      if (!visualDisabled) {
+        setHovered(true);
+      }
+
+      onMouseEnter?.(event as React.MouseEvent<HTMLAnchorElement>);
+    },
+    onMouseLeave: (event: React.MouseEvent<HTMLElement>) => {
+      if (!visualDisabled) {
+        setHovered(false);
+      }
+
+      onMouseLeave?.(event as React.MouseEvent<HTMLAnchorElement>);
+    },
+    onFocus: (event: React.FocusEvent<HTMLElement>) => {
+      if (!visualDisabled) {
+        setFocused(true);
+      }
+
+      onFocus?.(event as React.FocusEvent<HTMLAnchorElement>);
+    },
+    onBlur: (event: React.FocusEvent<HTMLElement>) => {
+      if (!visualDisabled) {
+        setFocused(false);
+      }
+
+      onBlur?.(event as React.FocusEvent<HTMLAnchorElement>);
+    },
+  };
+
+  // No URL: an in-page action. A `<button>` keeps Space activation and button semantics, and avoids
+  // the old `href="#"` fallback that jumped the page to the top and changed the URL hash.
+  if (href === undefined) {
+    return (
+      <button
+        {...(props as unknown as ButtonHTMLAttributes<HTMLButtonElement>)}
+        {...dataAttributes}
+        type={htmlType}
+        disabled={visualDisabled}
+        tabIndex={tabIndex}
+        onClick={(event) => {
+          onClick?.(event as unknown as React.MouseEvent<HTMLAnchorElement>);
+        }}
+        {...track}
+        style={rootStyle}
+      >
+        {content}
+      </button>
+    );
+  }
+
+  return (
+    <a
+      {...props}
+      {...dataAttributes}
+      href={visualDisabled ? undefined : href}
+      aria-disabled={visualDisabled || undefined}
+      tabIndex={visualDisabled ? -1 : tabIndex}
+      onClick={(event) => {
+        if (visualDisabled) {
+          event.preventDefault();
+          event.stopPropagation();
+          return;
+        }
+
+        onClick?.(event);
+      }}
+      {...track}
+      style={rootStyle}
+    >
+      {content}
     </a>
   );
 }

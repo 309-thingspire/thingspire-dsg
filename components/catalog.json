@@ -36,7 +36,7 @@
     { "slug": "calendar", "folder": "Calendar", "label": "Calendar", "description": "Date picker calendar surface." },
     { "slug": "dropdown", "folder": "Dropdown", "label": "Dropdown", "description": "Menu of selectable items triggered by a button." },
     { "slug": "feature-card", "folder": "FeatureCard", "label": "Feature Card", "description": "Marketing card highlighting a feature." },
-    { "slug": "link-button", "folder": "LinkButton", "label": "Link Button", "description": "Text link action with lead / tail icons and an optional count badge (default / destructive, md / sm)." },
+    { "slug": "link-button", "folder": "LinkButton", "label": "Link Button", "description": "Text link action with lead / tail icons and an optional count badge (default / destructive / brand, md / sm); a button when there is no href." },
     { "slug": "middle", "folder": "Middle", "label": "Middle", "description": "Sidebar middle region: caption-headed cell groups (1-4 blocks)." },
     { "slug": "notification", "folder": "Notification", "label": "Notification", "description": "Inline notification card (400 wide): info / warning / destructive / success; md adds description + actions, sm is title only." },
     { "slug": "pagination", "folder": "Pagination", "label": "Pagination", "description": "Page navigation controls." },
