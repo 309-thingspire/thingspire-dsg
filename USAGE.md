@@ -22,8 +22,10 @@ consume it (pick one — see [§2](#2-choosing-a-channel)):
   TaskCard, Banner, Notification, Modal, NavigationBar, PageHeader, …
 - **2,278 icons** as tree-shakable React components
   (`@309-thingspire/dsg/icons` or the `@/components/icons` barrel)
-- **Design tokens** (`styles/tokens.css` + `@309-thingspire/dsg/tokens`)
-  — light/dark CSS variables matching Figma `carbonscope-Library v1.0`
+- **Design tokens** — `styles/theme-tokens.css` (the `--t-*` light/dark
+  CSS variables the components read, matching Figma
+  `carbonscope-Library v1.0`) and `@309-thingspire/dsg/tokens` (the
+  same values as JS objects)
 - An **npm package** (`@309-thingspire/dsg`) for auto-sync, and a
   **CLI** (`npx @309-thingspire/ui …`) for editable copy-paste
 - A **Registry API** (`/api/registry`) and a static JSON mirror
@@ -65,8 +67,9 @@ import { colors, spacing } from '@309-thingspire/dsg/tokens'
 // base reset the components' sizes assume (border-box, bare buttons) — import once
 import '@309-thingspire/dsg/reset.css'
 
-// optional: CSS variables for `hsl(var(--primary))`-style usage
-import '@309-thingspire/dsg/tokens.css'
+// the --t-* colour variables the components read (light on :root,
+// dark under [data-theme="dark"]) — import once, see §5
+import '@309-thingspire/dsg/theme-tokens.css'
 
 export function Example() {
   return <Button leftIcon={<IconArrowRightLine />}>Next</Button>
@@ -92,6 +95,10 @@ the token values. The `*_OPTIONS` arrays (e.g. `MODAL_TYPE_OPTIONS`) come
 from the components entry, so read them in client components. Versions
 up to 0.1.1 ship without the directive; with those, import the
 components from your own client components.
+
+**Theme tokens in older versions:** versions up to 0.1.2 don't ship
+`theme-tokens.css`. With those, download it as described in §5 for the
+CLI and import your copy instead.
 
 ### Option B — CLI copy-paste
 
@@ -146,25 +153,27 @@ along with its types, preview, and docs files.
 
 ## 5. Wire up the design tokens
 
-Components rely on a small set of CSS variables (background, border,
-foreground, accent, …) defined in `styles/tokens.css`. The CLI copies
-this file the first time you add any component. Import it once at the
-top of your global stylesheet, app entry, or root layout:
+The components read their colours from `--t-*` CSS variables, e.g.
+`var(--t-text-base-primary, #14151a)`. `theme-tokens.css` defines all
+of them: the Light values on `:root` and the Dark values under
+`[data-theme="dark"]`. Import it once at the app entry or root layout:
 
 ```ts
-// app/layout.tsx (Next.js App Router)
-import '@/styles/tokens.css'
+// npm package
+import '@309-thingspire/dsg/theme-tokens.css'
+
+// CLI copy — the CLI doesn't install it, so download it once:
+//   curl -o styles/theme-tokens.css https://thingspire-dsg.vercel.app/r/theme-tokens.css
+import '@/styles/theme-tokens.css'
 ```
 
-Or in a Vite / CRA app:
+Without it the components still render, but only in light: each
+variable carries its Light value as a fallback. You need the file for
+dark mode and for overriding tokens per product (see §9).
 
-```ts
-// src/main.tsx
-import './styles/tokens.css'
-```
-
-The tokens file declares both light defaults and a `[data-theme="dark"]`
-override (see §9 for theming).
+`tokens.css` (`@309-thingspire/dsg/tokens.css`, `/r/tokens.css`) is an
+older set of CSS variables (`--bg`, `--border`, `--accent`, …). The
+components don't read it, so import it only if your own CSS does.
 
 ### Base reset
 
@@ -176,7 +185,7 @@ showcase site uses. Import `reset.css` once, before your own styles:
 // npm package
 import '@309-thingspire/dsg/reset.css'
 
-// CLI copy — download it next to tokens.css:
+// CLI copy — download it next to theme-tokens.css:
 //   curl -o styles/reset.css https://thingspire-dsg.vercel.app/r/reset.css
 import '@/styles/reset.css'
 ```
@@ -316,7 +325,7 @@ import { Badge } from '@/components/badge/badge'
 
 ## 9. Light / dark theme
 
-Tokens.css already declares both palettes. Toggle the theme by
+`theme-tokens.css` (§5) declares both palettes. Toggle the theme by
 setting `data-theme` on `<html>`:
 
 ```html
@@ -358,6 +367,28 @@ ready-made implementation.)
 Your component-defined colors mostly use `currentColor` or theme
 tokens already, so individual components will follow the theme without
 extra wiring.
+
+### Overriding tokens for one product
+
+To give one product its own brand, override `--t-*` variables in your
+own CSS instead of editing the components. Scope them to a class so the
+rest of the app keeps the defaults:
+
+```css
+.my-product {
+  --t-background-button-primary: #0f5132;
+  --t-text-button-primary: #ffffff;
+}
+
+/* a scoped override wins over [data-theme="dark"] on <html>,
+   so give dark mode its own values if they differ */
+[data-theme='dark'] .my-product {
+  --t-background-button-primary: #2f9e5f;
+}
+```
+
+Badge and parts of ProgressBar / ProgressCircle still use fixed palette
+colours, so they don't follow these overrides yet.
 
 ---
 
@@ -456,8 +487,8 @@ your-project/
 │       ├── types.ts
 │       └── icon-<kebab>.tsx × 2,278
 └── styles/
-    ├── tokens.css
-    └── reset.css
+    ├── theme-tokens.css              # downloaded once, see §5
+    └── reset.css                     # downloaded once, see §5
 ```
 
 You can move folders around (e.g. into `src/components/`); just
@@ -477,9 +508,10 @@ elsewhere set it yourself.
 The base reset is missing. Import `@309-thingspire/dsg/reset.css`
 (or `styles/reset.css`) once at the app entry — see §5.
 
-**Components look right in light mode, broken in dark**
-Confirm `tokens.css` is imported once at the app entry, and that
-`data-theme="dark"` is set on `<html>` (not `<body>`).
+**Components stay light when `data-theme="dark"` is set**
+`theme-tokens.css` is missing. Without it every `--t-*` variable falls
+back to its Light value. Import it once at the app entry (§5), and set
+`data-theme="dark"` on `<html>` (not `<body>`).
 
 **`npx @309-thingspire/ui add …` fails to fetch**
 The registry URL might be down or your firewall blocks Vercel. Try a

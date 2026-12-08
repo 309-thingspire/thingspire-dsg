@@ -8,6 +8,7 @@
  *   public/r/index.json        — { items: [{ slug, label, category, ... }] }
  *   public/r/<slug>.json       — full registry item with files[]
  *   public/r/tokens.css        — copy of styles/tokens.css
+ *   public/r/theme-tokens.css  — copy of styles/theme-tokens.css
  *   public/r/reset.css         — copy of styles/reset.css
  */
 import { promises as fs } from 'node:fs'
@@ -21,6 +22,7 @@ const ROOT = path.resolve(__dirname, '..')
 const CATALOG_PATH = path.join(ROOT, 'components', 'catalog.json')
 const COMPONENTS_DIR = path.join(ROOT, 'components')
 const TOKENS_SRC = path.join(ROOT, 'styles', 'tokens.css')
+const THEME_TOKENS_SRC = path.join(ROOT, 'styles', 'theme-tokens.css')
 const RESET_SRC = path.join(ROOT, 'styles', 'reset.css')
 const OUT_DIR = path.join(ROOT, 'public', 'r')
 
@@ -165,6 +167,12 @@ async function main() {
   const tokens = await readIfExists(TOKENS_SRC)
   if (tokens !== null) {
     await fs.writeFile(path.join(OUT_DIR, 'tokens.css'), tokens, 'utf-8')
+  }
+
+  // copy theme-tokens.css (the --t-* light/dark values the components read)
+  const themeTokens = await readIfExists(THEME_TOKENS_SRC)
+  if (themeTokens !== null) {
+    await fs.writeFile(path.join(OUT_DIR, 'theme-tokens.css'), themeTokens, 'utf-8')
   }
 
   // copy reset.css (base reset the components' sizes assume)
