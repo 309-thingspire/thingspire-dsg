@@ -95,8 +95,9 @@ export default function Installation({
             <div className="install__manual-num">2</div>
             <div className="install__manual-body">
               <p className="install__manual-text">
-                Download <code>/r/theme-tokens.css</code> to <code>styles/theme-tokens.css</code> and
-                import it once at your app entry, so the colour tokens and dark mode work.
+                Download <code>/r/theme-tokens.css</code> and <code>/r/reset.css</code> into{' '}
+                <code>styles/</code> and import both once at your app entry, so the colour tokens,
+                dark mode and base sizing work. The CLI installs them for you.
               </p>
             </div>
           </div>

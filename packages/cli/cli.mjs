@@ -3,15 +3,22 @@
  *
  * Commands:
  *   npx @309-thingspire/ui init               Initialise design-library.json in cwd
+ *                                             and install the design CSS
  *   npx @309-thingspire/ui add <slug...>      Add component(s) from the registry
+ *                                             (installs the design CSS if missing)
  *   npx @309-thingspire/ui list               List available components
  *
  * Configuration is read from ./design-library.json:
  *   {
  *     "registry": "https://thingspire-dsg.vercel.app/r",
  *     "componentsDir": "components",
- *     "tokensCss": "styles/tokens.css"
+ *     "stylesDir": "styles"
  *   }
+ *
+ * `init` and `add` download STYLE_FILES from the registry into stylesDir,
+ * skipping files that already exist unless --overwrite is passed. Configs
+ * written by CLI 0.1.0 have `tokensCss` instead of `stylesDir`; its folder
+ * is used as stylesDir.
  *
  * Override registry per-invocation with --registry <url> or
  * THINGSPIRE_UI_REGISTRY env var.
@@ -21,6 +28,16 @@ import path from 'node:path'
 
 const DEFAULT_REGISTRY = 'https://thingspire-dsg.vercel.app/r'
 const CONFIG_FILE = 'design-library.json'
+const DEFAULT_CONFIG = {
+  registry: DEFAULT_REGISTRY,
+  componentsDir: 'components',
+  stylesDir: 'styles',
+}
+
+// CSS the components need, served at <registry>/<name>. theme-tokens.css
+// defines the --t-* colour variables (Light on :root, Dark under
+// [data-theme='dark']); reset.css is the base reset their sizes assume.
+const STYLE_FILES = ['theme-tokens.css', 'reset.css']
 
 function parseArgs(argv) {
   const args = { positional: [], flags: {} }
@@ -67,6 +84,25 @@ function getRegistry(flags, cfg) {
   )
 }
 
+function getStylesDir(cfg) {
+  if (cfg?.stylesDir) return cfg.stylesDir
+  if (cfg?.tokensCss) return path.dirname(cfg.tokensCss)
+  return DEFAULT_CONFIG.stylesDir
+}
+
+async function fetchText(url) {
+  const res = await fetch(url)
+  if (!res.ok) {
+    throw new Error(`HTTP ${res.status} ${res.statusText} — ${url}`)
+  }
+  // Guard against a host that answers a missing file with an HTML page.
+  const type = res.headers.get('content-type') ?? ''
+  if (type.includes('text/html')) {
+    throw new Error(`expected CSS, got ${type} — ${url}`)
+  }
+  return res.text()
+}
+
 async function fetchJson(url) {
   const res = await fetch(url)
   if (!res.ok) {
@@ -88,22 +124,50 @@ async function ensureDir(p) {
   await fs.mkdir(p, { recursive: true })
 }
 
-async function cmdInit(cwd, _flags) {
-  const existing = await loadConfig(cwd)
-  if (existing) {
-    console.log(`ℹ︎ ${CONFIG_FILE} already exists at ${existing.__path}`)
-    return
+// Download STYLE_FILES into the project's styles folder. Existing files are
+// kept unless `overwrite`; a failed download is reported and skipped so the
+// rest of the command still runs.
+async function installStyles(cwd, registry, stylesDir, overwrite) {
+  console.log(`\n▸ Installing styles from ${registry}`)
+  let written = 0
+  for (const name of STYLE_FILES) {
+    const dest = path.join(cwd, stylesDir, name)
+    const rel = path.relative(cwd, dest)
+    if (!overwrite && (await fileExists(dest))) {
+      console.log(`    skip (exists): ${rel}`)
+      continue
+    }
+    let css
+    try {
+      css = await fetchText(`${registry}/${name}`)
+    } catch (err) {
+      console.error(`  ❌ Could not fetch ${name}: ${err.message}`)
+      continue
+    }
+    await ensureDir(path.dirname(dest))
+    await fs.writeFile(dest, css, 'utf-8')
+    console.log(`    write: ${rel}`)
+    written++
   }
-  const config = {
-    registry: DEFAULT_REGISTRY,
-    componentsDir: 'components',
-    tokensCss: 'styles/tokens.css',
+  if (written > 0) {
+    const files = STYLE_FILES.map((n) => path.join(stylesDir, n)).join(' and ')
+    console.log(`  ✓ Import ${files} once at your app entry.`)
   }
-  const cfgPath = await writeConfig(cwd, config)
-  console.log(`✓ Created ${path.relative(cwd, cfgPath)}`)
+}
+
+async function cmdInit(cwd, flags) {
+  let cfg = await loadConfig(cwd)
+  if (cfg) {
+    console.log(`ℹ︎ ${CONFIG_FILE} already exists at ${cfg.__path}`)
+  } else {
+    cfg = { ...DEFAULT_CONFIG }
+    const cfgPath = await writeConfig(cwd, cfg)
+    console.log(`✓ Created ${path.relative(cwd, cfgPath)}`)
+  }
+  await installStyles(cwd, getRegistry(flags, cfg), getStylesDir(cfg), Boolean(flags.overwrite))
   console.log()
   console.log('Next steps:')
-  console.log('  1. (optional) edit registry URL or componentsDir.')
+  console.log('  1. (optional) edit registry URL, componentsDir or stylesDir.')
   console.log('  2. Run: npx @309-thingspire/ui add button')
 }
 
@@ -134,14 +198,12 @@ async function cmdAdd(cwd, flags, slugs) {
     console.error('   Usage: npx @309-thingspire/ui add <slug...>')
     process.exit(1)
   }
-  const cfg = (await loadConfig(cwd)) ?? {
-    registry: DEFAULT_REGISTRY,
-    componentsDir: 'components',
-    tokensCss: 'styles/tokens.css',
-  }
+  const cfg = (await loadConfig(cwd)) ?? { ...DEFAULT_CONFIG }
   const registry = getRegistry(flags, cfg)
   const componentsDir = cfg.componentsDir ?? 'components'
   const overwrite = Boolean(flags.overwrite)
+
+  await installStyles(cwd, registry, getStylesDir(cfg), overwrite)
 
   for (const slug of slugs) {
     console.log(`\n▸ Fetching ${slug} from ${registry}`)
@@ -227,15 +289,16 @@ Usage:
   npx @309-thingspire/ui <command> [options]
 
 Commands:
-  init                       Create design-library.json in the current directory
+  init                       Create design-library.json and install the design CSS
   add <slug...>              Copy component files from the registry into your project
+                             (also installs the design CSS if it is missing)
   list                       List components available in the registry
   search <query…>            Find icons by name (matches both Figma kebab-case and Icon* component name)
   help                       Show this message
 
 Options:
   --registry <url>           Override registry URL (default: ${DEFAULT_REGISTRY})
-  --overwrite                When adding components, overwrite existing local files
+  --overwrite                Overwrite existing local files (components and CSS)
   --limit <n>                Max results for \`search\` (default 50)
 
 Environment:
