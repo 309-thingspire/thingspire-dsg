@@ -84,7 +84,7 @@ export default function NotificationPreviewPage() {
             padding: spacing.scale['16'],
             display: 'grid',
             gap: spacing.scale['12'],
-            gridTemplateColumns: `repeat(auto-fit, minmax(${spacing.scale['224']}px, 1fr))`,
+            gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${spacing.scale['224']}px), 1fr))`,
           }}
         >
           <label style={{ display: 'grid', gap: spacing.scale['4'] }}>
@@ -229,7 +229,8 @@ export default function NotificationPreviewPage() {
 
           {visible ? (
             // Non-div wrapper: the docs site clears backgrounds on `main > section > section > div (> div)`.
-            <article>
+            // data-preview-fit: the docs site zooms the notification down if its content overflows a narrow panel.
+            <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
               <Notification
                 size={size}
                 status={status}
@@ -242,7 +243,7 @@ export default function NotificationPreviewPage() {
                 secondaryActionLabel={secondaryActionLabel}
                 onDismiss={dismissible ? () => setVisible(false) : undefined}
               />
-            </article>
+            </figure>
           ) : (
             <button
               type="button"
@@ -279,29 +280,34 @@ export default function NotificationPreviewPage() {
           <h2 style={{ margin: spacing.scale['0'] }}>Variant Matrix</h2>
           <div style={{ display: 'grid', gap: spacing.scale['16'] }}>
             {NOTIFICATION_SIZE_OPTIONS.map((sizeItem) => (
-              <div key={sizeItem} style={{ display: 'grid', gap: spacing.scale['8'] }}>
+              <div
+                key={sizeItem}
+                style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['8'] }}
+              >
                 <strong>{sizeItem.toUpperCase()}</strong>
                 <div
                   style={{
                     display: 'grid',
                     gap: spacing.scale['12'],
-                    gridTemplateColumns: `repeat(auto-fit, minmax(${spacing.scale['400']}px, 1fr))`,
+                    // 400px = the notification's own width; columns drop to one below that.
+                    gridTemplateColumns: `repeat(auto-fill, minmax(min(100%, ${spacing.scale['400']}px), 1fr))`,
                   }}
                 >
                   {NOTIFICATION_STATUS_OPTIONS.map((statusItem) => (
-                    <Notification
-                      key={`${sizeItem}-${statusItem}`}
-                      size={sizeItem}
-                      status={statusItem}
-                      title={title}
-                      description={description}
-                      showLeadIcon={showLeadIcon}
-                      showTailIcon={showTailIcon}
-                      showActions={showActions}
-                      primaryActionLabel={primaryActionLabel}
-                      secondaryActionLabel={secondaryActionLabel}
-                      onDismiss={dismissible ? () => undefined : undefined}
-                    />
+                    <figure key={`${sizeItem}-${statusItem}`} data-preview-fit style={{ margin: spacing.scale['0'] }}>
+                      <Notification
+                        size={sizeItem}
+                        status={statusItem}
+                        title={title}
+                        description={description}
+                        showLeadIcon={showLeadIcon}
+                        showTailIcon={showTailIcon}
+                        showActions={showActions}
+                        primaryActionLabel={primaryActionLabel}
+                        secondaryActionLabel={secondaryActionLabel}
+                        onDismiss={dismissible ? () => undefined : undefined}
+                      />
+                    </figure>
                   ))}
                 </div>
               </div>

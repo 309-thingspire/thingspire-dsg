@@ -75,7 +75,7 @@ export default function RadioPreviewPage() {
             backgroundColor: palette.gray['1'],
             padding: spacing.scale['16'],
             display: 'grid',
-            gridTemplateColumns: `repeat(auto-fit, minmax(${spacing.scale['224']}px, 1fr))`,
+            gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${spacing.scale['224']}px), 1fr))`,
             gap: spacing.scale['12'],
           }}
         >
@@ -217,7 +217,10 @@ export default function RadioPreviewPage() {
             }}
           >
             {SIZES.map((sizeItem) => (
-              <div key={sizeItem} style={{ display: 'grid', gap: spacing.scale['8'] }}>
+              <div
+                key={sizeItem}
+                style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['8'] }}
+              >
                 <h3
                   style={{
                     margin: spacing.scale['0'],
@@ -234,7 +237,9 @@ export default function RadioPreviewPage() {
                 <div
                   style={{
                     display: 'grid',
-                    gridTemplateColumns: `repeat(4, minmax(${spacing.scale['120']}px, 1fr))`,
+                    // At most 4 state cells per row (the original layout), dropping to fewer when a
+                    // 120px cell no longer fits: the column floor is max(120px, a quarter of the row).
+                    gridTemplateColumns: `repeat(auto-fill, minmax(min(100%, max(${spacing.scale['120']}px, calc((100% - ${3 * spacing.scale['12']}px) / 4))), 1fr))`,
                     gap: spacing.scale['12'],
                   }}
                 >

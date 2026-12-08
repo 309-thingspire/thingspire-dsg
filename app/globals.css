@@ -589,6 +589,25 @@ input, select, textarea {
   max-width: none !important;
   margin: 0 !important;
 }
+/* The previews stack their parts in grids with no column template. Such an
+ * implicit `auto` column grows to the widest child, so one wide variant
+ * pushes the whole preview past the panel. Pin it to the panel width; a grid
+ * that sets its own columns inline keeps them. */
+.pc-tabs__preview > main > section,
+.pc-tabs__preview > main > section > section,
+.pc-tabs__preview > main > section > div,
+.pc-tabs__preview > main > section > section > div {
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+/* Fixed-width components (a 1440px navigation bar, a 400px card) are wrapped
+ * in [data-preview-fit]; preview-code-tabs.tsx zooms them down to the panel
+ * width when they don't fit, instead of letting them overflow. */
+.pc-tabs__preview [data-preview-fit] {
+  display: block;
+  min-width: 0;
+  margin: 0;
+}
 /* Hide the redundant page-level title and description (the doc page already
  * shows the component name + lead description above the Examples tab). */
 .pc-tabs__preview > main > section > header { display: none !important; }
@@ -630,14 +649,25 @@ input, select, textarea {
 /* ==========================================================================
    Code block (standalone)
    ========================================================================== */
+/* The copy button gets its own column instead of floating over the code, so a
+ * long line scrolls beside it rather than running underneath it. */
 .code-block {
   position: relative;
+  display: flex;
+  align-items: flex-start;
   background: hsl(var(--code-bg));
   border: 1px solid hsl(var(--border));
   border-radius: var(--radius-md);
   overflow: hidden;
 }
+.code-block > .code-block__copy {
+  position: static;
+  flex-shrink: 0;
+  margin: 8px 8px 0 0;
+}
 .code-block pre {
+  flex: 1;
+  min-width: 0;
   margin: 0;
   padding: 16px 20px;
   font-size: 13px;
@@ -1056,4 +1086,11 @@ input, select, textarea {
   .on-this-page { display: none; }
   .hero h1 { font-size: 36px; }
   .hero__stats, .quickstart__grid { grid-template-columns: 1fr; }
+}
+/* Phones: the nav row (logo, three links, two icon buttons) is wider than the
+ * screen, so tighten it and keep only the logo mark. */
+@media (max-width: 520px) {
+  .oc-nav__inner { padding: 0 16px; gap: 16px; }
+  .oc-nav__links { gap: 16px; }
+  .oc-nav__logo > span:not(.oc-nav__logo-mark) { display: none; }
 }

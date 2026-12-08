@@ -55,7 +55,10 @@ export default function CellPreviewPage() {
             gap: spacing.scale['24'],
           }}
         >
-          <Cell expandable={expandable} />
+          {/* data-preview-fit: the docs site zooms the 280px instance down when the panel is narrower. */}
+          <figure data-preview-fit style={{ margin: spacing.scale['0'], minWidth: spacing.scale['0'] }}>
+            <Cell expandable={expandable} />
+          </figure>
         </section>
 
         {/* Variants — mirroring Figma carbonscope CellItem matrix
@@ -68,33 +71,46 @@ export default function CellPreviewPage() {
             padding: spacing.scale['24'],
             backgroundColor: colors.primitive.palette.base.white,
             display: 'grid',
-            gridTemplateColumns: `repeat(2, minmax(${spacing.scale['224']}px, 1fr))`,
+            // Cell is 280px wide; columns drop to one when two no longer fit.
+            gridTemplateColumns: `repeat(auto-fill, minmax(min(100%, ${spacing.scale['288']}px), 1fr))`,
             gap: spacing.scale['16'],
           }}
         >
-          <div style={{ display: 'grid', gap: spacing.scale['8'] }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['8'] }}>
             <span style={{ color: colors.primitive.palette.gray['9a'], fontSize: 12 }}>Default</span>
-            <Cell expandable={false} />
+            <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
+              <Cell expandable={false} />
+            </figure>
           </div>
-          <div style={{ display: 'grid', gap: spacing.scale['8'] }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['8'] }}>
             <span style={{ color: colors.primitive.palette.gray['9a'], fontSize: 12 }}>With badge</span>
-            <Cell expandable={false} badge />
+            <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
+              <Cell expandable={false} badge />
+            </figure>
           </div>
-          <div style={{ display: 'grid', gap: spacing.scale['8'] }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['8'] }}>
             <span style={{ color: colors.primitive.palette.gray['9a'], fontSize: 12 }}>With tail icons</span>
-            <Cell expandable={false} tailIcon1 tailIcon2 />
+            <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
+              <Cell expandable={false} tailIcon1 tailIcon2 />
+            </figure>
           </div>
-          <div style={{ display: 'grid', gap: spacing.scale['8'] }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['8'] }}>
             <span style={{ color: colors.primitive.palette.gray['9a'], fontSize: 12 }}>Active</span>
-            <Cell expandable={false} active />
+            <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
+              <Cell expandable={false} active />
+            </figure>
           </div>
-          <div style={{ display: 'grid', gap: spacing.scale['8'] }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['8'] }}>
             <span style={{ color: colors.primitive.palette.gray['9a'], fontSize: 12 }}>Expandable, collapsed</span>
-            <Cell expandable defaultExpanded={false} />
+            <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
+              <Cell expandable defaultExpanded={false} />
+            </figure>
           </div>
-          <div style={{ display: 'grid', gap: spacing.scale['8'] }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['8'] }}>
             <span style={{ color: colors.primitive.palette.gray['9a'], fontSize: 12 }}>Expandable, expanded</span>
-            <Cell expandable defaultExpanded />
+            <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
+              <Cell expandable defaultExpanded />
+            </figure>
           </div>
         </section>
       </section>

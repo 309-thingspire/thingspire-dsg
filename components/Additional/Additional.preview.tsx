@@ -61,7 +61,10 @@ export default function AdditionalPreviewPage() {
             backgroundColor: colors.primitive.palette.base.white,
           }}
         >
-          <Additional type={type} />
+          {/* data-preview-fit: the docs site zooms the 280px instance down when the panel is narrower. */}
+          <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
+            <Additional type={type} />
+          </figure>
         </section>
 
         <section style={{ display: 'grid', gap: spacing.scale['16'] }}>
@@ -78,10 +81,19 @@ export default function AdditionalPreviewPage() {
               gap: spacing.scale['8'],
             }}
           >
-            <Additional type="divider" />
-            <Additional type="caption" />
-            <Additional type="buttonStack" />
-            <Additional type="label" />
+            {/* alignSelf stretch: under alignItems flex-start the figure would size to its 280px content and never shrink. */}
+            <figure data-preview-fit style={{ margin: spacing.scale['0'], alignSelf: 'stretch' }}>
+              <Additional type="divider" />
+            </figure>
+            <figure data-preview-fit style={{ margin: spacing.scale['0'], alignSelf: 'stretch' }}>
+              <Additional type="caption" />
+            </figure>
+            <figure data-preview-fit style={{ margin: spacing.scale['0'], alignSelf: 'stretch' }}>
+              <Additional type="buttonStack" />
+            </figure>
+            <figure data-preview-fit style={{ margin: spacing.scale['0'], alignSelf: 'stretch' }}>
+              <Additional type="label" />
+            </figure>
           </div>
         </section>
       </section>

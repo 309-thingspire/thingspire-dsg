@@ -109,7 +109,7 @@ export default function AvatarPreviewPage() {
             backgroundColor: colors.semantic.theme.background.surface.neutral,
             padding: spacing.scale['16'],
             display: 'grid',
-            gridTemplateColumns: `repeat(auto-fit, minmax(${spacing.scale['224']}px, 1fr))`,
+            gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${spacing.scale['224']}px), 1fr))`,
             gap: spacing.scale['12'],
           }}
         >
@@ -246,7 +246,8 @@ export default function AvatarPreviewPage() {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: `repeat(${AVATAR_SIZE_OPTIONS.length}, minmax(${spacing.scale['40']}px, 1fr))`,
+              // Min column = the 2xl avatar (64px), so sizes wrap onto more rows instead of overflowing.
+              gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${spacing.scale['64']}px), 1fr))`,
               gap: spacing.scale['12'],
               alignItems: 'end',
             }}

@@ -89,7 +89,7 @@ export default function TogglePreviewPage() {
             backgroundColor: palette.gray['1'],
             padding: spacing.scale['16'],
             display: 'grid',
-            gridTemplateColumns: `repeat(auto-fit, minmax(${spacing.scale['224']}px, 1fr))`,
+            gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${spacing.scale['224']}px), 1fr))`,
             gap: spacing.scale['12'],
           }}
         >
@@ -235,7 +235,10 @@ export default function TogglePreviewPage() {
 
           <div style={{ display: 'grid', gap: spacing.scale['16'] }}>
             {SIZES.map((sizeItem) => (
-              <div key={sizeItem} style={{ display: 'grid', gap: spacing.scale['8'] }}>
+              <div
+                key={sizeItem}
+                style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['8'] }}
+              >
                 <span
                   style={{
                     color: textBase.staticDarkSecondary,
@@ -253,14 +256,16 @@ export default function TogglePreviewPage() {
                   <div
                     key={`${sizeItem}-${stateItem}`}
                     style={{
-                      display: 'grid',
-                      gridTemplateColumns: `${spacing.scale['96']}px 1fr 1fr`,
+                      // Same 96px label + two equal cells as before, but the cells wrap below on narrow panels.
+                      display: 'flex',
+                      flexWrap: 'wrap',
                       alignItems: 'center',
                       gap: spacing.scale['12'],
                     }}
                   >
                     <span
                       style={{
+                        flex: `0 0 ${spacing.scale['96']}px`,
                         color: textBase.staticDarkSecondary,
                         fontFamily: typography.scale.captionL.regular.fontFamily,
                         fontSize: typography.scale.captionL.regular.fontSize,
@@ -276,6 +281,7 @@ export default function TogglePreviewPage() {
                       <div
                         key={`${sizeItem}-${stateItem}-${activeItem ? 'on' : 'off'}`}
                         style={{
+                          flex: '1 1 0',
                           display: 'inline-flex',
                           alignItems: 'center',
                           gap: spacing.scale['8'],

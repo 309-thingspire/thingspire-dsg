@@ -103,12 +103,15 @@ export default function TextContainerPreviewPage() {
             justifyContent: align === 'center' ? 'center' : 'flex-start',
           }}
         >
-          <TextContainer
-            size={size}
-            align={align}
-            showDescription={showDescription}
-            showCaption={showCaption}
-          />
+          {/* data-preview-fit: the docs site zooms the instance down when the panel is narrower. */}
+          <figure data-preview-fit style={{ margin: spacing.scale['0'], minWidth: spacing.scale['0'] }}>
+            <TextContainer
+              size={size}
+              align={align}
+              showDescription={showDescription}
+              showCaption={showCaption}
+            />
+          </figure>
         </section>
 
         <section style={{ display: 'grid', gap: spacing.scale['12'] }}>
@@ -118,7 +121,8 @@ export default function TextContainerPreviewPage() {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+              // Columns drop to one when two 400px containers no longer fit side by side.
+              gridTemplateColumns: `repeat(auto-fill, minmax(min(100%, ${spacing.scale['400']}px), 1fr))`,
               gap: spacing.scale['24'],
               border: `1px solid ${colors.primitive.palette.gray['2']}`,
               borderRadius: spacing.scale['12'],
@@ -128,11 +132,16 @@ export default function TextContainerPreviewPage() {
           >
             {SIZES.flatMap((s) =>
               ALIGNS.map((a) => (
-                <div key={`${s}-${a}`} style={{ display: 'grid', gap: spacing.scale['6'] }}>
+                <div
+                  key={`${s}-${a}`}
+                  style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['6'] }}
+                >
                   <span style={{ fontSize: 11, color: colors.primitive.palette.gray['9a'] }}>
                     size={s} / align={a}
                   </span>
-                  <TextContainer size={s} align={a} />
+                  <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
+                    <TextContainer size={s} align={a} />
+                  </figure>
                 </div>
               )),
             )}

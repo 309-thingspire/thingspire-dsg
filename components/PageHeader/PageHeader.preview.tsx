@@ -78,15 +78,17 @@ export default function PageHeaderPreviewPage() {
             borderRadius: spacing.scale['12'],
             padding: spacing.scale['24'],
             backgroundColor: colors.primitive.palette.base.white,
-            overflow: 'auto',
           }}
         >
-          <PageHeader
-            showTop={showTop}
-            showBottom={showBottom}
-            showBackButton={showBackButton}
-            showDescription={showDescription}
-          />
+          {/* data-preview-fit: the docs site zooms the instance down when the panel is narrower. */}
+          <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
+            <PageHeader
+              showTop={showTop}
+              showBottom={showBottom}
+              showBackButton={showBackButton}
+              showDescription={showDescription}
+            />
+          </figure>
         </section>
 
         <section style={{ display: 'grid', gap: spacing.scale['12'] }}>
@@ -99,24 +101,31 @@ export default function PageHeaderPreviewPage() {
               borderRadius: spacing.scale['12'],
               padding: spacing.scale['16'],
               backgroundColor: colors.primitive.palette.base.white,
-              overflow: 'auto',
             }}
           >
-            <div style={{ display: 'grid', gap: spacing.scale['6'] }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['6'] }}>
               <span style={{ fontSize: 11, color: colors.primitive.palette.gray['9a'] }}>top + bottom</span>
-              <PageHeader />
+              <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
+                <PageHeader />
+              </figure>
             </div>
-            <div style={{ display: 'grid', gap: spacing.scale['6'] }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['6'] }}>
               <span style={{ fontSize: 11, color: colors.primitive.palette.gray['9a'] }}>top only</span>
-              <PageHeader showBottom={false} />
+              <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
+                <PageHeader showBottom={false} />
+              </figure>
             </div>
-            <div style={{ display: 'grid', gap: spacing.scale['6'] }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['6'] }}>
               <span style={{ fontSize: 11, color: colors.primitive.palette.gray['9a'] }}>bottom only</span>
-              <PageHeader showTop={false} />
+              <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
+                <PageHeader showTop={false} />
+              </figure>
             </div>
-            <div style={{ display: 'grid', gap: spacing.scale['6'] }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['6'] }}>
               <span style={{ fontSize: 11, color: colors.primitive.palette.gray['9a'] }}>no description</span>
-              <PageHeader showBottom={false} showDescription={false} />
+              <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
+                <PageHeader showBottom={false} showDescription={false} />
+              </figure>
             </div>
           </div>
         </section>

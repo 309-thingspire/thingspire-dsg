@@ -98,7 +98,7 @@ export default function AccordionPreviewPage() {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: `repeat(auto-fit, minmax(${spacing.scale['224']}px, 1fr))`,
+            gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${spacing.scale['224']}px), 1fr))`,
             gap: spacing.scale['12'],
           }}
         >
@@ -271,20 +271,23 @@ export default function AccordionPreviewPage() {
             Active Selection
           </h2>
 
-          <div style={{ width: spacing.scale['400'] }}>
-            <Accordion
-              title="Headline text"
-              description={showDescription ? 'Description' : undefined}
-              size={size}
-              expanded={expanded}
-              onExpandedChange={setExpanded}
-              disabled={disabled}
-              forceState={forceState}
-              showLeadingIcon={showLeadingIcon}
-            >
-              {showSlot ? <PreviewSlot /> : null}
-            </Accordion>
-          </div>
+          {/* data-preview-fit: the docs site zooms the 400px accordion down when the panel is narrower. */}
+          <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
+            <div style={{ width: spacing.scale['400'] }}>
+              <Accordion
+                title="Headline text"
+                description={showDescription ? 'Description' : undefined}
+                size={size}
+                expanded={expanded}
+                onExpandedChange={setExpanded}
+                disabled={disabled}
+                forceState={forceState}
+                showLeadingIcon={showLeadingIcon}
+              >
+                {showSlot ? <PreviewSlot /> : null}
+              </Accordion>
+            </div>
+          </figure>
         </section>
 
         <section
@@ -314,7 +317,10 @@ export default function AccordionPreviewPage() {
 
           <div style={{ display: 'grid', gap: spacing.scale['20'] }}>
             {SIZES.map((sizeItem) => (
-              <div key={sizeItem} style={{ display: 'grid', gap: spacing.scale['12'] }}>
+              <div
+                key={sizeItem}
+                style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['12'] }}
+              >
                 <span
                   style={{
                     color: colors.semantic.theme.text.base.staticDarkSecondary,
@@ -332,7 +338,10 @@ export default function AccordionPreviewPage() {
                   const mappedState = stateItem === 'default' || stateDisabled ? undefined : stateItem;
 
                   return (
-                    <div key={`${sizeItem}-${stateItem}`} style={{ display: 'grid', gap: spacing.scale['8'] }}>
+                    <div
+                      key={`${sizeItem}-${stateItem}`}
+                      style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['8'] }}
+                    >
                       <span
                         style={{
                           color: colors.semantic.theme.text.base.staticDarkSecondary,
@@ -345,30 +354,34 @@ export default function AccordionPreviewPage() {
                         {toTitle(stateItem)}
                       </span>
 
-                      <div style={{ display: 'grid', gap: spacing.scale['8'] }}>
-                        <div style={{ width: spacing.scale['400'] }}>
-                          <Accordion
-                            title="Headline text"
-                            size={sizeItem}
-                            expanded={false}
-                            disabled={stateDisabled}
-                            forceState={mappedState}
-                            description="Description"
-                          />
-                        </div>
+                      <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['8'] }}>
+                        <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
+                          <div style={{ width: spacing.scale['400'] }}>
+                            <Accordion
+                              title="Headline text"
+                              size={sizeItem}
+                              expanded={false}
+                              disabled={stateDisabled}
+                              forceState={mappedState}
+                              description="Description"
+                            />
+                          </div>
+                        </figure>
 
-                        <div style={{ width: spacing.scale['400'] }}>
-                          <Accordion
-                            title="Headline text"
-                            size={sizeItem}
-                            expanded
-                            disabled={stateDisabled}
-                            forceState={mappedState}
-                            description="Description"
-                          >
-                            <PreviewSlot />
-                          </Accordion>
-                        </div>
+                        <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
+                          <div style={{ width: spacing.scale['400'] }}>
+                            <Accordion
+                              title="Headline text"
+                              size={sizeItem}
+                              expanded
+                              disabled={stateDisabled}
+                              forceState={mappedState}
+                              description="Description"
+                            >
+                              <PreviewSlot />
+                            </Accordion>
+                          </div>
+                        </figure>
                       </div>
                     </div>
                   );

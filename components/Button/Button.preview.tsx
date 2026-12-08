@@ -96,7 +96,7 @@ export default function ButtonPreviewPage() {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: `repeat(auto-fit, minmax(${spacing.scale['224']}px, 1fr))`,
+            gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${spacing.scale['224']}px), 1fr))`,
             gap: spacing.scale['12'],
           }}
         >
@@ -342,20 +342,23 @@ export default function ButtonPreviewPage() {
           </h2>
 
           <div style={{ display: 'grid', gap: spacing.scale['12'] }}>
-            <Button
-              variant={variant}
-              size={size}
-              type={type}
-              shape={shape}
-              forceState={forceState}
-              disabled={disabled}
-              fullWidth={fullWidth}
-              leftIcon={leadIconNode}
-              rightIcon={tailIconNode}
-              badge={badgeNode}
-            >
-              {toTitle(variant)} Button
-            </Button>
+            {/* A long variant label with lg size + icons + badge can outgrow a narrow panel. */}
+            <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
+              <Button
+                variant={variant}
+                size={size}
+                type={type}
+                shape={shape}
+                forceState={forceState}
+                disabled={disabled}
+                fullWidth={fullWidth}
+                leftIcon={leadIconNode}
+                rightIcon={tailIconNode}
+                badge={badgeNode}
+              >
+                {toTitle(variant)} Button
+              </Button>
+            </figure>
           </div>
         </section>
 
@@ -387,7 +390,7 @@ export default function ButtonPreviewPage() {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: `repeat(auto-fit, minmax(${spacing.scale['224']}px, 1fr))`,
+              gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${spacing.scale['224']}px), 1fr))`,
               gap: spacing.scale['12'],
             }}
           >
@@ -396,6 +399,7 @@ export default function ButtonPreviewPage() {
                 key={item}
                 style={{
                   display: 'grid',
+                  gridTemplateColumns: 'minmax(0, 1fr)',
                   gap: spacing.scale['8'],
                   borderStyle: 'solid',
                   borderWidth: spacing.scale['1'],
@@ -416,20 +420,23 @@ export default function ButtonPreviewPage() {
                 >
                   {toTitle(item)}
                 </span>
-                <Button
-                  variant={item}
-                  size={size}
-                  type={type}
-                  shape={shape}
-                  forceState={forceState}
-                  disabled={disabled}
-                  fullWidth
-                  leftIcon={leadIconNode}
-                  rightIcon={tailIconNode}
-                  badge={badgeNode}
-                >
-                  {toTitle(item)}
-                </Button>
+                {/* "Destructive Secondary" + icons doesn't wrap (nowrap) and can exceed a one-column card. */}
+                <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
+                  <Button
+                    variant={item}
+                    size={size}
+                    type={type}
+                    shape={shape}
+                    forceState={forceState}
+                    disabled={disabled}
+                    fullWidth
+                    leftIcon={leadIconNode}
+                    rightIcon={tailIconNode}
+                    badge={badgeNode}
+                  >
+                    {toTitle(item)}
+                  </Button>
+                </figure>
               </div>
             ))}
           </div>
@@ -446,7 +453,6 @@ export default function ButtonPreviewPage() {
             display: 'grid',
             gap: spacing.scale['16'],
             backgroundColor: colors.semantic.theme.background.surface.neutral,
-            overflowX: 'auto',
           }}
         >
           <h2
@@ -502,7 +508,6 @@ export default function ButtonPreviewPage() {
             display: 'grid',
             gap: spacing.scale['16'],
             backgroundColor: colors.semantic.theme.background.surface.neutral,
-            overflowX: 'auto',
           }}
         >
           <h2
@@ -576,7 +581,7 @@ export default function ButtonPreviewPage() {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: `repeat(auto-fit, minmax(${spacing.scale['224']}px, 1fr))`,
+              gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${spacing.scale['224']}px), 1fr))`,
               gap: spacing.scale['12'],
             }}
           >
@@ -620,7 +625,6 @@ export default function ButtonPreviewPage() {
             display: 'grid',
             gap: spacing.scale['16'],
             backgroundColor: colors.semantic.theme.background.surface.neutral,
-            overflowX: 'auto',
           }}
         >
           <h2

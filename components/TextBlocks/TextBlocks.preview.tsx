@@ -92,10 +92,12 @@ export default function TextBlocksPreviewPage() {
             backgroundColor: colors.primitive.palette.base.white,
             display: 'flex',
             justifyContent: 'center',
-            overflow: 'auto',
           }}
         >
-          <TextBlocks blocks={blocks} />
+          {/* data-preview-fit: the docs site zooms the instance down when the panel is narrower. */}
+          <figure data-preview-fit style={{ margin: spacing.scale['0'], minWidth: spacing.scale['0'] }}>
+            <TextBlocks blocks={blocks} />
+          </figure>
         </section>
 
         <section style={{ display: 'grid', gap: spacing.scale['12'] }}>
@@ -108,13 +110,14 @@ export default function TextBlocksPreviewPage() {
               borderRadius: spacing.scale['12'],
               padding: spacing.scale['16'],
               backgroundColor: colors.primitive.palette.base.white,
-              overflow: 'auto',
             }}
           >
             {[1, 2, 3, 4, 5].map((n) => (
-              <div key={n} style={{ display: 'grid', gap: spacing.scale['6'] }}>
+              <div key={n} style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['6'] }}>
                 <span style={{ fontSize: 11, color: colors.primitive.palette.gray['9a'] }}>{n} block</span>
-                <TextBlocks blocks={ALL_BLOCKS.slice(0, n)} />
+                <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
+                  <TextBlocks blocks={ALL_BLOCKS.slice(0, n)} />
+                </figure>
               </div>
             ))}
           </div>
@@ -130,19 +133,20 @@ export default function TextBlocksPreviewPage() {
               borderRadius: spacing.scale['12'],
               padding: spacing.scale['16'],
               backgroundColor: colors.primitive.palette.base.white,
-              overflow: 'auto',
             }}
           >
             {COLORS.map((c) => (
-              <div key={c} style={{ display: 'grid', gap: spacing.scale['6'] }}>
+              <div key={c} style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['6'] }}>
                 <span style={{ fontSize: 11, color: colors.primitive.palette.gray['9a'] }}>dotColor={c}</span>
-                <TextBlocks
-                  blocks={[
-                    { id: `${c}-1`, title: 'Title 01', label: 'Label 01', dotColor: c },
-                    { id: `${c}-2`, title: 'Title 02', label: 'Label 02', dotColor: c },
-                    { id: `${c}-3`, title: 'Title 03', label: 'Label 03', dotColor: c },
-                  ]}
-                />
+                <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
+                  <TextBlocks
+                    blocks={[
+                      { id: `${c}-1`, title: 'Title 01', label: 'Label 01', dotColor: c },
+                      { id: `${c}-2`, title: 'Title 02', label: 'Label 02', dotColor: c },
+                      { id: `${c}-3`, title: 'Title 03', label: 'Label 03', dotColor: c },
+                    ]}
+                  />
+                </figure>
               </div>
             ))}
           </div>

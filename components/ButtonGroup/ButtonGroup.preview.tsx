@@ -99,7 +99,7 @@ export default function ButtonGroupPreviewPage() {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: `repeat(auto-fit, minmax(${spacing.scale['224']}px, 1fr))`,
+            gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${spacing.scale['224']}px), 1fr))`,
             gap: spacing.scale['12'],
           }}
         >
@@ -340,7 +340,10 @@ export default function ButtonGroupPreviewPage() {
             Active Selection
           </h2>
 
-          <ButtonGroup size={size} shape={shape} items={previewItems} forceState={forceState} />
+          {/* data-preview-fit: the docs site zooms the ~506px lg group down when the panel is narrower. */}
+          <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
+            <ButtonGroup size={size} shape={shape} items={previewItems} forceState={forceState} />
+          </figure>
         </section>
 
         <section
@@ -370,7 +373,10 @@ export default function ButtonGroupPreviewPage() {
 
           <div style={{ display: 'grid', gap: spacing.scale['16'] }}>
             {SHAPES.map((shapeItem) => (
-              <div key={shapeItem} style={{ display: 'grid', gap: spacing.scale['8'] }}>
+              <div
+                key={shapeItem}
+                style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['8'] }}
+              >
                 <span
                   style={{
                     color: colors.semantic.theme.text.base.staticDarkSecondary,
@@ -384,13 +390,14 @@ export default function ButtonGroupPreviewPage() {
                 </span>
 
                 {SIZES.map((sizeItem) => (
-                  <ButtonGroup
-                    key={`${shapeItem}-${sizeItem}`}
-                    size={sizeItem}
-                    shape={shapeItem}
-                    items={createPreviewItems(type, false, 1, type === 'default', type === 'default', type === 'default')}
-                    forceState="default"
-                  />
+                  <figure key={`${shapeItem}-${sizeItem}`} data-preview-fit style={{ margin: spacing.scale['0'] }}>
+                    <ButtonGroup
+                      size={sizeItem}
+                      shape={shapeItem}
+                      items={createPreviewItems(type, false, 1, type === 'default', type === 'default', type === 'default')}
+                      forceState="default"
+                    />
+                  </figure>
                 ))}
               </div>
             ))}

@@ -101,7 +101,7 @@ export default function PaginationPreviewPage() {
             backgroundColor: colors.primitive.palette.gray['1'],
             padding: spacing.scale['16'],
             display: 'grid',
-            gridTemplateColumns: `repeat(auto-fit, minmax(${spacing.scale['224']}px, 1fr))`,
+            gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${spacing.scale['224']}px), 1fr))`,
             gap: spacing.scale['12'],
           }}
         >
@@ -279,26 +279,29 @@ export default function PaginationPreviewPage() {
             Live Preview
           </h2>
 
-          <Pagination
-            type={type}
-            size={size}
-            interactionState={interactionState}
-            showDots={showDots}
-            dotCount={DOT_OPTIONS.length}
-            activeDotIndex={activeDotIndex}
-            numberItems={numberItems}
-            onPrevClick={() => setLastAction('Prev')}
-            onNextClick={() => setLastAction('Next')}
-            onNumberClick={(id) => {
-              setLastAction(`Page: ${id}`);
-              const parsed = id.replace('page-', '');
-              if (PAGE_OPTIONS.includes(parsed as (typeof PAGE_OPTIONS)[number])) {
-                setActivePage(parsed as (typeof PAGE_OPTIONS)[number]);
-              }
-            }}
-            onLeftButtonClick={() => setLastAction('Left Button')}
-            onRightButtonClick={() => setLastAction('Right Button')}
-          />
+          {/* data-preview-fit zooms the pagination down in narrow panels; maxWidth caps the centred figure. */}
+          <figure data-preview-fit style={{ margin: spacing.scale['0'], maxWidth: '100%' }}>
+            <Pagination
+              type={type}
+              size={size}
+              interactionState={interactionState}
+              showDots={showDots}
+              dotCount={DOT_OPTIONS.length}
+              activeDotIndex={activeDotIndex}
+              numberItems={numberItems}
+              onPrevClick={() => setLastAction('Prev')}
+              onNextClick={() => setLastAction('Next')}
+              onNumberClick={(id) => {
+                setLastAction(`Page: ${id}`);
+                const parsed = id.replace('page-', '');
+                if (PAGE_OPTIONS.includes(parsed as (typeof PAGE_OPTIONS)[number])) {
+                  setActivePage(parsed as (typeof PAGE_OPTIONS)[number]);
+                }
+              }}
+              onLeftButtonClick={() => setLastAction('Left Button')}
+              onRightButtonClick={() => setLastAction('Right Button')}
+            />
+          </figure>
 
           <p
             style={{

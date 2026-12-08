@@ -76,7 +76,7 @@ export default function BannerPreviewPage() {
             backgroundColor: palette.gray['1'],
             padding: spacing.scale['16'],
             display: 'grid',
-            gridTemplateColumns: `repeat(auto-fit, minmax(${spacing.scale['224']}px, 1fr))`,
+            gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${spacing.scale['224']}px), 1fr))`,
             gap: spacing.scale['12'],
           }}
         >
@@ -192,12 +192,15 @@ export default function BannerPreviewPage() {
             Active Selection
           </h2>
 
-          <Banner
-            direction={direction}
-            state={state === 'auto' ? undefined : state}
-            interactive={interactive}
-            showBadge={showBadge}
-          />
+          {/* data-preview-fit: the docs site zooms the banner down when the panel is narrower. */}
+          <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
+            <Banner
+              direction={direction}
+              state={state === 'auto' ? undefined : state}
+              interactive={interactive}
+              showBadge={showBadge}
+            />
+          </figure>
         </section>
 
         <section
@@ -225,11 +228,19 @@ export default function BannerPreviewPage() {
             Variant Matrix
           </h2>
 
-          <div style={{ display: 'grid', gap: spacing.scale['16'] }}>
-            <Banner direction="horizontal" state="default" interactive={false} />
-            <Banner direction="horizontal" state="hover" interactive={false} />
-            <Banner direction="vertical" state="default" interactive={false} />
-            <Banner direction="vertical" state="hover" interactive={false} />
+          <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['16'] }}>
+            <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
+              <Banner direction="horizontal" state="default" interactive={false} />
+            </figure>
+            <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
+              <Banner direction="horizontal" state="hover" interactive={false} />
+            </figure>
+            <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
+              <Banner direction="vertical" state="default" interactive={false} />
+            </figure>
+            <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
+              <Banner direction="vertical" state="hover" interactive={false} />
+            </figure>
           </div>
         </section>
       </section>

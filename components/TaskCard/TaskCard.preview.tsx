@@ -79,7 +79,7 @@ export default function TaskCardPreviewPage() {
             backgroundColor: palette.gray['1'],
             padding: spacing.scale['16'],
             display: 'grid',
-            gridTemplateColumns: `repeat(auto-fit, minmax(${spacing.scale['224']}px, 1fr))`,
+            gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${spacing.scale['224']}px), 1fr))`,
             gap: spacing.scale['12'],
           }}
         >
@@ -190,14 +190,17 @@ export default function TaskCardPreviewPage() {
             Active Selection
           </h2>
 
-          <TaskCard
-            state={state === 'auto' ? undefined : state}
-            interactive={interactive}
-            description={
-              showDescription ? 'Design better and spend less time without restricting creative freedom.' : ''
-            }
-            tags={tags}
-          />
+          {/* data-preview-fit: the docs site zooms the 400px card down when the panel is narrower. */}
+          <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
+            <TaskCard
+              state={state === 'auto' ? undefined : state}
+              interactive={interactive}
+              description={
+                showDescription ? 'Design better and spend less time without restricting creative freedom.' : ''
+              }
+              tags={tags}
+            />
+          </figure>
         </section>
 
         <section
@@ -225,9 +228,13 @@ export default function TaskCardPreviewPage() {
             Variant Matrix
           </h2>
 
-          <div style={{ display: 'grid', gap: spacing.scale['12'] }}>
-            <TaskCard state="default" interactive={false} />
-            <TaskCard state="hover" interactive={false} />
+          <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['12'] }}>
+            <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
+              <TaskCard state="default" interactive={false} />
+            </figure>
+            <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
+              <TaskCard state="hover" interactive={false} />
+            </figure>
           </div>
         </section>
       </section>

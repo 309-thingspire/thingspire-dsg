@@ -115,7 +115,7 @@ export default function TabMenuPreviewPage() {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: `repeat(auto-fit, minmax(${spacing.scale['224']}px, 1fr))`,
+            gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${spacing.scale['224']}px), 1fr))`,
             gap: spacing.scale['12'],
           }}
         >
@@ -274,20 +274,22 @@ export default function TabMenuPreviewPage() {
               borderColor: colors.semantic.theme.border.base.neutral,
               borderRadius: spacing.scale['12'],
               backgroundColor: colors.semantic.theme.background.surface.default,
-              overflowX: 'auto',
               display: 'flex',
               justifyContent: 'flex-start',
             }}
           >
-            <TabMenu
-              type={type}
-              size={size}
-              items={items}
-              selectedId={selectedId}
-              disabled={disabled}
-              forceItemState={state}
-              onSelectedIdChange={setSelectedId}
-            />
+            {/* data-preview-fit: the docs site zooms the tab bar down when the panel is narrower. */}
+            <figure data-preview-fit style={{ margin: spacing.scale['0'], minWidth: spacing.scale['0'] }}>
+              <TabMenu
+                type={type}
+                size={size}
+                items={items}
+                selectedId={selectedId}
+                disabled={disabled}
+                forceItemState={state}
+                onSelectedIdChange={setSelectedId}
+              />
+            </figure>
           </div>
 
           <p

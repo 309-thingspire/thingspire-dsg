@@ -57,7 +57,10 @@ export default function UserPreviewPage() {
             backgroundColor: colors.primitive.palette.base.white,
           }}
         >
-          <User proBadge={proBadge} showCaption={showCaption} showAvatar={showAvatar} />
+          {/* data-preview-fit: the docs site zooms the 280px instance down when the panel is narrower. */}
+          <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
+            <User proBadge={proBadge} showCaption={showCaption} showAvatar={showAvatar} />
+          </figure>
         </section>
       </section>
     </main>

@@ -76,7 +76,7 @@ export default function RadioLabelPreviewPage() {
             backgroundColor: palette.gray['1'],
             padding: spacing.scale['16'],
             display: 'grid',
-            gridTemplateColumns: `repeat(auto-fit, minmax(${spacing.scale['224']}px, 1fr))`,
+            gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${spacing.scale['224']}px), 1fr))`,
             gap: spacing.scale['12'],
           }}
         >
@@ -238,7 +238,10 @@ export default function RadioLabelPreviewPage() {
 
           <div style={{ display: 'grid', gap: spacing.scale['16'] }}>
             {SIZES.map((sizeItem) => (
-              <div key={sizeItem} style={{ display: 'grid', gap: spacing.scale['8'] }}>
+              <div
+                key={sizeItem}
+                style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['8'] }}
+              >
                 <h3
                   style={{
                     margin: spacing.scale['0'],
@@ -255,7 +258,7 @@ export default function RadioLabelPreviewPage() {
                 <div
                   style={{
                     display: 'grid',
-                    gridTemplateColumns: `repeat(2, minmax(${spacing.scale['288']}px, 1fr))`,
+                    gridTemplateColumns: `repeat(auto-fill, minmax(min(100%, ${spacing.scale['288']}px), 1fr))`,
                     gap: spacing.scale['12'],
                   }}
                 >
