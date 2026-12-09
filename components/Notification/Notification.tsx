@@ -83,6 +83,14 @@ function toTypographyStyle(token: TypographyToken) {
   };
 }
 
+function hasContent(node: React.ReactNode): boolean {
+  if (node === undefined || node === null || node === false) {
+    return false;
+  }
+
+  return typeof node !== 'string' || node.trim().length > 0;
+}
+
 function resolveLiveRole(status: NotificationStatus): 'alert' | 'status' {
   if (status === 'warning' || status === 'destructive') {
     return 'alert';
@@ -96,6 +104,8 @@ export function Notification({
   status = 'info',
   title = 'Title',
   description = 'Description',
+  floating = true,
+  truncateTitle,
   showLeadIcon = true,
   showTailIcon = true,
   showActions = true,
@@ -116,8 +126,13 @@ export function Notification({
   const sizeConfig = SIZE_CONFIG[size];
   const role = resolveLiveRole(status);
 
-  const shouldRenderDescription = size === 'md' && description.trim().length > 0;
+  const truncate = truncateTitle ?? sizeConfig.truncateTitle;
+  const shouldRenderDescription = size === 'md' && hasContent(description);
   const shouldRenderActions = size === 'md' && showActions;
+  // sm has no action row in Figma. A custom action node passed to sm sits at the end of the line
+  // (e.g. a shortcut button on a one-line notice); the placeholder buttons are never drawn there.
+  const shouldRenderInlineActions =
+    size === 'sm' && showActions && (hasContent(primaryAction) || hasContent(secondaryAction));
 
   const defaultLeadIcon = (
     <IconSlot color={STATUS_ICON_COLOR_MAP[status]}>
@@ -138,7 +153,7 @@ export function Notification({
       aria-live={role === 'alert' ? 'assertive' : 'polite'}
       aria-atomic="true"
       style={{
-        width: spacing.scale['400'],
+        width: floating ? spacing.scale['400'] : '100%',
         maxWidth: '100%',
         display: 'flex',
         alignItems: sizeConfig.alignItems,
@@ -149,7 +164,7 @@ export function Notification({
         borderColor: theme.border.base.neutral,
         borderRadius: radius.scale.xl,
         backgroundColor: theme.background.surface.default,
-        boxShadow: shadows.tooltip.sm.css,
+        boxShadow: floating ? shadows.tooltip.sm.css : 'none',
         boxSizing: 'border-box',
         ...style,
       }}
@@ -193,9 +208,9 @@ export function Notification({
               margin: spacing.scale['0'],
               width: '100%',
               color: theme.text.base.primary,
-              overflow: sizeConfig.truncateTitle ? 'hidden' : 'visible',
-              textOverflow: sizeConfig.truncateTitle ? 'ellipsis' : 'clip',
-              whiteSpace: sizeConfig.truncateTitle ? 'nowrap' : 'normal',
+              overflow: truncate ? 'hidden' : 'visible',
+              textOverflow: truncate ? 'ellipsis' : 'clip',
+              whiteSpace: truncate ? 'nowrap' : 'normal',
               ...toTypographyStyle(typography.scale.bodyS.medium),
             }}
           >
@@ -248,6 +263,20 @@ export function Notification({
           </div>
         ) : null}
       </div>
+
+      {shouldRenderInlineActions ? (
+        <div
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: spacing.scale['8'],
+            flexShrink: spacing.scale['0'],
+          }}
+        >
+          {hasContent(primaryAction) ? primaryAction : null}
+          {hasContent(secondaryAction) ? secondaryAction : null}
+        </div>
+      ) : null}
 
       {showTailIcon ? (
         onDismiss ? (

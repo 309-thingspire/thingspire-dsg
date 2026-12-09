@@ -25,6 +25,7 @@ type SizeConfig = {
   labelTypography: TypographyToken;
 };
 
+const palette = colors.primitive.palette;
 const theme = colors.semantic.theme;
 
 const SIZE_CONFIG: Record<ChipSize, SizeConfig> = {
@@ -274,6 +275,17 @@ function renderCloseVisual(state: InteractionState, sizeConfig: SizeConfig): Rea
   );
 }
 
+// A dismissible chip's mark sits on an unselected chip as often as a selected one; the selected
+// colour (brand at half opacity) only reads well next to the brand label, so unselected chips use
+// the secondary icon colour.
+function resolveDismissIcon(state: InteractionState, selected: boolean): { color: string; opacity: number } {
+  if (selected || state === 'disabled') {
+    return resolveCloseIcon(state);
+  }
+
+  return { color: theme.icon.base.secondary, opacity: 1 };
+}
+
 export function Chip({
   type = 'default',
   size = 'md',
@@ -285,6 +297,10 @@ export function Chip({
   avatarInitial = 'B',
   leadingIcon,
   trailingIcon,
+  showLeadingIcon = true,
+  onDismiss,
+  dismissAriaLabel = 'Remove',
+  className,
   style,
   children = 'Label',
   onMouseEnter,
@@ -295,95 +311,231 @@ export function Chip({
 }: ChipProps) {
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
+  const [dismissHovered, setDismissHovered] = useState(false);
+  const [dismissFocused, setDismissFocused] = useState(false);
 
   const sizeConfig = SIZE_CONFIG[size];
-  const interactionState = resolveInteractionState(disabled, forceState, hovered, focused);
+  const dismissible = onDismiss !== undefined;
+  // Hovering or focusing either button of a dismissible chip lights the whole chip.
+  const interactionState = resolveInteractionState(
+    disabled,
+    forceState,
+    hovered || dismissHovered,
+    focused || dismissFocused,
+  );
   const visualDisabled = interactionState === 'disabled';
   const normalizedInitial = (avatarInitial.trim() || 'B').charAt(0).toUpperCase();
   const textColor = resolveTextColor(interactionState, selected);
-  const leadVisual = leadingIcon ?? renderLeadVisual(type, interactionState, selected, sizeConfig, normalizedInitial);
-  const closeVisual = selected ? trailingIcon ?? renderCloseVisual(interactionState, sizeConfig) : null;
+  const leadVisual = showLeadingIcon
+    ? leadingIcon ?? renderLeadVisual(type, interactionState, selected, sizeConfig, normalizedInitial)
+    : null;
+  const closeVisual =
+    selected && !dismissible ? trailingIcon ?? renderCloseVisual(interactionState, sizeConfig) : null;
 
+  const surfaceStyle: React.CSSProperties = {
+    borderStyle: 'solid',
+    borderWidth: border.width['1'],
+    borderColor: resolveBorderColor(interactionState, selected),
+    borderRadius: resolveBorderRadius(shape, sizeConfig.roundedRadius),
+    backgroundColor: resolveBackgroundColor(interactionState),
+    color: textColor,
+    boxShadow: resolveContainerShadow(interactionState),
+    fontFamily: sizeConfig.labelTypography.fontFamily,
+    fontSize: sizeConfig.labelTypography.fontSize,
+    fontWeight: sizeConfig.labelTypography.fontWeight,
+    lineHeight: `${sizeConfig.labelTypography.lineHeight}px`,
+    letterSpacing: `${sizeConfig.labelTypography.letterSpacing}px`,
+    whiteSpace: 'nowrap',
+    userSelect: 'none',
+    overflow: 'clip',
+    outline: 'none',
+  };
+
+  const label = (
+    <span
+      style={{
+        display: 'inline-flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        paddingInline: spacing.scale['4'],
+        paddingBlock: spacing.scale['0'],
+      }}
+    >
+      {children}
+    </span>
+  );
+
+  const mainHandlers = {
+    onMouseEnter: (event: React.MouseEvent<HTMLButtonElement>) => {
+      if (!visualDisabled) {
+        setHovered(true);
+      }
+      onMouseEnter?.(event);
+    },
+    onMouseLeave: (event: React.MouseEvent<HTMLButtonElement>) => {
+      if (!visualDisabled) {
+        setHovered(false);
+      }
+      onMouseLeave?.(event);
+    },
+    onFocus: (event: React.FocusEvent<HTMLButtonElement>) => {
+      if (!visualDisabled) {
+        setFocused(true);
+      }
+      onFocus?.(event);
+    },
+    onBlur: (event: React.FocusEvent<HTMLButtonElement>) => {
+      if (!visualDisabled) {
+        setFocused(false);
+      }
+      onBlur?.(event);
+    },
+  };
+
+  if (!dismissible) {
+    return (
+      <button
+        type={htmlType}
+        aria-pressed={selected || undefined}
+        disabled={visualDisabled}
+        className={className}
+        data-chip-type={type}
+        data-chip-size={size}
+        data-chip-shape={shape}
+        data-chip-state={interactionState}
+        data-chip-selected={selected || undefined}
+        {...mainHandlers}
+        style={{
+          display: 'inline-flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          width: 'fit-content',
+          minHeight: sizeConfig.minHeight,
+          gap: sizeConfig.gap,
+          paddingInline: sizeConfig.paddingX,
+          paddingBlock: sizeConfig.paddingY,
+          ...surfaceStyle,
+          cursor: visualDisabled ? 'not-allowed' : 'pointer',
+          ...style,
+        }}
+        {...props}
+      >
+        {leadVisual}
+
+        {label}
+
+        {closeVisual}
+      </button>
+    );
+  }
+
+  const dismissIcon = resolveDismissIcon(interactionState, selected);
+
+  // Two sibling buttons inside one bordered surface: a button cannot hold another button.
+  // The spacing matches the single-button chip: paddingX · lead · gap · label · gap · mark · paddingX.
   return (
-    <button
-      type={htmlType}
-      aria-pressed={selected || undefined}
-      disabled={visualDisabled}
+    <span
+      className={className}
       data-chip-type={type}
       data-chip-size={size}
       data-chip-shape={shape}
       data-chip-state={interactionState}
       data-chip-selected={selected || undefined}
-      onMouseEnter={(event) => {
-        if (!visualDisabled) {
-          setHovered(true);
-        }
-        onMouseEnter?.(event);
-      }}
-      onMouseLeave={(event) => {
-        if (!visualDisabled) {
-          setHovered(false);
-        }
-        onMouseLeave?.(event);
-      }}
-      onFocus={(event) => {
-        if (!visualDisabled) {
-          setFocused(true);
-        }
-        onFocus?.(event);
-      }}
-      onBlur={(event) => {
-        if (!visualDisabled) {
-          setFocused(false);
-        }
-        onBlur?.(event);
-      }}
+      data-chip-dismissible="true"
       style={{
         display: 'inline-flex',
         alignItems: 'center',
-        justifyContent: 'center',
         width: 'fit-content',
         minHeight: sizeConfig.minHeight,
+        boxSizing: 'border-box',
         gap: sizeConfig.gap,
-        paddingInline: sizeConfig.paddingX,
-        paddingBlock: sizeConfig.paddingY,
-        borderStyle: 'solid',
-        borderWidth: border.width['1'],
-        borderColor: resolveBorderColor(interactionState, selected),
-        borderRadius: resolveBorderRadius(shape, sizeConfig.roundedRadius),
-        backgroundColor: resolveBackgroundColor(interactionState),
-        color: textColor,
-        boxShadow: resolveContainerShadow(interactionState),
-        fontFamily: sizeConfig.labelTypography.fontFamily,
-        fontSize: sizeConfig.labelTypography.fontSize,
-        fontWeight: sizeConfig.labelTypography.fontWeight,
-        lineHeight: `${sizeConfig.labelTypography.lineHeight}px`,
-        letterSpacing: `${sizeConfig.labelTypography.letterSpacing}px`,
-        whiteSpace: 'nowrap',
-        userSelect: 'none',
-        overflow: 'clip',
-        outline: 'none',
-        cursor: visualDisabled ? 'not-allowed' : 'pointer',
+        paddingInlineEnd: sizeConfig.paddingX,
+        ...surfaceStyle,
+        cursor: visualDisabled ? 'not-allowed' : undefined,
         ...style,
       }}
-      {...props}
     >
-      {leadVisual}
+      <button
+        type={htmlType}
+        aria-pressed={selected || undefined}
+        disabled={visualDisabled}
+        {...mainHandlers}
+        style={{
+          display: 'inline-flex',
+          alignItems: 'center',
+          alignSelf: 'stretch',
+          gap: sizeConfig.gap,
+          margin: spacing.scale['0'],
+          paddingInlineStart: sizeConfig.paddingX,
+          paddingInlineEnd: spacing.scale['0'],
+          paddingBlock: sizeConfig.paddingY,
+          borderStyle: 'none',
+          borderRadius: 'inherit',
+          backgroundColor: palette.base.transparent,
+          color: 'inherit',
+          font: 'inherit',
+          letterSpacing: 'inherit',
+          cursor: visualDisabled ? 'not-allowed' : 'pointer',
+          outline: 'none',
+        }}
+        {...props}
+      >
+        {leadVisual}
 
-      <span
+        {label}
+      </button>
+
+      <button
+        type="button"
+        aria-label={dismissAriaLabel}
+        disabled={visualDisabled}
+        onClick={onDismiss}
+        onMouseEnter={() => {
+          if (!visualDisabled) {
+            setDismissHovered(true);
+          }
+        }}
+        onMouseLeave={() => {
+          if (!visualDisabled) {
+            setDismissHovered(false);
+          }
+        }}
+        onFocus={() => {
+          if (!visualDisabled) {
+            setDismissFocused(true);
+          }
+        }}
+        onBlur={() => {
+          if (!visualDisabled) {
+            setDismissFocused(false);
+          }
+        }}
         style={{
           display: 'inline-flex',
           alignItems: 'center',
           justifyContent: 'center',
-          paddingInline: spacing.scale['4'],
-          paddingBlock: spacing.scale['0'],
+          flexShrink: 0,
+          margin: spacing.scale['0'],
+          padding: spacing.scale['0'],
+          borderStyle: 'none',
+          borderRadius: radius.scale.full,
+          backgroundColor: palette.base.transparent,
+          color: 'inherit',
+          cursor: visualDisabled ? 'not-allowed' : 'pointer',
+          outline: 'none',
         }}
       >
-        {children}
-      </span>
-
-      {closeVisual}
-    </button>
+        {trailingIcon ?? (
+          <IconSlot
+            size={sizeConfig.iconSize}
+            color={dismissIcon.color}
+            opacity={dismissHovered && !visualDisabled ? 1 : dismissIcon.opacity}
+          >
+            <IconCloseLine />
+          </IconSlot>
+        )}
+      </button>
+    </span>
   );
 }
 

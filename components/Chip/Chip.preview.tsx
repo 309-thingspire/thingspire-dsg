@@ -29,6 +29,9 @@ export default function ChipPreviewPage() {
   const [selected, setSelected] = useState(false);
   const [label, setLabel] = useState('Label');
   const [avatarInitial, setAvatarInitial] = useState('B');
+  const [showLeadingIcon, setShowLeadingIcon] = useState(true);
+  const [dismissible, setDismissible] = useState(false);
+  const [dismissed, setDismissed] = useState(false);
 
   const forceState = useMemo(() => state, [state]);
 
@@ -167,6 +170,44 @@ export default function ChipPreviewPage() {
             <span>Selected</span>
             <input type="checkbox" checked={selected} onChange={(event) => setSelected(event.target.checked)} />
           </label>
+
+          <label
+            style={{
+              minHeight: spacing.scale['40'],
+              borderStyle: 'solid',
+              borderWidth: border.width['1'],
+              borderColor: colors.semantic.theme.border.base.neutral,
+              borderRadius: radius.scale.md,
+              paddingInline: spacing.scale['12'],
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: spacing.scale['8'],
+              backgroundColor: colors.semantic.theme.background.input.normal,
+            }}
+          >
+            <span>Lead Icon</span>
+            <input type="checkbox" checked={selected} onChange={(event) => setSelected(event.target.checked)} />
+          </label>
+
+          <label
+            style={{
+              minHeight: spacing.scale['40'],
+              borderStyle: 'solid',
+              borderWidth: border.width['1'],
+              borderColor: colors.semantic.theme.border.base.neutral,
+              borderRadius: radius.scale.md,
+              paddingInline: spacing.scale['12'],
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: spacing.scale['8'],
+              backgroundColor: colors.semantic.theme.background.input.normal,
+            }}
+          >
+            <span>Dismiss Button</span>
+            <input type="checkbox" checked={selected} onChange={(event) => setSelected(event.target.checked)} />
+          </label>
         </section>
 
         <section
@@ -182,9 +223,24 @@ export default function ChipPreviewPage() {
           }}
         >
           <h2 style={{ margin: spacing.scale['0'] }}>Active Selection</h2>
-          <Chip type={type} size={size} shape={shape} selected={selected} forceState={forceState} avatarInitial={avatarInitial}>
-            {label}
-          </Chip>
+          {dismissed ? (
+            <button type="button" onClick={() => setDismissed(false)} style={{ width: 'fit-content' }}>
+              Show chip again
+            </button>
+          ) : (
+            <Chip
+              type={type}
+              size={size}
+              shape={shape}
+              selected={selected}
+              forceState={forceState}
+              avatarInitial={avatarInitial}
+              showLeadingIcon={showLeadingIcon}
+              onDismiss={dismissible ? () => setDismissed(true) : undefined}
+            >
+              {label}
+            </Chip>
+          )}
         </section>
 
         <section

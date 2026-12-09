@@ -51,6 +51,8 @@
 - `shape`: `rounded | pill`
 - `state`: `normal | hover | focused | disabled` (`forceState`)
 - `selected`: `boolean`
+- `showLeadingIcon`: `boolean` (기본 `true`)
+- `onDismiss`: 닫기 표시를 따로 누르는 버튼으로 (`dismissAriaLabel`)
 
 ## Behavior
 - 상태 우선순위: `disabled > forceState > focused > hover > normal`
@@ -60,6 +62,14 @@
   - border는 `normal/hover`에서 select 계열, `focused`에서는 focus 계열, `disabled`에서는 disabled 계열 적용
 - `type=fileIcon`의 leading icon은 enabled 상태에서 blue accent를 유지하고 disabled에서 quaternary로 다운시킵니다.
 - `type=avatar`는 avatar 배경/initial 색을 고정하고, 라벨/외곽선만 상태에 맞춰 변화합니다.
+- `showLeadingIcon={false}`: 앞 아이콘(필터 · 파일 아이콘, 아바타 원)을 그리지 않습니다. 글자만 있는 칩에 씁니다.
+- `onDismiss`: 닫기 표시를 라벨과 다른 버튼으로 그립니다.
+  - 라벨을 누르면 `onClick`(예: 조건 편집 열기), 닫기 표시를 누르면 `onDismiss`(칩 지우기)가 실행됩니다.
+  - 선택 여부와 관계없이 닫기 표시가 보입니다.
+  - 칩은 버튼 두 개를 담은 `<span>`으로 그려지고, `className` · `style`은 이 `<span>`에 붙습니다. 버튼 안에 버튼을 둘 수 없어서입니다.
+  - 간격은 한 버튼 칩과 같습니다: `paddingX` · 앞 아이콘 · `gap` · 라벨 · `gap` · 닫기 표시 · `paddingX`.
+  - 두 버튼 중 하나에 마우스를 올리거나 포커스가 가면 칩 전체가 hover · focused 모양이 됩니다.
+  - 닫기 표시 색: 선택된 칩은 기존과 같이 `text.brand` + opacity 0.5, 선택되지 않은 칩은 `icon.base.secondary`. 닫기 표시에 마우스를 올리면 opacity 1.
 - Transition 토큰이 Figma에 정의되지 않아 별도 transition은 적용하지 않았습니다.
 
 ## Accessibility Notes
@@ -67,6 +77,7 @@
 - `selected` 상태를 `aria-pressed`로 노출
 - disabled 시 native `disabled` 속성 사용
 - `htmlType`으로 native button type(`button | submit | reset`) 지정 가능
+- `onDismiss`가 있으면 닫기 표시가 별도 `<button>`이 되고, 이름은 `dismissAriaLabel`(기본 `'Remove'`)입니다.
 
 ## Usage Examples
 ```tsx
@@ -89,6 +100,11 @@ export function Example() {
 
       <Chip type="default" size="md" shape="rounded" selected forceState="disabled">
         Label
+      </Chip>
+
+      {/* 글자만 있는 칩 · 따로 누르는 닫기 버튼 */}
+      <Chip showLeadingIcon={false} onClick={openEditor} onDismiss={removeFilter} dismissAriaLabel="Remove filter">
+        Status: Open
       </Chip>
     </>
   );
