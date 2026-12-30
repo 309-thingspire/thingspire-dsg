@@ -6,6 +6,10 @@
 
 export const STYLE_TOKENS_SINGLE_SOURCE_OF_TRUTH = true as const;
 
+/** Pretendard, under either name it is registered with, then the Korean font of the system. */
+export const FONT_FAMILY =
+  "Pretendard, 'Pretendard Variable', -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif";
+
 export const colors = {
   "primitive": {
     "palette": {
@@ -121,7 +125,7 @@ export const colors = {
         "8": "#f48e2fff",
         "9": "#e9760cff",
         "10": "#d56c0bff",
-        "11": "#ae590aff",
+        "11": "#a5540aff",
         "12": "#613105ff",
         "13": "#301903ff",
         "1a": "#f48e2f1a",
@@ -328,7 +332,7 @@ export const colors = {
         "8": "#f48e2fff",
         "9": "#e9760cff",
         "10": "#d56c0bff",
-        "11": "#ae590aff",
+        "11": "#a5540aff",
         "12": "#613105ff",
         "13": "#301903ff",
         "1a": "#f48e2f1a",
@@ -523,7 +527,7 @@ export const colors = {
           "8": "var(--t-semantic-warning-8, #f48e2fff)",
           "9": "var(--t-semantic-warning-9, #e9760cff)",
           "10": "var(--t-semantic-warning-10, #d56c0bff)",
-          "11": "var(--t-semantic-warning-11, #ae590aff)",
+          "11": "var(--t-semantic-warning-11, #a5540aff)",
           "12": "var(--t-semantic-warning-12, #613105ff)",
           "13": "var(--t-semantic-warning-13, #301903ff)",
           "1a": "var(--t-semantic-warning-1a, #f48e2f1a)",
@@ -617,7 +621,7 @@ export const colors = {
           "green": "var(--t-text-accent-green, #166e3fff)",
           "greenSecondary": "var(--t-text-accent-green-secondary, #26bd6c80)",
           "greenTertiary": "var(--t-text-accent-green-tertiary, #26bd6c4d)",
-          "orange": "var(--t-text-accent-orange, #ae590aff)",
+          "orange": "var(--t-text-accent-orange, #a5540aff)",
           "orangeSecondary": "var(--t-text-accent-orange-secondary, #f48e2f80)",
           "orangeTertiary": "var(--t-text-accent-orange-tertiary, #f48e2f4d)",
           "blue": "var(--t-text-accent-blue, #133a9aff)",
@@ -627,19 +631,19 @@ export const colors = {
           "purpleSecondary": "var(--t-text-accent-purple-secondary, #873de680)",
           "purpleTertiary": "var(--t-text-accent-purple-tertiary, #873de64d)",
           "greenInverted": "var(--t-text-accent-green-inverted, #166e3fff)",
-          "orangeInverted": "var(--t-text-accent-orange-inverted, #ae590aff)",
+          "orangeInverted": "var(--t-text-accent-orange-inverted, #a5540aff)",
           "blueInverted": "var(--t-text-accent-blue-inverted, #133a9aff)",
           "redInverted": "var(--t-text-accent-red-inverted, #9a1c13ff)",
           "purpleInverted": "var(--t-text-accent-purple-inverted, #5314a3ff)",
-          "blueAccent": "var(--t-text-accent-blue-accent, #4778f5ff)",
+          "blueAccent": "var(--t-text-accent-blue-accent, #1d54e2ff)",
           "greenAccent": "var(--t-text-accent-green-accent, #26bd6cff)",
           "orangeAccent": "var(--t-text-accent-orange-accent, #f48e2fff)",
           "redAccent": "var(--t-text-accent-red-accent, #e6483dff)",
           "purpleAccent": "var(--t-text-accent-purple-accent, #924fe8ff)"
         },
         "status": {
-          "destructive": "var(--t-text-status-destructive, #e6483dff)",
-          "destructiveSecondary": "var(--t-text-status-destructive-secondary, #e6483db3)",
+          "destructive": "var(--t-text-status-destructive, #be2318ff)",
+          "destructiveSecondary": "var(--t-text-status-destructive-secondary, #d9281cff)",
           "destructiveTertiary": "var(--t-text-status-destructive-tertiary, #e6483d4d)",
           "success": "var(--t-text-status-success, #26bd6cff)",
           "successSecondary": "var(--t-text-status-success-secondary, #26bd6c99)",
@@ -670,8 +674,8 @@ export const colors = {
           "ghost": "var(--t-background-button-ghost, #ffffff00)",
           "ghostHover": "var(--t-background-button-ghost-hover, #0a0f290a)",
           "ghostDisabled": "var(--t-background-button-ghost-disabled, #ffffff00)",
-          "destructive": "var(--t-background-button-destructive, #e6483dff)",
-          "destructiveHover": "var(--t-background-button-destructive-hover, #d9281cff)",
+          "destructive": "var(--t-background-button-destructive, #d9281cff)",
+          "destructiveHover": "var(--t-background-button-destructive-hover, #be2318ff)",
           "destructiveDisabled": "var(--t-background-button-destructive-disabled, #fce5e4ff)",
           "destructiveSecondary": "var(--t-background-button-destructive-secondary, #ffffffff)",
           "destructiveSecondaryHover": "var(--t-background-button-destructive-secondary-hover, #fdf2f1ff)",
@@ -881,7 +885,7 @@ export const colors = {
           "green": "var(--t-icon-accent-green, #166e3fff)",
           "greenSecondary": "var(--t-icon-accent-green-secondary, #26bd6c80)",
           "greenTertiary": "var(--t-icon-accent-green-tertiary, #26bd6c4d)",
-          "orange": "var(--t-icon-accent-orange, #ae590aff)",
+          "orange": "var(--t-icon-accent-orange, #a5540aff)",
           "orangeSecondary": "var(--t-icon-accent-orange-secondary, #f48e2f80)",
           "orangeTertiary": "var(--t-icon-accent-orange-tertiary, #f48e2f4d)",
           "blue": "var(--t-icon-accent-blue, #133a9aff)",
@@ -892,7 +896,7 @@ export const colors = {
           "purpleTertiary": "var(--t-icon-accent-purple-tertiary, #873de64d)",
           "redInverted": "var(--t-icon-accent-red-inverted, #9a1c13ff)",
           "greenInverted": "var(--t-icon-accent-green-inverted, #166e3fff)",
-          "orangeInverted": "var(--t-icon-accent-orange-inverted, #ae590aff)",
+          "orangeInverted": "var(--t-icon-accent-orange-inverted, #a5540aff)",
           "blueInverted": "var(--t-icon-accent-blue-inverted, #133a9aff)",
           "purpleInverted": "var(--t-icon-accent-purple-inverted, #5314a3ff)",
           "blueAccent": "var(--t-icon-accent-blue-accent, #4778f5ff)",
@@ -1027,7 +1031,7 @@ export const colors = {
             "8": "#f48e2fff",
             "9": "#e9760cff",
             "10": "#d56c0bff",
-            "11": "#ae590aff",
+            "11": "#a5540aff",
             "12": "#613105ff",
             "13": "#301903ff",
             "1a": "#f48e2f1a",
@@ -1121,7 +1125,7 @@ export const colors = {
             "green": "#166e3fff",
             "greenSecondary": "#26bd6c80",
             "greenTertiary": "#26bd6c4d",
-            "orange": "#ae590aff",
+            "orange": "#a5540aff",
             "orangeSecondary": "#f48e2f80",
             "orangeTertiary": "#f48e2f4d",
             "blue": "#133a9aff",
@@ -1131,19 +1135,19 @@ export const colors = {
             "purpleSecondary": "#873de680",
             "purpleTertiary": "#873de64d",
             "greenInverted": "#166e3fff",
-            "orangeInverted": "#ae590aff",
+            "orangeInverted": "#a5540aff",
             "blueInverted": "#133a9aff",
             "redInverted": "#9a1c13ff",
             "purpleInverted": "#5314a3ff",
-            "blueAccent": "#4778f5ff",
+            "blueAccent": "#1d54e2ff",
             "greenAccent": "#26bd6cff",
             "orangeAccent": "#f48e2fff",
             "redAccent": "#e6483dff",
             "purpleAccent": "#924fe8ff"
           },
           "status": {
-            "destructive": "#e6483dff",
-            "destructiveSecondary": "#e6483db3",
+            "destructive": "#be2318ff",
+            "destructiveSecondary": "#d9281cff",
             "destructiveTertiary": "#e6483d4d",
             "success": "#26bd6cff",
             "successSecondary": "#26bd6c99",
@@ -1174,8 +1178,8 @@ export const colors = {
             "ghost": "#ffffff00",
             "ghostHover": "#0a0f290a",
             "ghostDisabled": "#ffffff00",
-            "destructive": "#e6483dff",
-            "destructiveHover": "#d9281cff",
+            "destructive": "#d9281cff",
+            "destructiveHover": "#be2318ff",
             "destructiveDisabled": "#fce5e4ff",
             "destructiveSecondary": "#ffffffff",
             "destructiveSecondaryHover": "#fdf2f1ff",
@@ -1385,7 +1389,7 @@ export const colors = {
             "green": "#166e3fff",
             "greenSecondary": "#26bd6c80",
             "greenTertiary": "#26bd6c4d",
-            "orange": "#ae590aff",
+            "orange": "#a5540aff",
             "orangeSecondary": "#f48e2f80",
             "orangeTertiary": "#f48e2f4d",
             "blue": "#133a9aff",
@@ -1396,7 +1400,7 @@ export const colors = {
             "purpleTertiary": "#873de64d",
             "redInverted": "#9a1c13ff",
             "greenInverted": "#166e3fff",
-            "orangeInverted": "#ae590aff",
+            "orangeInverted": "#a5540aff",
             "blueInverted": "#133a9aff",
             "purpleInverted": "#5314a3ff",
             "blueAccent": "#4778f5ff",
@@ -1532,7 +1536,7 @@ export const colors = {
             "8": "#f48e2fff",
             "9": "#e9760cff",
             "10": "#d56c0bff",
-            "11": "#ae590aff",
+            "11": "#a5540aff",
             "12": "#613105ff",
             "13": "#301903ff",
             "1a": "#f48e2f1a",
@@ -1647,8 +1651,8 @@ export const colors = {
             "purpleAccent": "#924fe8ff"
           },
           "status": {
-            "destructive": "#e6483dff",
-            "destructiveSecondary": "#e6483db3",
+            "destructive": "#f08b85ff",
+            "destructiveSecondary": "#eb6960ff",
             "destructiveTertiary": "#e6483d66",
             "success": "#26bd6cff",
             "successSecondary": "#26bd6c99",
@@ -1679,8 +1683,8 @@ export const colors = {
             "ghost": "#ffffff00",
             "ghostHover": "#ffffff24",
             "ghostDisabled": "#ffffff00",
-            "destructive": "#e6483dff",
-            "destructiveHover": "#d9281cff",
+            "destructive": "#d9281cff",
+            "destructiveHover": "#be2318ff",
             "destructiveDisabled": "#e6483d26",
             "destructiveSecondary": "#0b0c0eff",
             "destructiveSecondaryHover": "#14151aff",
@@ -2038,7 +2042,7 @@ export const colors = {
           "8": "#f48e2fff",
           "9": "#e9760cff",
           "10": "#d56c0bff",
-          "11": "#ae590aff",
+          "11": "#a5540aff",
           "12": "#613105ff",
           "13": "#301903ff",
           "1a": "#f48e2f1a",
@@ -2723,7 +2727,7 @@ export const typography = {
       "light": {
         "fontSize": 96,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 300,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -2736,7 +2740,7 @@ export const typography = {
       "regular": {
         "fontSize": 96,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 400,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -2749,7 +2753,7 @@ export const typography = {
       "medium": {
         "fontSize": 96,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 500,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -2762,7 +2766,7 @@ export const typography = {
       "semiBold": {
         "fontSize": 96,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 600,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -2775,7 +2779,7 @@ export const typography = {
       "bold": {
         "fontSize": 96,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 700,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -2788,7 +2792,7 @@ export const typography = {
       "extraBold": {
         "fontSize": 96,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 800,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -2801,7 +2805,7 @@ export const typography = {
       "black": {
         "fontSize": 96,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 900,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -2816,7 +2820,7 @@ export const typography = {
       "light": {
         "fontSize": 72,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 300,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -2829,7 +2833,7 @@ export const typography = {
       "regular": {
         "fontSize": 72,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 400,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -2842,7 +2846,7 @@ export const typography = {
       "medium": {
         "fontSize": 72,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 500,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -2855,7 +2859,7 @@ export const typography = {
       "semiBold": {
         "fontSize": 72,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 600,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -2868,7 +2872,7 @@ export const typography = {
       "bold": {
         "fontSize": 72,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 700,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -2881,7 +2885,7 @@ export const typography = {
       "extraBold": {
         "fontSize": 72,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 800,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -2894,7 +2898,7 @@ export const typography = {
       "black": {
         "fontSize": 72,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 900,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -2909,7 +2913,7 @@ export const typography = {
       "light": {
         "fontSize": 64,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 300,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -2922,7 +2926,7 @@ export const typography = {
       "regular": {
         "fontSize": 64,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 400,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -2935,7 +2939,7 @@ export const typography = {
       "medium": {
         "fontSize": 64,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 500,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -2948,7 +2952,7 @@ export const typography = {
       "semiBold": {
         "fontSize": 64,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 600,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -2961,7 +2965,7 @@ export const typography = {
       "bold": {
         "fontSize": 64,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 700,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -2974,7 +2978,7 @@ export const typography = {
       "extraBold": {
         "fontSize": 64,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 800,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -2987,7 +2991,7 @@ export const typography = {
       "black": {
         "fontSize": 64,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 900,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3002,7 +3006,7 @@ export const typography = {
       "light": {
         "fontSize": 48,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 300,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3015,7 +3019,7 @@ export const typography = {
       "regular": {
         "fontSize": 48,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 400,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3028,7 +3032,7 @@ export const typography = {
       "medium": {
         "fontSize": 48,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 500,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3041,7 +3045,7 @@ export const typography = {
       "semiBold": {
         "fontSize": 48,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 600,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3054,7 +3058,7 @@ export const typography = {
       "bold": {
         "fontSize": 48,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 700,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3067,7 +3071,7 @@ export const typography = {
       "extraBold": {
         "fontSize": 48,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 800,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3080,7 +3084,7 @@ export const typography = {
       "black": {
         "fontSize": 48,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 900,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3095,7 +3099,7 @@ export const typography = {
       "light": {
         "fontSize": 36,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 300,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3108,7 +3112,7 @@ export const typography = {
       "regular": {
         "fontSize": 36,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 400,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3121,7 +3125,7 @@ export const typography = {
       "medium": {
         "fontSize": 36,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 500,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3134,7 +3138,7 @@ export const typography = {
       "semiBold": {
         "fontSize": 36,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 600,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3147,7 +3151,7 @@ export const typography = {
       "bold": {
         "fontSize": 36,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 700,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3160,7 +3164,7 @@ export const typography = {
       "extraBold": {
         "fontSize": 36,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 800,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3173,7 +3177,7 @@ export const typography = {
       "black": {
         "fontSize": 36,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 900,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3188,7 +3192,7 @@ export const typography = {
       "light": {
         "fontSize": 30,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 300,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3201,7 +3205,7 @@ export const typography = {
       "regular": {
         "fontSize": 30,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 400,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3214,7 +3218,7 @@ export const typography = {
       "medium": {
         "fontSize": 30,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 500,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3227,7 +3231,7 @@ export const typography = {
       "semiBold": {
         "fontSize": 30,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 600,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3240,7 +3244,7 @@ export const typography = {
       "bold": {
         "fontSize": 30,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 700,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3253,7 +3257,7 @@ export const typography = {
       "extraBold": {
         "fontSize": 30,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 800,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3266,7 +3270,7 @@ export const typography = {
       "black": {
         "fontSize": 30,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 900,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3281,7 +3285,7 @@ export const typography = {
       "light": {
         "fontSize": 24,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 300,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3294,7 +3298,7 @@ export const typography = {
       "regular": {
         "fontSize": 24,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 400,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3307,7 +3311,7 @@ export const typography = {
       "medium": {
         "fontSize": 24,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 500,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3320,7 +3324,7 @@ export const typography = {
       "semiBold": {
         "fontSize": 24,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 600,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3333,7 +3337,7 @@ export const typography = {
       "bold": {
         "fontSize": 24,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 700,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3346,7 +3350,7 @@ export const typography = {
       "extraBold": {
         "fontSize": 24,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 800,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3359,7 +3363,7 @@ export const typography = {
       "black": {
         "fontSize": 24,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 900,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3374,7 +3378,7 @@ export const typography = {
       "light": {
         "fontSize": 20,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 300,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3387,7 +3391,7 @@ export const typography = {
       "regular": {
         "fontSize": 20,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 400,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3400,7 +3404,7 @@ export const typography = {
       "medium": {
         "fontSize": 20,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 500,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3413,7 +3417,7 @@ export const typography = {
       "semiBold": {
         "fontSize": 20,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 600,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3426,7 +3430,7 @@ export const typography = {
       "bold": {
         "fontSize": 20,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 700,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3439,7 +3443,7 @@ export const typography = {
       "extraBold": {
         "fontSize": 20,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 800,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3452,7 +3456,7 @@ export const typography = {
       "black": {
         "fontSize": 20,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 900,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3467,7 +3471,7 @@ export const typography = {
       "light": {
         "fontSize": 18,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 300,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3480,7 +3484,7 @@ export const typography = {
       "regular": {
         "fontSize": 18,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 400,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3493,7 +3497,7 @@ export const typography = {
       "medium": {
         "fontSize": 18,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 500,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3506,7 +3510,7 @@ export const typography = {
       "semiBold": {
         "fontSize": 18,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 600,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3519,7 +3523,7 @@ export const typography = {
       "bold": {
         "fontSize": 18,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 700,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3532,7 +3536,7 @@ export const typography = {
       "extraBold": {
         "fontSize": 18,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 800,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3545,7 +3549,7 @@ export const typography = {
       "black": {
         "fontSize": 16,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 900,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3560,7 +3564,7 @@ export const typography = {
       "light": {
         "fontSize": 16,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 300,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3573,7 +3577,7 @@ export const typography = {
       "regular": {
         "fontSize": 16,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 400,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3586,7 +3590,7 @@ export const typography = {
       "medium": {
         "fontSize": 16,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 500,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3599,7 +3603,7 @@ export const typography = {
       "semiBold": {
         "fontSize": 16,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 600,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3612,7 +3616,7 @@ export const typography = {
       "bold": {
         "fontSize": 16,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 700,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3625,7 +3629,7 @@ export const typography = {
       "extraBold": {
         "fontSize": 16,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 800,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3638,7 +3642,7 @@ export const typography = {
       "black": {
         "fontSize": 16,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 900,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3653,7 +3657,7 @@ export const typography = {
       "light": {
         "fontSize": 14,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 300,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3666,7 +3670,7 @@ export const typography = {
       "regular": {
         "fontSize": 14,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 400,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3679,7 +3683,7 @@ export const typography = {
       "medium": {
         "fontSize": 14,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 500,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3692,7 +3696,7 @@ export const typography = {
       "semiBold": {
         "fontSize": 14,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 600,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3705,7 +3709,7 @@ export const typography = {
       "bold": {
         "fontSize": 14,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 700,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3718,7 +3722,7 @@ export const typography = {
       "extraBold": {
         "fontSize": 14,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 800,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3731,7 +3735,7 @@ export const typography = {
       "black": {
         "fontSize": 14,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 900,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3746,7 +3750,7 @@ export const typography = {
       "light": {
         "fontSize": 12,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 300,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3759,7 +3763,7 @@ export const typography = {
       "regular": {
         "fontSize": 12,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 400,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3772,7 +3776,7 @@ export const typography = {
       "medium": {
         "fontSize": 12,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 500,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3785,7 +3789,7 @@ export const typography = {
       "semiBold": {
         "fontSize": 12,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 600,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3798,7 +3802,7 @@ export const typography = {
       "bold": {
         "fontSize": 12,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 700,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3811,7 +3815,7 @@ export const typography = {
       "extraBold": {
         "fontSize": 12,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 800,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3824,7 +3828,7 @@ export const typography = {
       "black": {
         "fontSize": 12,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 900,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3839,7 +3843,7 @@ export const typography = {
       "light": {
         "fontSize": 10,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 300,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3852,7 +3856,7 @@ export const typography = {
       "regular": {
         "fontSize": 10,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 400,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3865,7 +3869,7 @@ export const typography = {
       "medium": {
         "fontSize": 10,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 500,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3878,7 +3882,7 @@ export const typography = {
       "semiBold": {
         "fontSize": 10,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 600,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3891,7 +3895,7 @@ export const typography = {
       "bold": {
         "fontSize": 10,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 700,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3904,7 +3908,7 @@ export const typography = {
       "extraBold": {
         "fontSize": 10,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 800,
         "fontStyle": "normal",
         "fontStretch": "normal",
@@ -3917,7 +3921,7 @@ export const typography = {
       "black": {
         "fontSize": 10,
         "textDecoration": "none",
-        "fontFamily": "Pretendard",
+        "fontFamily": FONT_FAMILY,
         "fontWeight": 900,
         "fontStyle": "normal",
         "fontStretch": "normal",

@@ -770,11 +770,11 @@
         "type": "color"
       },
       "destructive": {
-        "value": "{semantic.negative.8}",
+        "value": "{semantic.negative.9}",
         "type": "color"
       },
       "destructive-hover": {
-        "value": "{semantic.negative.9}",
+        "value": "{semantic.negative.10}",
         "type": "color"
       },
       "destructive-disabled": {
@@ -1534,11 +1534,11 @@
     },
     "status": {
       "destructive": {
-        "value": "{semantic.negative.8}",
+        "value": "{semantic.negative.6}",
         "type": "color"
       },
       "destructive-secondary": {
-        "value": "{semantic.negative.9a}",
+        "value": "{semantic.negative.7}",
         "type": "color"
       },
       "destructive-tertiary": {
