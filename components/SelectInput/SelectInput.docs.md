@@ -99,6 +99,7 @@ Single Source of Truth:
 - `open`을 전달하면 그 값을 따르고, 열고 닫는 요청은 `onOpenChange`로만 알립니다.
 - `type=default | avatar`: 단일 선택, 아이템 선택 시 패널 닫힘.
 - `type=multi-select`: 다중 선택 토글, 패널 유지.
+- `name`을 주면 선택한 아이템의 `id`를 폼과 함께 전송합니다. `multi-select`는 고른 아이템마다 하나씩, `items` 순서로 전송합니다. 선택한 것이 없거나 `disabled`면 전송하지 않습니다. 필수 선택(`required`) 검사는 지원하지 않습니다.
 - `target=destructive`는 border/helper/filled text가 destructive 계열로 변경됩니다.
 - 너비는 부모를 채웁니다(`width: 100%`, 최소 `spacing.scale.144`, 최대값 없음). 폭은 감싸는 요소에서 정합니다.
 - 메뉴 패널은 최대 `spacing.scale.320` 높이에서 세로 스크롤됩니다. 네이티브 스크롤바는 숨기고(`scrollbar-width: none`) 직접 그린 thumb(4px, `background.surface.neutralSubtle`)가 스크롤 위치·비율을 따라갑니다 — 스크롤바는 하나만 보입니다. 내용이 넘치지 않으면 thumb는 표시되지 않습니다.

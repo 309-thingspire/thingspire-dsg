@@ -413,6 +413,7 @@ function ShortcutBadge({ label, disabled }: { label: string; disabled: boolean }
 
 export const SelectInput = /* @__PURE__ */ forwardRef<HTMLButtonElement, SelectInputProps>(function SelectInput({
   id,
+  name,
   className,
   style,
   size = 'md',
@@ -868,6 +869,13 @@ export const SelectInput = /* @__PURE__ */ forwardRef<HTMLButtonElement, SelectI
   const accessibleName = triggerAriaLabel ?? (labelledBy ? undefined : labelProp || 'Select input');
   const activeOptionIndex = normalizedItems.findIndex((item) => item.id === activeOptionId);
 
+  // A `<button>` never sends a value with its form, so a `name` adds one hidden field per selected item.
+  // Nothing is sent while the field is empty or disabled, nor for the sample options drawn without `items`.
+  const submittedIds =
+    !name || componentDisabled || !items?.length
+      ? []
+      : (type === 'multi-select' ? selectedItems : selectedItem ? [selectedItem] : []).map((item) => item.id);
+
   const triggerIconColor = componentDisabled ? textBase.quaternary : hasValue ? fieldContentColor : placeholderColor;
 
   return (
@@ -1209,6 +1217,10 @@ export const SelectInput = /* @__PURE__ */ forwardRef<HTMLButtonElement, SelectI
           <span id={helperId} style={{ color: helperColor, ...fieldTypography, whiteSpace: 'nowrap' }}>{helperText}</span>
         </div>
       ) : null}
+
+      {submittedIds.map((itemId) => (
+        <input key={itemId} type="hidden" name={name} value={itemId} />
+      ))}
     </div>
   );
 });
