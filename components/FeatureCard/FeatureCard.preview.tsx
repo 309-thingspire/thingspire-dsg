@@ -5,6 +5,15 @@ import { border, colors, radius, spacing, typography } from '../../style-tokens'
 import { FeatureCard } from './FeatureCard';
 import type { FeatureCardAlignment, FeatureCardType } from './FeatureCard.types';
 
+// Content for the showcase; the component itself shows nothing it was not given.
+const SAMPLE = {
+  badgeLabel: 'Badge',
+  headline: 'Medium length headline',
+  description: 'Design better and spend less time without restricting creative freedom.',
+  primaryAction: { label: 'Button' },
+  secondaryAction: { label: 'Button' },
+};
+
 const TYPES: FeatureCardType[] = ['elevated', 'flat', 'custom'];
 const ALIGNMENTS: FeatureCardAlignment[] = ['imageFirst', 'contentFirst'];
 
@@ -27,8 +36,8 @@ function PreviewCustomSlot() {
         borderWidth: border.width['1'],
         borderColor: palette.purple['8'],
         borderRadius: radius.scale.xl,
-        backgroundColor: palette.base.white,
-        color: textTokens.staticDark,
+        backgroundColor: colors.semantic.theme.background.surface.default,
+        color: textTokens.primary,
         ...{
           fontFamily: typography.scale.h6.medium.fontFamily,
           fontSize: typography.scale.h6.medium.fontSize,
@@ -73,8 +82,8 @@ export default function FeatureCardPreviewPage() {
     <main
       style={{
         minHeight: spacing.scale['844'],
-        backgroundColor: palette.base.white,
-        color: textTokens.staticDark,
+        backgroundColor: colors.semantic.theme.background.surface.default,
+        color: textTokens.primary,
         padding: spacing.scale['24'],
         fontFamily: typography.scale.bodyM.medium.fontFamily,
       }}
@@ -103,7 +112,7 @@ export default function FeatureCardPreviewPage() {
           <p
             style={{
               margin: spacing.scale['0'],
-              color: textTokens.staticDarkSecondary,
+              color: textTokens.secondary,
               fontFamily: typography.scale.bodyS.regular.fontFamily,
               fontSize: typography.scale.bodyS.regular.fontSize,
               fontWeight: typography.scale.bodyS.regular.fontWeight,
@@ -119,9 +128,9 @@ export default function FeatureCardPreviewPage() {
           style={{
             borderStyle: 'solid',
             borderWidth: border.width['1'],
-            borderColor: palette.gray['3'],
+            borderColor: colors.semantic.theme.border.base.neutral,
             borderRadius: radius.scale.xl,
-            backgroundColor: palette.gray['1'],
+            backgroundColor: colors.semantic.theme.background.surface.neutral,
             padding: spacing.scale['16'],
             display: 'grid',
             gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${spacing.scale['224']}px), 1fr))`,
@@ -137,11 +146,11 @@ export default function FeatureCardPreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: border.width['1'],
-                borderColor: palette.gray['3'],
+                borderColor: colors.semantic.theme.border.base.neutral,
                 borderRadius: radius.scale.md,
                 paddingInline: spacing.scale['12'],
-                backgroundColor: palette.base.white,
-                color: textTokens.staticDark,
+                backgroundColor: colors.semantic.theme.background.surface.default,
+                color: textTokens.primary,
               }}
             >
               {TYPES.map((item) => (
@@ -162,11 +171,11 @@ export default function FeatureCardPreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: border.width['1'],
-                borderColor: palette.gray['3'],
+                borderColor: colors.semantic.theme.border.base.neutral,
                 borderRadius: radius.scale.md,
                 paddingInline: spacing.scale['12'],
                 backgroundColor: disabledAlignment ? palette.gray['2'] : palette.base.white,
-                color: textTokens.staticDark,
+                color: textTokens.primary,
               }}
             >
               {ALIGNMENTS.map((item) => (
@@ -182,14 +191,14 @@ export default function FeatureCardPreviewPage() {
               minHeight: spacing.scale['40'],
               borderStyle: 'solid',
               borderWidth: border.width['1'],
-              borderColor: palette.gray['3'],
+              borderColor: colors.semantic.theme.border.base.neutral,
               borderRadius: radius.scale.md,
               paddingInline: spacing.scale['12'],
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: spacing.scale['8'],
-              backgroundColor: palette.base.white,
+              backgroundColor: colors.semantic.theme.background.surface.default,
             }}
           >
             <span>Badge</span>
@@ -201,14 +210,14 @@ export default function FeatureCardPreviewPage() {
               minHeight: spacing.scale['40'],
               borderStyle: 'solid',
               borderWidth: border.width['1'],
-              borderColor: palette.gray['3'],
+              borderColor: colors.semantic.theme.border.base.neutral,
               borderRadius: radius.scale.md,
               paddingInline: spacing.scale['12'],
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: spacing.scale['8'],
-              backgroundColor: palette.base.white,
+              backgroundColor: colors.semantic.theme.background.surface.default,
             }}
           >
             <span>Actions</span>
@@ -220,7 +229,7 @@ export default function FeatureCardPreviewPage() {
               minHeight: spacing.scale['40'],
               borderStyle: 'solid',
               borderWidth: border.width['1'],
-              borderColor: palette.gray['3'],
+              borderColor: colors.semantic.theme.border.base.neutral,
               borderRadius: radius.scale.md,
               paddingInline: spacing.scale['12'],
               display: 'inline-flex',
@@ -244,9 +253,9 @@ export default function FeatureCardPreviewPage() {
           style={{
             borderStyle: 'solid',
             borderWidth: border.width['1'],
-            borderColor: palette.gray['3'],
+            borderColor: colors.semantic.theme.border.base.neutral,
             borderRadius: radius.scale.xl,
-            backgroundColor: palette.gray['1'],
+            backgroundColor: colors.semantic.theme.background.surface.neutral,
             padding: spacing.scale['24'],
             display: 'grid',
             gap: spacing.scale['16'],
@@ -268,6 +277,7 @@ export default function FeatureCardPreviewPage() {
           {/* data-preview-fit: the docs site zooms the card down when the panel is narrower. */}
           <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
             <FeatureCard
+              {...SAMPLE}
               type={type}
               alignment={alignment}
               showBadge={showBadge}
@@ -282,9 +292,9 @@ export default function FeatureCardPreviewPage() {
           style={{
             borderStyle: 'solid',
             borderWidth: border.width['1'],
-            borderColor: palette.gray['3'],
+            borderColor: colors.semantic.theme.border.base.neutral,
             borderRadius: radius.scale.xl,
-            backgroundColor: palette.gray['1'],
+            backgroundColor: colors.semantic.theme.background.surface.neutral,
             padding: spacing.scale['24'],
             display: 'grid',
             gap: spacing.scale['16'],
@@ -311,7 +321,7 @@ export default function FeatureCardPreviewPage() {
               >
                 <span
                   style={{
-                    color: textTokens.staticDarkSecondary,
+                    color: textTokens.secondary,
                     fontFamily: typography.scale.captionL.medium.fontFamily,
                     fontSize: typography.scale.captionL.medium.fontSize,
                     fontWeight: typography.scale.captionL.medium.fontWeight,
@@ -324,7 +334,7 @@ export default function FeatureCardPreviewPage() {
 
                 {typeItem === 'custom' ? (
                   <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
-                    <FeatureCard type="custom" customSlot={<PreviewCustomSlot />} />
+                    <FeatureCard {...SAMPLE} type="custom" customSlot={<PreviewCustomSlot />} />
                   </figure>
                 ) : (
                   ALIGNMENTS.map((alignmentItem) => (
@@ -333,7 +343,7 @@ export default function FeatureCardPreviewPage() {
                       data-preview-fit
                       style={{ margin: spacing.scale['0'] }}
                     >
-                      <FeatureCard type={typeItem} alignment={alignmentItem} showBadge showActions />
+                      <FeatureCard {...SAMPLE} type={typeItem} alignment={alignmentItem} showBadge showActions />
                     </figure>
                   ))
                 )}

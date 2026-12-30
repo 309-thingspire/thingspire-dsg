@@ -10,6 +10,23 @@ import type {
   SelectInputVisualState,
 } from './SelectInput.types';
 
+// Content for the showcase; the component itself shows nothing it was not given.
+const SAMPLE = {
+  label: 'Label',
+  optionalLabel: '(optional)',
+  helperText: 'Helper text',
+  shortcutLabel: '⌘K',
+  items: [
+    { id: 'option-1', label: 'Anna Green', supportText: '@anna_green', avatarLabel: 'AG' },
+    { id: 'option-2', label: 'Baha Sattarov', supportText: '@baha', avatarLabel: 'BS' },
+    { id: 'option-3', label: 'George Jones', supportText: '@support', avatarLabel: 'GJ' },
+    { id: 'option-4', label: 'Noah Smith', supportText: '@noah', avatarLabel: 'NS' },
+    { id: 'option-5', label: 'James Mark', supportText: '@james.m', avatarLabel: 'JM' },
+    { id: 'option-6', label: 'Oliver Taylor', supportText: '@otaylor', badgeLabel: 'Remote', avatarLabel: 'OT' },
+    { id: 'option-7', label: 'Sarah Walker', supportText: '@sarah', avatarLabel: 'SW' },
+  ],
+};
+
 const TYPES: SelectInputType[] = ['default', 'multi-select', 'avatar'];
 const SIZES: SelectInputSize[] = ['md', 'sm'];
 const TARGETS: SelectInputTarget[] = ['default', 'destructive'];
@@ -23,7 +40,6 @@ const MATRIX_STATES_BY_TARGET: Record<SelectInputTarget, SelectInputVisualState[
 const PRESET_SELECTED_ID = 'option-2';
 const PRESET_MULTI_SELECTED_IDS = ['option-2', 'option-3', 'option-6', 'option-1', 'option-7'];
 
-const palette = colors.primitive.palette;
 const textBase = colors.semantic.theme.text.base;
 
 function toTitle(value: string): string {
@@ -82,8 +98,8 @@ export default function SelectInputPreviewPage() {
     <main
       style={{
         minHeight: spacing.scale['844'],
-        backgroundColor: palette.base.white,
-        color: textBase.staticDark,
+        backgroundColor: colors.semantic.theme.background.surface.default,
+        color: textBase.primary,
         padding: spacing.scale['24'],
         fontFamily: typography.scale.bodyM.medium.fontFamily,
       }}
@@ -112,7 +128,7 @@ export default function SelectInputPreviewPage() {
           <p
             style={{
               margin: spacing.scale['0'],
-              color: textBase.staticDarkSecondary,
+              color: textBase.secondary,
               fontFamily: typography.scale.bodyS.regular.fontFamily,
               fontSize: typography.scale.bodyS.regular.fontSize,
               fontWeight: typography.scale.bodyS.regular.fontWeight,
@@ -128,9 +144,9 @@ export default function SelectInputPreviewPage() {
           style={{
             borderStyle: 'solid',
             borderWidth: border.width['1'],
-            borderColor: palette.gray['3'],
+            borderColor: colors.semantic.theme.border.base.neutral,
             borderRadius: radius.scale.xl,
-            backgroundColor: palette.gray['1'],
+            backgroundColor: colors.semantic.theme.background.surface.neutral,
             padding: spacing.scale['16'],
             display: 'grid',
             gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${spacing.scale['224']}px), 1fr))`,
@@ -146,11 +162,11 @@ export default function SelectInputPreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: border.width['1'],
-                borderColor: palette.gray['3'],
+                borderColor: colors.semantic.theme.border.base.neutral,
                 borderRadius: radius.scale.md,
                 paddingInline: spacing.scale['12'],
-                backgroundColor: palette.base.white,
-                color: textBase.staticDark,
+                backgroundColor: colors.semantic.theme.background.surface.default,
+                color: textBase.primary,
               }}
             >
               {TYPES.map((item) => (
@@ -170,11 +186,11 @@ export default function SelectInputPreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: border.width['1'],
-                borderColor: palette.gray['3'],
+                borderColor: colors.semantic.theme.border.base.neutral,
                 borderRadius: radius.scale.md,
                 paddingInline: spacing.scale['12'],
-                backgroundColor: palette.base.white,
-                color: textBase.staticDark,
+                backgroundColor: colors.semantic.theme.background.surface.default,
+                color: textBase.primary,
               }}
             >
               {SIZES.map((item) => (
@@ -194,11 +210,11 @@ export default function SelectInputPreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: border.width['1'],
-                borderColor: palette.gray['3'],
+                borderColor: colors.semantic.theme.border.base.neutral,
                 borderRadius: radius.scale.md,
                 paddingInline: spacing.scale['12'],
-                backgroundColor: palette.base.white,
-                color: textBase.staticDark,
+                backgroundColor: colors.semantic.theme.background.surface.default,
+                color: textBase.primary,
               }}
             >
               {TARGETS.map((item) => (
@@ -218,11 +234,11 @@ export default function SelectInputPreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: border.width['1'],
-                borderColor: palette.gray['3'],
+                borderColor: colors.semantic.theme.border.base.neutral,
                 borderRadius: radius.scale.md,
                 paddingInline: spacing.scale['12'],
-                backgroundColor: palette.base.white,
-                color: textBase.staticDark,
+                backgroundColor: colors.semantic.theme.background.surface.default,
+                color: textBase.primary,
               }}
             >
               {STATES.map((item) => (
@@ -233,27 +249,27 @@ export default function SelectInputPreviewPage() {
             </select>
           </label>
 
-          {[
+          {([
             ['Label', showLabel, setShowLabel],
             ['Helper', showHelper, setShowHelper],
             ['Shortcut Badge', showShortcutBadge, setShowShortcutBadge],
             ['Lead Icon', showLeadIcon, setShowLeadIcon],
             ['Tail Icon', showTailIcon, setShowTailIcon],
-          ].map(([labelText, checked, setChecked]) => (
+          ] as Array<[string, boolean, React.Dispatch<React.SetStateAction<boolean>>]>).map(([labelText, checked, setChecked]) => (
             <label
               key={labelText}
               style={{
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: border.width['1'],
-                borderColor: palette.gray['3'],
+                borderColor: colors.semantic.theme.border.base.neutral,
                 borderRadius: radius.scale.md,
                 paddingInline: spacing.scale['12'],
                 display: 'inline-flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
                 gap: spacing.scale['8'],
-                backgroundColor: palette.base.white,
+                backgroundColor: colors.semantic.theme.background.surface.default,
               }}
             >
               <span>{labelText}</span>
@@ -270,9 +286,9 @@ export default function SelectInputPreviewPage() {
           style={{
             borderStyle: 'solid',
             borderWidth: border.width['1'],
-            borderColor: palette.gray['3'],
+            borderColor: colors.semantic.theme.border.base.neutral,
             borderRadius: radius.scale.xl,
-            backgroundColor: palette.gray['1'],
+            backgroundColor: colors.semantic.theme.background.surface.neutral,
             padding: spacing.scale['24'],
             display: 'grid',
             gap: spacing.scale['16'],
@@ -292,6 +308,7 @@ export default function SelectInputPreviewPage() {
           </h2>
 
           <SelectInput
+            {...SAMPLE}
             type={type}
             size={size}
             target={target}
@@ -312,9 +329,9 @@ export default function SelectInputPreviewPage() {
           style={{
             borderStyle: 'solid',
             borderWidth: border.width['1'],
-            borderColor: palette.gray['3'],
+            borderColor: colors.semantic.theme.border.base.neutral,
             borderRadius: radius.scale.xl,
-            backgroundColor: palette.gray['1'],
+            backgroundColor: colors.semantic.theme.background.surface.neutral,
             padding: spacing.scale['24'],
             display: 'grid',
             gap: spacing.scale['16'],
@@ -339,7 +356,7 @@ export default function SelectInputPreviewPage() {
                 <h3
                   style={{
                     margin: spacing.scale['0'],
-                    color: textBase.staticDarkSecondary,
+                    color: textBase.secondary,
                     fontFamily: typography.scale.bodyS.medium.fontFamily,
                     fontSize: typography.scale.bodyS.medium.fontSize,
                     fontWeight: typography.scale.bodyS.medium.fontWeight,
@@ -354,7 +371,7 @@ export default function SelectInputPreviewPage() {
                   <div key={`${matrixTarget}-${matrixSize}`} style={{ display: 'grid', gap: spacing.scale['8'] }}>
                     <span
                       style={{
-                        color: textBase.staticDarkSecondary,
+                        color: textBase.secondary,
                         fontFamily: typography.scale.captionL.medium.fontFamily,
                         fontSize: typography.scale.captionL.medium.fontSize,
                         fontWeight: typography.scale.captionL.medium.fontWeight,
@@ -370,7 +387,7 @@ export default function SelectInputPreviewPage() {
                         <div key={`${matrixTarget}-${matrixSize}-${matrixType}`} style={{ display: 'grid', gap: spacing.scale['8'] }}>
                           <span
                             style={{
-                              color: textBase.staticDarkSecondary,
+                              color: textBase.secondary,
                               ...toTypographyStyle(typography.scale.captionM.medium),
                             }}
                           >
@@ -391,10 +408,13 @@ export default function SelectInputPreviewPage() {
                             return (
                               <SelectInput
                                 key={`${matrixTarget}-${matrixSize}-${matrixType}-${matrixState}`}
+                                {...SAMPLE}
                                 target={matrixTarget}
                                 size={matrixSize}
                                 type={matrixType}
                                 state={matrixState}
+                                showLeadIcon
+                                showTailIcon
                                 {...selectedValueProps}
                               />
                             );

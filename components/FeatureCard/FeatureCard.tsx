@@ -149,12 +149,12 @@ function ContentBlock({
 }: {
   type: FeatureCardType;
   showBadge: boolean;
-  badgeLabel: string;
-  headline: string;
-  description: string;
+  badgeLabel?: string;
+  headline?: string;
+  description?: string;
   showActions: boolean;
-  primaryAction: FeatureCardAction;
-  secondaryAction: FeatureCardAction;
+  primaryAction?: FeatureCardAction;
+  secondaryAction?: FeatureCardAction;
 }) {
   const isFlat = type === 'flat';
 
@@ -172,7 +172,7 @@ function ContentBlock({
         padding: isFlat ? spacing.scale['0'] : spacing.scale['24'],
       }}
     >
-      {showBadge ? (
+      {showBadge && badgeLabel ? (
         <div
           style={{
             width: '100%',
@@ -203,7 +203,7 @@ function ContentBlock({
                 justifyContent: 'center',
                 paddingInline: spacing.scale['4'],
                 paddingBlock: spacing.scale['0'],
-                color: colors.semantic.theme.text.status.success,
+                color: colors.semantic.theme.text.accent.greenInverted,
                 ...getTypographyStyle(typography.scale.captionL.medium),
                 textAlign: 'center',
                 whiteSpace: 'nowrap',
@@ -225,30 +225,34 @@ function ContentBlock({
           padding: spacing.scale['0'],
         }}
       >
-        <h3
-          style={{
-            margin: spacing.scale['0'],
-            width: '100%',
-            color: textTokens.primary,
-            ...getTypographyStyle(typography.scale.h6.semiBold),
-          }}
-        >
-          {headline}
-        </h3>
+        {headline ? (
+          <h3
+            style={{
+              margin: spacing.scale['0'],
+              width: '100%',
+              color: textTokens.primary,
+              ...getTypographyStyle(typography.scale.h6.semiBold),
+            }}
+          >
+            {headline}
+          </h3>
+        ) : null}
 
-        <p
-          style={{
-            margin: spacing.scale['0'],
-            width: '100%',
-            color: textTokens.staticDarkSecondary,
-            ...getTypographyStyle(typography.scale.bodyS.regular),
-          }}
-        >
-          {description}
-        </p>
+        {description ? (
+          <p
+            style={{
+              margin: spacing.scale['0'],
+              width: '100%',
+              color: textTokens.secondary,
+              ...getTypographyStyle(typography.scale.bodyS.regular),
+            }}
+          >
+            {description}
+          </p>
+        ) : null}
       </div>
 
-      {showActions ? (
+      {showActions && (primaryAction || secondaryAction) ? (
         <div
           style={{
             width: '100%',
@@ -258,8 +262,8 @@ function ContentBlock({
             flexWrap: 'wrap',
           }}
         >
-          <ActionButton action={primaryAction} appearance="primary" />
-          <ActionButton action={secondaryAction} appearance="secondary" />
+          {primaryAction ? <ActionButton action={primaryAction} appearance="primary" /> : null}
+          {secondaryAction ? <ActionButton action={secondaryAction} appearance="secondary" /> : null}
         </div>
       ) : null}
     </div>
@@ -269,11 +273,11 @@ function ContentBlock({
 export function FeatureCard({
   type = 'elevated',
   alignment = 'imageFirst',
-  badgeLabel = 'Badge',
-  headline = 'Medium length headline',
-  description = 'Design better and spend less time without restricting creative freedom.',
-  primaryAction = { label: 'Button' },
-  secondaryAction = { label: 'Button' },
+  badgeLabel,
+  headline,
+  description,
+  primaryAction,
+  secondaryAction,
   showBadge = true,
   showActions = true,
   imageSlot,

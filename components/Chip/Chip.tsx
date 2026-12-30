@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { forwardRef, useState } from 'react';
 
 import { border, colors, radius, shadows, spacing, typography } from '../../style-tokens';
+import { isFocusVisible } from '../shared/focus-visible';
 import { IconCloseLine, IconFileTextFill, IconFilter3Line } from '../icons';
 
 import type { ChipProps, ChipShape, ChipSize, ChipType, ChipVisualState } from './Chip.types';
@@ -286,7 +287,7 @@ function resolveDismissIcon(state: InteractionState, selected: boolean): { color
   return { color: theme.icon.base.secondary, opacity: 1 };
 }
 
-export function Chip({
+export const Chip = /* @__PURE__ */ forwardRef<HTMLButtonElement, ChipProps>(function Chip({
   type = 'default',
   size = 'md',
   shape = 'rounded',
@@ -297,18 +298,18 @@ export function Chip({
   avatarInitial = 'B',
   leadingIcon,
   trailingIcon,
-  showLeadingIcon = true,
+  showLeadingIcon = Boolean(leadingIcon) || type !== 'default',
   onDismiss,
   dismissAriaLabel = 'Remove',
   className,
   style,
-  children = 'Label',
+  children,
   onMouseEnter,
   onMouseLeave,
   onFocus,
   onBlur,
   ...props
-}: ChipProps) {
+}, ref) {
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [dismissHovered, setDismissHovered] = useState(false);
@@ -380,7 +381,7 @@ export function Chip({
     },
     onFocus: (event: React.FocusEvent<HTMLButtonElement>) => {
       if (!visualDisabled) {
-        setFocused(true);
+        setFocused(isFocusVisible(event.target));
       }
       onFocus?.(event);
     },
@@ -395,6 +396,7 @@ export function Chip({
   if (!dismissible) {
     return (
       <button
+        ref={ref}
         type={htmlType}
         aria-pressed={selected || undefined}
         disabled={visualDisabled}
@@ -456,6 +458,7 @@ export function Chip({
       }}
     >
       <button
+        ref={ref}
         type={htmlType}
         aria-pressed={selected || undefined}
         disabled={visualDisabled}
@@ -500,9 +503,9 @@ export function Chip({
             setDismissHovered(false);
           }
         }}
-        onFocus={() => {
+        onFocus={(event) => {
           if (!visualDisabled) {
-            setDismissFocused(true);
+            setDismissFocused(isFocusVisible(event.target));
           }
         }}
         onBlur={() => {
@@ -537,6 +540,6 @@ export function Chip({
       </button>
     </span>
   );
-}
+});
 
 export default Chip;

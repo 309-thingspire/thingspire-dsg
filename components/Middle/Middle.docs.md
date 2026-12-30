@@ -10,5 +10,8 @@
 - `spacing.primitive.256`
 
 ## Behavior
-- `blocks` 미제공 시 기본 1개 block ('Teamspaces' + 5 items)
+- `blocks` 미제공 시 아무것도 그리지 않음
 - `onItemClick(blockId, itemId)` 콜백으로 행 클릭 처리
+
+## 0.2.0에서 바뀐 점
+- `blocks`를 넘기지 않으면 아무것도 그리지 않습니다.

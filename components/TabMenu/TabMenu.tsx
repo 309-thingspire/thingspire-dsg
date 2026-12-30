@@ -98,20 +98,7 @@ const ITEM_GAP_BY_TYPE: Record<TabMenuType, number> = {
   segmented: spacing.scale['2'],
 };
 
-const DEFAULT_ITEMS: TabMenuItem[] = [
-  { id: 'tab-01', label: 'Label' },
-  { id: 'tab-02', label: 'Label', badge: '12' },
-  { id: 'tab-03', label: 'Label' },
-  { id: 'tab-04', label: 'Label', badge: '08' },
-  { id: 'tab-05', label: 'Label' },
-  { id: 'tab-06', label: 'Label' },
-  { id: 'tab-07', label: 'Label' },
-  { id: 'tab-08', label: 'Label' },
-  { id: 'tab-09', label: 'Label' },
-  { id: 'tab-10', label: 'Label' },
-];
-
-const SEGMENTED_DEFAULT_ITEMS: TabMenuItem[] = DEFAULT_ITEMS.slice(0, 5);
+const NO_ITEMS: TabMenuItem[] = [];
 
 const textBase = colors.semantic.theme.text.base;
 const backgroundButton = colors.semantic.theme.background.button;
@@ -127,10 +114,6 @@ function toTypographyStyle(token: TypographyToken) {
   };
 }
 
-function getDefaultItems(type: TabMenuType): TabMenuItem[] {
-  return type === 'segmented' ? SEGMENTED_DEFAULT_ITEMS : DEFAULT_ITEMS;
-}
-
 function findInitialSelectedId(items: TabMenuItem[], preferredId?: string): string {
   if (preferredId) {
     const preferredItem = items.find((item) => item.id === preferredId && !item.disabled);
@@ -138,11 +121,6 @@ function findInitialSelectedId(items: TabMenuItem[], preferredId?: string): stri
     if (preferredItem) {
       return preferredItem.id;
     }
-  }
-
-  const second = items[1];
-  if (second && !second.disabled) {
-    return second.id;
   }
 
   const firstEnabled = items.find((item) => !item.disabled);
@@ -200,7 +178,7 @@ export function TabMenu({
   ...rest
 }: TabMenuProps) {
   const config = SIZE_CONFIG[size];
-  const resolvedItems = useMemo(() => items ?? getDefaultItems(type), [items, type]);
+  const resolvedItems = items ?? NO_ITEMS;
 
   const fallbackSelectedId = useMemo(
     () => findInitialSelectedId(resolvedItems, defaultSelectedId),
@@ -222,6 +200,10 @@ export function TabMenu({
   }, [fallbackSelectedId, isControlled, resolvedItems]);
 
   const currentSelectedId = isControlled ? selectedId : internalSelectedId;
+  // Without a selected tab the first enabled one takes the focus, or Tab would skip the whole list.
+  const hasSelectedItem = resolvedItems.some((item) => item.id === currentSelectedId && resolveItemState(item, disabled, forceItemState) !== 'disabled');
+  const firstEnabledId = resolvedItems.find((item) => resolveItemState(item, disabled, forceItemState) !== 'disabled')?.id;
+
   const itemRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   const rootStyle =
@@ -396,7 +378,7 @@ export function TabMenu({
             role="tab"
             aria-selected={isSelected}
             aria-disabled={isItemDisabled || undefined}
-            tabIndex={isSelected ? 0 : -1}
+            tabIndex={isSelected || (!hasSelectedItem && item.id === firstEnabledId) ? 0 : -1}
             disabled={isItemDisabled}
             onClick={() => handleSelection(item, itemState)}
             onKeyDown={(event) => {

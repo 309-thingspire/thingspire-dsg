@@ -1,6 +1,7 @@
 import React, { forwardRef, useMemo, useState } from 'react';
 
 import { border, colors, radius, shadows, spacing, typography } from '../../style-tokens';
+import { isFocusVisible } from '../shared/focus-visible';
 
 import type { ButtonProps, ButtonShape, ButtonSize, ButtonVariant } from './Button.types';
 
@@ -377,7 +378,7 @@ export const Button = /* @__PURE__ */ forwardRef<HTMLButtonElement, ButtonProps>
       }}
       onFocus={(event) => {
         if (!disabled) {
-          setFocused(true);
+          setFocused(isFocusVisible(event.target));
         }
         onFocus?.(event);
       }}

@@ -28,8 +28,8 @@ export default function ProgressCirclePreviewPage() {
     <main
       style={{
         minHeight: spacing.scale['844'],
-        backgroundColor: colors.primitive.palette.base.white,
-        color: colors.semantic.theme.text.base.staticDark,
+        backgroundColor: colors.semantic.theme.background.surface.default,
+        color: colors.semantic.theme.text.base.primary,
         padding: spacing.scale['24'],
         fontFamily: typography.scale.bodyM.medium.fontFamily,
       }}
@@ -58,7 +58,7 @@ export default function ProgressCirclePreviewPage() {
           <p
             style={{
               margin: spacing.scale['0'],
-              color: colors.semantic.theme.text.base.staticDarkSecondary,
+              color: colors.semantic.theme.text.base.secondary,
               fontFamily: typography.scale.bodyS.regular.fontFamily,
               fontSize: typography.scale.bodyS.regular.fontSize,
               fontWeight: typography.scale.bodyS.regular.fontWeight,
@@ -74,9 +74,9 @@ export default function ProgressCirclePreviewPage() {
           style={{
             borderStyle: 'solid',
             borderWidth: border.width['1'],
-            borderColor: colors.primitive.palette.gray['3'],
+            borderColor: colors.semantic.theme.border.base.neutral,
             borderRadius: radius.scale.xl,
-            backgroundColor: colors.primitive.palette.gray['1'],
+            backgroundColor: colors.semantic.theme.background.surface.neutral,
             padding: spacing.scale['16'],
             display: 'grid',
             gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${spacing.scale['224']}px), 1fr))`,
@@ -92,7 +92,7 @@ export default function ProgressCirclePreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: border.width['1'],
-                borderColor: colors.primitive.palette.gray['3'],
+                borderColor: colors.semantic.theme.border.base.neutral,
                 borderRadius: radius.scale.md,
                 paddingInline: spacing.scale['12'],
               }}
@@ -114,7 +114,7 @@ export default function ProgressCirclePreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: border.width['1'],
-                borderColor: colors.primitive.palette.gray['3'],
+                borderColor: colors.semantic.theme.border.base.neutral,
                 borderRadius: radius.scale.md,
                 paddingInline: spacing.scale['12'],
               }}
@@ -136,7 +136,7 @@ export default function ProgressCirclePreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: border.width['1'],
-                borderColor: colors.primitive.palette.gray['3'],
+                borderColor: colors.semantic.theme.border.base.neutral,
                 borderRadius: radius.scale.md,
                 paddingInline: spacing.scale['12'],
               }}
@@ -166,14 +166,14 @@ export default function ProgressCirclePreviewPage() {
               minHeight: spacing.scale['40'],
               borderStyle: 'solid',
               borderWidth: border.width['1'],
-              borderColor: colors.primitive.palette.gray['3'],
+              borderColor: colors.semantic.theme.border.base.neutral,
               borderRadius: radius.scale.md,
               paddingInline: spacing.scale['12'],
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: spacing.scale['8'],
-              backgroundColor: colors.primitive.palette.base.white,
+              backgroundColor: colors.semantic.theme.background.surface.default,
             }}
           >
             <span>Show Label</span>
@@ -185,9 +185,9 @@ export default function ProgressCirclePreviewPage() {
           style={{
             borderStyle: 'solid',
             borderWidth: border.width['1'],
-            borderColor: colors.primitive.palette.gray['3'],
+            borderColor: colors.semantic.theme.border.base.neutral,
             borderRadius: radius.scale.xl,
-            backgroundColor: colors.primitive.palette.gray['1'],
+            backgroundColor: colors.semantic.theme.background.surface.neutral,
             padding: spacing.scale['24'],
             display: 'grid',
             gap: spacing.scale['20'],
@@ -221,9 +221,9 @@ export default function ProgressCirclePreviewPage() {
           style={{
             borderStyle: 'solid',
             borderWidth: border.width['1'],
-            borderColor: colors.primitive.palette.gray['3'],
+            borderColor: colors.semantic.theme.border.base.neutral,
             borderRadius: radius.scale.xl,
-            backgroundColor: colors.primitive.palette.gray['1'],
+            backgroundColor: colors.semantic.theme.background.surface.neutral,
             padding: spacing.scale['16'],
             display: 'grid',
             gap: spacing.scale['12'],
@@ -255,7 +255,7 @@ export default function ProgressCirclePreviewPage() {
               <div key={item} style={{ display: 'grid', gap: spacing.scale['8'], justifyItems: 'center' }}>
                 <span
                   style={{
-                    color: colors.semantic.theme.text.base.staticDarkSecondary,
+                    color: colors.semantic.theme.text.base.secondary,
                     ...{
                       fontFamily: typography.scale.captionL.medium.fontFamily,
                       fontSize: typography.scale.captionL.medium.fontSize,

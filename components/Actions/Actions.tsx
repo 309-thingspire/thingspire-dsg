@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 
 import { border, colors, radius, shadows, spacing, typography } from '../../style-tokens';
+import { handleTabListKeyDown } from '../shared/tab-keys';
 import { Button } from '../Button/Button';
 import { IconMailLine } from '../icons';
 
@@ -48,18 +49,13 @@ const TAB_BADGE_TEXT_STYLE: React.CSSProperties = {
   whiteSpace: 'nowrap',
 };
 
-const DEFAULT_TABS: ActionsTabItem[] = [
-  { id: 'monthly', label: 'Monthly' },
-  { id: 'annual', label: 'Annual', badge: 'Save 25%' },
-];
-
 const DESKTOP_BUTTON_WIDTH = spacing.scale['390'];
 const MOBILE_WIDTH = spacing.scale['320'] + spacing.scale['40'];
 const TABS_WIDTH = spacing.scale['390'];
 
 function ButtonActions({
-  primaryLabel = 'Get started',
-  secondaryLabel = 'Try Blank free',
+  primaryLabel,
+  secondaryLabel,
   isMobile,
   onPrimaryClick,
   onSecondaryClick,
@@ -72,26 +68,30 @@ function ButtonActions({
 }) {
   return (
     <>
-      <Button
-        variant="primary"
-        size="md"
-        shape="rounded"
-        fullWidth={isMobile}
-        onClick={onPrimaryClick}
-        style={{ borderRadius: radius.scale.xl }}
-      >
-        {primaryLabel}
-      </Button>
-      <Button
-        variant="secondary"
-        size="md"
-        shape="rounded"
-        fullWidth={isMobile}
-        onClick={onSecondaryClick}
-        style={{ borderRadius: radius.scale.xl }}
-      >
-        {secondaryLabel}
-      </Button>
+      {primaryLabel ? (
+        <Button
+          variant="primary"
+          size="md"
+          shape="rounded"
+          fullWidth={isMobile}
+          onClick={onPrimaryClick}
+          style={{ borderRadius: radius.scale.xl }}
+        >
+          {primaryLabel}
+        </Button>
+      ) : null}
+      {secondaryLabel ? (
+        <Button
+          variant="secondary"
+          size="md"
+          shape="rounded"
+          fullWidth={isMobile}
+          onClick={onSecondaryClick}
+          style={{ borderRadius: radius.scale.xl }}
+        >
+          {secondaryLabel}
+        </Button>
+      ) : null}
     </>
   );
 }
@@ -105,7 +105,7 @@ function InputActions({
   inputType = 'email',
   showLeadIcon = true,
   leadIcon,
-  actionLabel = 'Get early access',
+  actionLabel,
   onAction,
 }: {
   isMobile: boolean;
@@ -149,7 +149,7 @@ function InputActions({
               display: 'inline-flex',
               alignItems: 'center',
               flexShrink: 0,
-              color: colors.semantic.theme.text.base.tertiary,
+              color: colors.semantic.theme.text.base.secondary,
             }}
           >
             {leadIcon ?? (
@@ -161,6 +161,7 @@ function InputActions({
           </span>
         ) : null}
         <input
+          data-dsg-input=""
           type={inputType}
           name={name}
           value={value}
@@ -180,22 +181,24 @@ function InputActions({
         />
       </div>
 
-      <Button
-        variant="primary"
-        size="md"
-        shape="rounded"
-        fullWidth={isMobile}
-        onClick={onAction}
-        style={{ borderRadius: radius.scale.xl, flexShrink: 0 }}
-      >
-        {actionLabel}
-      </Button>
+      {actionLabel ? (
+        <Button
+          variant="primary"
+          size="md"
+          shape="rounded"
+          fullWidth={isMobile}
+          onClick={onAction}
+          style={{ borderRadius: radius.scale.xl, flexShrink: 0 }}
+        >
+          {actionLabel}
+        </Button>
+      ) : null}
     </>
   );
 }
 
 function TabsActions({
-  tabs = DEFAULT_TABS,
+  tabs = [],
   activeTabId,
   defaultActiveTabId,
   onTabChange,
@@ -207,7 +210,7 @@ function TabsActions({
 }) {
   const isControlled = typeof activeTabId === 'string';
   const [internalActive, setInternalActive] = useState(
-    () => defaultActiveTabId ?? tabs[1]?.id ?? tabs[0]?.id ?? '',
+    () => defaultActiveTabId ?? tabs[0]?.id ?? '',
   );
   const active = isControlled ? activeTabId! : internalActive;
 
@@ -221,6 +224,7 @@ function TabsActions({
   return (
     <div
       role="tablist"
+      onKeyDown={handleTabListKeyDown}
       style={{
         flex: '1 0 0',
         minWidth: 0,
@@ -242,6 +246,7 @@ function TabsActions({
             type="button"
             role="tab"
             aria-selected={isActive}
+            tabIndex={isActive ? 0 : -1}
             onClick={() => handleClick(id)}
             style={{
               flex: '1 0 0',
@@ -260,7 +265,6 @@ function TabsActions({
               boxShadow: 'none',
               cursor: 'pointer',
               appearance: 'none',
-              outline: 'none',
             }}
           >
             <span
@@ -343,8 +347,8 @@ export function Actions({
       {type === 'button' ? (
         <ButtonActions
           isMobile={isMobile}
-          primaryLabel={primaryLabel ?? 'Get started'}
-          secondaryLabel={secondaryLabel ?? 'Try Blank free'}
+          primaryLabel={primaryLabel}
+          secondaryLabel={secondaryLabel}
           onPrimaryClick={onPrimaryClick}
           onSecondaryClick={onSecondaryClick}
         />
@@ -359,7 +363,7 @@ export function Actions({
           inputType={inputType}
           showLeadIcon={showInputLeadIcon}
           leadIcon={inputLeadIcon}
-          actionLabel={inputActionLabel ?? 'Get early access'}
+          actionLabel={inputActionLabel}
           onChange={onInputChange}
           onAction={onInputAction}
         />

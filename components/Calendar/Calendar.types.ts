@@ -12,6 +12,22 @@ export interface CalendarMonthChangePayload {
   year: number;
 }
 
+/** Every fixed text of the calendar. Month, weekday and day names come from `locale`. */
+export interface CalendarLabels {
+  previousMonth: string;
+  nextMonth: string;
+  date: string;
+  time: string;
+  start: string;
+  startTime: string;
+  end: string;
+  endTime: string;
+  cancel: string;
+  apply: string;
+  datePlaceholder: string;
+  timePlaceholder: string;
+}
+
 export interface CalendarProps extends Omit<HTMLAttributes<HTMLElement>, 'onChange'> {
   type?: CalendarType;
   month?: number;
@@ -28,7 +44,13 @@ export interface CalendarProps extends Omit<HTMLAttributes<HTMLElement>, 'onChan
   dateTime?: string;
   rangeStartTime?: string;
   rangeEndTime?: string;
+  /**
+   * Language of the calendar, `en-US` by default. Korean (`ko`, `ko-KR`) also changes the texts and shows
+   * dates as `YYYY-MM-DD`; other languages keep English texts and `MM/DD/YYYY` unless `labels` is set.
+   */
   locale?: string;
+  /** Replaces single texts, e.g. `{ apply: 'Done' }`. */
+  labels?: Partial<CalendarLabels>;
   disabledDate?: (date: Date) => boolean;
   onSelectDate?: (date: Date) => void;
   onSelectRange?: (range: CalendarRangeSelection) => void;

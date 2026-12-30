@@ -21,7 +21,6 @@ const MONTHS = [
   'December',
 ] as const;
 
-const palette = colors.primitive.palette;
 const textBase = colors.semantic.theme.text.base;
 
 function toTitle(value: string): string {
@@ -65,8 +64,8 @@ export default function CalendarPreviewPage() {
     <main
       style={{
         minHeight: spacing.scale['844'],
-        backgroundColor: palette.base.white,
-        color: textBase.staticDark,
+        backgroundColor: colors.semantic.theme.background.surface.default,
+        color: textBase.primary,
         padding: spacing.scale['24'],
         fontFamily: typography.scale.bodyM.medium.fontFamily,
       }}
@@ -95,7 +94,7 @@ export default function CalendarPreviewPage() {
           <p
             style={{
               margin: spacing.scale['0'],
-              color: textBase.staticDarkSecondary,
+              color: textBase.secondary,
               fontFamily: typography.scale.bodyS.regular.fontFamily,
               fontSize: typography.scale.bodyS.regular.fontSize,
               fontWeight: typography.scale.bodyS.regular.fontWeight,
@@ -111,9 +110,9 @@ export default function CalendarPreviewPage() {
           style={{
             borderStyle: 'solid',
             borderWidth: border.width['1'],
-            borderColor: palette.gray['3'],
+            borderColor: colors.semantic.theme.border.base.neutral,
             borderRadius: radius.scale.xl,
-            backgroundColor: palette.gray['1'],
+            backgroundColor: colors.semantic.theme.background.surface.neutral,
             padding: spacing.scale['16'],
             display: 'grid',
             gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${spacing.scale['224']}px), 1fr))`,
@@ -129,11 +128,11 @@ export default function CalendarPreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: border.width['1'],
-                borderColor: palette.gray['3'],
+                borderColor: colors.semantic.theme.border.base.neutral,
                 borderRadius: radius.scale.md,
                 paddingInline: spacing.scale['12'],
-                backgroundColor: palette.base.white,
-                color: textBase.staticDark,
+                backgroundColor: colors.semantic.theme.background.surface.default,
+                color: textBase.primary,
               }}
             >
               {TYPES.map((item) => (
@@ -153,11 +152,11 @@ export default function CalendarPreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: border.width['1'],
-                borderColor: palette.gray['3'],
+                borderColor: colors.semantic.theme.border.base.neutral,
                 borderRadius: radius.scale.md,
                 paddingInline: spacing.scale['12'],
-                backgroundColor: palette.base.white,
-                color: textBase.staticDark,
+                backgroundColor: colors.semantic.theme.background.surface.default,
+                color: textBase.primary,
               }}
             >
               {MONTHS.map((item, index) => (
@@ -177,11 +176,11 @@ export default function CalendarPreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: border.width['1'],
-                borderColor: palette.gray['3'],
+                borderColor: colors.semantic.theme.border.base.neutral,
                 borderRadius: radius.scale.md,
                 paddingInline: spacing.scale['12'],
-                backgroundColor: palette.base.white,
-                color: textBase.staticDark,
+                backgroundColor: colors.semantic.theme.background.surface.default,
+                color: textBase.primary,
               }}
             >
               {[2023, 2024, 2025, 2026].map((item) => (
@@ -197,14 +196,14 @@ export default function CalendarPreviewPage() {
               minHeight: spacing.scale['40'],
               borderStyle: 'solid',
               borderWidth: border.width['1'],
-              borderColor: palette.gray['3'],
+              borderColor: colors.semantic.theme.border.base.neutral,
               borderRadius: radius.scale.md,
               paddingInline: spacing.scale['12'],
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: spacing.scale['8'],
-              backgroundColor: palette.base.white,
+              backgroundColor: colors.semantic.theme.background.surface.default,
             }}
           >
             <span>Time Selection</span>
@@ -220,14 +219,14 @@ export default function CalendarPreviewPage() {
               minHeight: spacing.scale['40'],
               borderStyle: 'solid',
               borderWidth: border.width['1'],
-              borderColor: palette.gray['3'],
+              borderColor: colors.semantic.theme.border.base.neutral,
               borderRadius: radius.scale.md,
               paddingInline: spacing.scale['12'],
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: spacing.scale['8'],
-              backgroundColor: palette.base.white,
+              backgroundColor: colors.semantic.theme.background.surface.default,
             }}
           >
             <span>Disable Weekends</span>
@@ -243,14 +242,14 @@ export default function CalendarPreviewPage() {
               minHeight: spacing.scale['40'],
               borderStyle: 'solid',
               borderWidth: border.width['1'],
-              borderColor: palette.gray['3'],
+              borderColor: colors.semantic.theme.border.base.neutral,
               borderRadius: radius.scale.md,
               paddingInline: spacing.scale['12'],
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: spacing.scale['8'],
-              backgroundColor: palette.base.white,
+              backgroundColor: colors.semantic.theme.background.surface.default,
             }}
           >
             <span>Current Date Accent</span>
@@ -266,9 +265,9 @@ export default function CalendarPreviewPage() {
           style={{
             borderStyle: 'solid',
             borderWidth: border.width['1'],
-            borderColor: palette.gray['3'],
+            borderColor: colors.semantic.theme.border.base.neutral,
             borderRadius: radius.scale.xl,
-            backgroundColor: palette.gray['1'],
+            backgroundColor: colors.semantic.theme.background.surface.neutral,
             padding: spacing.scale['24'],
             display: 'grid',
             gap: spacing.scale['16'],
@@ -308,9 +307,9 @@ export default function CalendarPreviewPage() {
           style={{
             borderStyle: 'solid',
             borderWidth: border.width['1'],
-            borderColor: palette.gray['3'],
+            borderColor: colors.semantic.theme.border.base.neutral,
             borderRadius: radius.scale.xl,
-            backgroundColor: palette.gray['1'],
+            backgroundColor: colors.semantic.theme.background.surface.neutral,
             padding: spacing.scale['24'],
             display: 'grid',
             gap: spacing.scale['16'],

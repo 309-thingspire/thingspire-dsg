@@ -22,7 +22,6 @@ const SIZES: DropdownSize[] = ['md', 'lg'];
 const WIDTHS: DropdownMenuWidth[] = ['compact', 'regular', 'wide'];
 const POSITIONS: DropdownPosition[] = ['left', 'right'];
 
-const palette = colors.primitive.palette;
 const textBase = colors.semantic.theme.text.base;
 
 function toTitle(value: string): string {
@@ -31,14 +30,14 @@ function toTitle(value: string): string {
 
 function createItems(variant: DropdownVariant): DropdownItem[] {
   const baseItems: DropdownItem[] = [
-    { id: 'option-1', label: 'Option', supportText: '@support', caption: 'Caption', badgeLabel: 'Pro', avatarText: 'B' },
-    { id: 'option-2', label: 'Option', supportText: '@support', caption: 'Caption', badgeLabel: 'Pro', avatarText: 'B' },
-    { id: 'option-3', label: 'Dropdown', supportText: '@support', caption: 'Caption', badgeLabel: 'Pro', avatarText: 'B' },
-    { id: 'option-4', label: 'Option', supportText: '@support', caption: 'Caption', badgeLabel: 'Pro', avatarText: 'B' },
-    { id: 'option-5', label: 'Option', supportText: '@support', caption: 'Caption', badgeLabel: 'Pro', avatarText: 'B' },
-    { id: 'option-6', label: 'Option', supportText: '@support', caption: 'Caption', badgeLabel: 'Pro', avatarText: 'B' },
-    { id: 'option-7', label: 'Option', supportText: '@support', caption: 'Caption', badgeLabel: 'Pro', avatarText: 'B' },
-    { id: 'option-8', label: 'Option', supportText: '@support', caption: 'Caption', badgeLabel: 'Pro', avatarText: 'B' },
+    { id: 'option-1', label: 'Option', supportText: '@support', caption: 'Caption', badgeLabel: 'Pro', avatarText: 'B', showLeadingIcon: true },
+    { id: 'option-2', label: 'Option', supportText: '@support', caption: 'Caption', badgeLabel: 'Pro', avatarText: 'B', showLeadingIcon: true },
+    { id: 'option-3', label: 'Dropdown', supportText: '@support', caption: 'Caption', badgeLabel: 'Pro', avatarText: 'B', showLeadingIcon: true },
+    { id: 'option-4', label: 'Option', supportText: '@support', caption: 'Caption', badgeLabel: 'Pro', avatarText: 'B', showLeadingIcon: true },
+    { id: 'option-5', label: 'Option', supportText: '@support', caption: 'Caption', badgeLabel: 'Pro', avatarText: 'B', showLeadingIcon: true },
+    { id: 'option-6', label: 'Option', supportText: '@support', caption: 'Caption', badgeLabel: 'Pro', avatarText: 'B', showLeadingIcon: true },
+    { id: 'option-7', label: 'Option', supportText: '@support', caption: 'Caption', badgeLabel: 'Pro', avatarText: 'B', showLeadingIcon: true },
+    { id: 'option-8', label: 'Option', supportText: '@support', caption: 'Caption', badgeLabel: 'Pro', avatarText: 'B', showLeadingIcon: true },
   ];
 
   if (variant === 'base') {
@@ -88,8 +87,8 @@ export default function DropdownPreviewPage() {
     <main
       style={{
         minHeight: spacing.scale['844'],
-        backgroundColor: palette.base.white,
-        color: textBase.staticDark,
+        backgroundColor: colors.semantic.theme.background.surface.default,
+        color: textBase.primary,
         padding: spacing.scale['24'],
         fontFamily: typography.scale.bodyM.medium.fontFamily,
       }}
@@ -123,7 +122,7 @@ export default function DropdownPreviewPage() {
           <p
             style={{
               margin: spacing.scale['0'],
-              color: textBase.staticDarkSecondary,
+              color: textBase.secondary,
               ...(() => {
                 const token = typography.scale.bodyS.regular;
                 return {
@@ -144,9 +143,9 @@ export default function DropdownPreviewPage() {
           style={{
             borderStyle: 'solid',
             borderWidth: border.width['1'],
-            borderColor: palette.gray['3'],
+            borderColor: colors.semantic.theme.border.base.neutral,
             borderRadius: radius.scale.xl,
-            backgroundColor: palette.gray['1'],
+            backgroundColor: colors.semantic.theme.background.surface.neutral,
             padding: spacing.scale['16'],
             display: 'grid',
             gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${spacing.scale['224']}px), 1fr))`,
@@ -162,11 +161,11 @@ export default function DropdownPreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: border.width['1'],
-                borderColor: palette.gray['3'],
+                borderColor: colors.semantic.theme.border.base.neutral,
                 borderRadius: radius.scale.md,
                 paddingInline: spacing.scale['12'],
-                backgroundColor: palette.base.white,
-                color: textBase.staticDark,
+                backgroundColor: colors.semantic.theme.background.surface.default,
+                color: textBase.primary,
               }}
             >
               {VARIANTS.map((item) => (
@@ -186,11 +185,11 @@ export default function DropdownPreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: border.width['1'],
-                borderColor: palette.gray['3'],
+                borderColor: colors.semantic.theme.border.base.neutral,
                 borderRadius: radius.scale.md,
                 paddingInline: spacing.scale['12'],
-                backgroundColor: palette.base.white,
-                color: textBase.staticDark,
+                backgroundColor: colors.semantic.theme.background.surface.default,
+                color: textBase.primary,
               }}
             >
               {STATES.map((item) => (
@@ -210,11 +209,11 @@ export default function DropdownPreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: border.width['1'],
-                borderColor: palette.gray['3'],
+                borderColor: colors.semantic.theme.border.base.neutral,
                 borderRadius: radius.scale.md,
                 paddingInline: spacing.scale['12'],
-                backgroundColor: palette.base.white,
-                color: textBase.staticDark,
+                backgroundColor: colors.semantic.theme.background.surface.default,
+                color: textBase.primary,
               }}
             >
               {SELECT_MODES.map((item) => (
@@ -234,11 +233,11 @@ export default function DropdownPreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: border.width['1'],
-                borderColor: palette.gray['3'],
+                borderColor: colors.semantic.theme.border.base.neutral,
                 borderRadius: radius.scale.md,
                 paddingInline: spacing.scale['12'],
-                backgroundColor: palette.base.white,
-                color: textBase.staticDark,
+                backgroundColor: colors.semantic.theme.background.surface.default,
+                color: textBase.primary,
               }}
             >
               {ITEM_TYPES.map((item) => (
@@ -258,11 +257,11 @@ export default function DropdownPreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: border.width['1'],
-                borderColor: palette.gray['3'],
+                borderColor: colors.semantic.theme.border.base.neutral,
                 borderRadius: radius.scale.md,
                 paddingInline: spacing.scale['12'],
-                backgroundColor: palette.base.white,
-                color: textBase.staticDark,
+                backgroundColor: colors.semantic.theme.background.surface.default,
+                color: textBase.primary,
               }}
             >
               {SIZES.map((item) => (
@@ -282,11 +281,11 @@ export default function DropdownPreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: border.width['1'],
-                borderColor: palette.gray['3'],
+                borderColor: colors.semantic.theme.border.base.neutral,
                 borderRadius: radius.scale.md,
                 paddingInline: spacing.scale['12'],
-                backgroundColor: palette.base.white,
-                color: textBase.staticDark,
+                backgroundColor: colors.semantic.theme.background.surface.default,
+                color: textBase.primary,
               }}
             >
               {WIDTHS.map((item) => (
@@ -306,11 +305,11 @@ export default function DropdownPreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: border.width['1'],
-                borderColor: palette.gray['3'],
+                borderColor: colors.semantic.theme.border.base.neutral,
                 borderRadius: radius.scale.md,
                 paddingInline: spacing.scale['12'],
-                backgroundColor: palette.base.white,
-                color: textBase.staticDark,
+                backgroundColor: colors.semantic.theme.background.surface.default,
+                color: textBase.primary,
               }}
             >
               {POSITIONS.map((item) => (
@@ -326,14 +325,14 @@ export default function DropdownPreviewPage() {
               minHeight: spacing.scale['40'],
               borderStyle: 'solid',
               borderWidth: border.width['1'],
-              borderColor: palette.gray['3'],
+              borderColor: colors.semantic.theme.border.base.neutral,
               borderRadius: radius.scale.md,
               paddingInline: spacing.scale['12'],
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: spacing.scale['8'],
-              backgroundColor: palette.base.white,
+              backgroundColor: colors.semantic.theme.background.surface.default,
             }}
           >
             <span>Open</span>
@@ -345,14 +344,14 @@ export default function DropdownPreviewPage() {
               minHeight: spacing.scale['40'],
               borderStyle: 'solid',
               borderWidth: border.width['1'],
-              borderColor: palette.gray['3'],
+              borderColor: colors.semantic.theme.border.base.neutral,
               borderRadius: radius.scale.md,
               paddingInline: spacing.scale['12'],
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: spacing.scale['8'],
-              backgroundColor: palette.base.white,
+              backgroundColor: colors.semantic.theme.background.surface.default,
             }}
           >
             <span>Disabled</span>
@@ -364,14 +363,14 @@ export default function DropdownPreviewPage() {
               minHeight: spacing.scale['40'],
               borderStyle: 'solid',
               borderWidth: border.width['1'],
-              borderColor: palette.gray['3'],
+              borderColor: colors.semantic.theme.border.base.neutral,
               borderRadius: radius.scale.md,
               paddingInline: spacing.scale['12'],
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: spacing.scale['8'],
-              backgroundColor: palette.base.white,
+              backgroundColor: colors.semantic.theme.background.surface.default,
             }}
           >
             <span>Scrollbar</span>
@@ -387,9 +386,9 @@ export default function DropdownPreviewPage() {
           style={{
             borderStyle: 'solid',
             borderWidth: border.width['1'],
-            borderColor: palette.gray['3'],
+            borderColor: colors.semantic.theme.border.base.neutral,
             borderRadius: radius.scale.xl,
-            backgroundColor: palette.gray['1'],
+            backgroundColor: colors.semantic.theme.background.surface.neutral,
             padding: spacing.scale['24'],
             display: 'grid',
             gap: spacing.scale['16'],
@@ -415,6 +414,7 @@ export default function DropdownPreviewPage() {
           </h2>
 
           <Dropdown
+            label="Dropdown"
             variant={variant}
             state={state === 'auto' ? undefined : state}
             selectMode={selectMode}

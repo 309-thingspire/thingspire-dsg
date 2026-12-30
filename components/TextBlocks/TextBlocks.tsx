@@ -47,14 +47,6 @@ const labelStyle: React.CSSProperties = {
   width: '100%',
 };
 
-const DEFAULT_BLOCKS: TextBlocksItem[] = [
-  { id: 'block-1', title: 'Title 01', label: 'Label 01' },
-  { id: 'block-2', title: 'Title 02', label: 'Label 02' },
-  { id: 'block-3', title: 'Title 03', label: 'Label 03' },
-  { id: 'block-4', title: 'Title 04', label: 'Label 04' },
-  { id: 'block-5', title: 'Title 05', label: 'Label 05' },
-];
-
 function Dot({ color }: { color: TextBlocksDotColor }) {
   return (
     <span
@@ -72,7 +64,7 @@ function Dot({ color }: { color: TextBlocksDotColor }) {
 }
 
 export function TextBlocks({
-  blocks = DEFAULT_BLOCKS,
+  blocks = [],
   width = spacing.scale['800'],
   className,
   style,
@@ -82,6 +74,7 @@ export function TextBlocks({
       className={className}
       style={{
         width,
+        maxWidth: '100%',
         boxSizing: 'border-box',
         display: 'flex',
         alignItems: 'stretch',

@@ -96,12 +96,12 @@ const ACCENT_BACKGROUND_COLOR_MAP: Record<AvatarToneColor, string> = {
 };
 
 const SUBTLE_TEXT_COLOR_MAP: Record<AvatarToneColor, string> = {
-  grey: theme.text.base.quaternary,
-  blue: accentText.blue,
-  green: accentText.green,
-  orange: accentText.orange,
-  red: accentText.red,
-  purple: accentText.purple,
+  grey: theme.text.base.secondary,
+  blue: accentText.blueInverted,
+  green: accentText.greenInverted,
+  orange: accentText.orangeInverted,
+  red: accentText.redInverted,
+  purple: accentText.purpleInverted,
 };
 
 const SUBTLE_ICON_COLOR_MAP: Record<AvatarToneColor, string> = {
@@ -134,13 +134,7 @@ function resolveIconColor(tone: AvatarTheme, color: AvatarToneColor): string {
 }
 
 function normalizeInitials(value: string | undefined): string {
-  const source = (value ?? '').trim();
-
-  if (!source) {
-    return 'B';
-  }
-
-  return source.slice(0, MAX_INITIALS).toUpperCase();
+  return (value ?? '').trim().slice(0, MAX_INITIALS).toUpperCase();
 }
 
 function resolveAriaLabel(
@@ -158,7 +152,7 @@ function resolveAriaLabel(
   }
 
   if (type === 'initials') {
-    return `Avatar initials ${initials}`;
+    return initials ? `Avatar initials ${initials}` : 'Avatar';
   }
 
   if (type === 'icon') {
@@ -272,8 +266,8 @@ export function Avatar(props: AvatarProps) {
   const {
     type = 'userpic',
     size = 'lg',
-    showStatus = true,
-    showNotification = true,
+    showStatus = false,
+    showNotification = false,
     decorative = false,
     ariaLabel,
     imgProps,

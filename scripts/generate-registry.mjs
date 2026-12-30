@@ -14,6 +14,7 @@
 import { promises as fs } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { collectFiles } from '../lib/registry-files.mjs'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -28,13 +29,6 @@ const OUT_DIR = path.join(ROOT, 'public', 'r')
 
 const CATEGORY_ORDER = ['atoms', 'molecules', 'organisms']
 
-const FILE_CANDIDATES = [
-  { suffix: '.tsx', type: 'component', outExt: '.tsx' },
-  { suffix: '.types.ts', type: 'types', outExt: '.types.ts' },
-  { suffix: '.preview.tsx', type: 'preview', outExt: '.preview.tsx' },
-  { suffix: '.docs.md', type: 'docs', outExt: '.docs.md' },
-]
-
 async function readIfExists(p) {
   try {
     return await fs.readFile(p, 'utf-8')
@@ -43,67 +37,14 @@ async function readIfExists(p) {
   }
 }
 
-async function readSpec(folder) {
-  const specPath = path.join(COMPONENTS_DIR, folder, 'component-spec.json')
-  const raw = await readIfExists(specPath)
-  if (!raw) return null
-  return raw
-}
-
-async function buildItem(entry, category) {
-  const dir = path.join(COMPONENTS_DIR, entry.folder)
-  const files = []
-  for (const candidate of FILE_CANDIDATES) {
-    const src = path.join(dir, `${entry.folder}${candidate.suffix}`)
-    const content = await readIfExists(src)
-    if (content !== null) {
-      files.push({
-        path: `components/${entry.slug}/${entry.slug}${candidate.outExt}`,
-        type: candidate.type,
-        content,
-      })
-    }
-  }
-  const specRaw = await readSpec(entry.folder)
-  if (specRaw !== null) {
-    files.push({
-      path: `components/${entry.slug}/${entry.slug}.spec.json`,
-      type: 'spec',
-      content: specRaw,
-    })
-  }
-
-  // Bundle the full generated icon set when packaging the "icons" entry.
-  if (entry.slug === 'icons') {
-    const iconsDir = path.join(COMPONENTS_DIR, 'icons')
-    let names = []
-    try {
-      names = await fs.readdir(iconsDir)
-    } catch {
-      names = []
-    }
-    for (const name of names.sort()) {
-      const isIcon = name.startsWith('icon-') && name.endsWith('.tsx')
-      const isMeta = name === 'index.ts' || name === 'types.ts'
-      if (!isIcon && !isMeta) continue
-      const content = await readIfExists(path.join(iconsDir, name))
-      if (content !== null) {
-        files.push({
-          path: `components/icons/${name}`,
-          type: isIcon ? 'component' : 'types',
-          content,
-        })
-      }
-    }
-  }
-
+async function buildItem(entry, category, entries) {
   return {
     name: entry.label,
     slug: entry.slug,
     category,
     label: entry.label,
     description: entry.description,
-    files,
+    files: await collectFiles(ROOT, entry, entries),
     dependencies: ['react'],
     registryDependencies: [],
   }
@@ -115,11 +56,12 @@ async function main() {
 
   await fs.mkdir(OUT_DIR, { recursive: true })
 
+  const allEntries = CATEGORY_ORDER.flatMap((category) => catalog[category] ?? [])
   const indexItems = []
   for (const category of CATEGORY_ORDER) {
     const entries = catalog[category] ?? []
     for (const entry of entries) {
-      const item = await buildItem(entry, category)
+      const item = await buildItem(entry, category, allEntries)
       const outPath = path.join(OUT_DIR, `${entry.slug}.json`)
       await fs.writeFile(outPath, JSON.stringify(item, null, 2), 'utf-8')
       indexItems.push({

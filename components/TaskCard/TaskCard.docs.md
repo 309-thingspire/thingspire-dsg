@@ -4,7 +4,7 @@
 `TaskCard`는 Figma `Task Card` 컴포넌트(`State=Default|Hover`)를 기준으로 작업 요약 정보를 보여주는 카드입니다.
 
 Single Source of Truth:
-- `/Users/309agent/cursor/309-design-library/style-tokens.ts`
+- `style-tokens.ts`
 
 ## Token Usage
 아래 토큰만 사용합니다.
@@ -52,6 +52,10 @@ Single Source of Truth:
 - `onClick`이 있으면 `role="button"`, `tabIndex=0`, 키보드 핸들링을 적용합니다.
 - Figma 정의상 `focus`, `disabled` variant는 제공되지 않아 별도 스타일은 구현하지 않았습니다.
 
+## 0.2.0에서 바뀐 점
+- 넘기지 않은 글자와 아이콘은 그리지 않습니다. 0.1.x에서는 Figma 견본 문구가 그대로 나왔습니다.
+- 보조 글자색이 `text.base.tertiary`에서 `text.base.secondary`로 바뀌었습니다.
+
 ## Usage Examples
 ```tsx
 import { TaskCard } from './TaskCard';
@@ -59,9 +63,10 @@ import { TaskCard } from './TaskCard';
 export function Example() {
   return (
     <>
-      <TaskCard state="default" />
-      <TaskCard state="hover" />
+      <TaskCard state="default" headline="Create a job post" />
+      <TaskCard state="hover" headline="Create a job post" />
       <TaskCard
+        headline="Create a job post"
         tags={['Design', 'Hiring']}
         onClick={() => {
           // handle click

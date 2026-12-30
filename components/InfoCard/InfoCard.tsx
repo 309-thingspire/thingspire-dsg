@@ -37,20 +37,20 @@ const captionTextStyle: React.CSSProperties = {
 
 export function InfoCard({
   type = 'lg',
-  label = 'Label',
-  caption = 'A caption is the words printed underneath a picture or cartoon which explain what it is about.',
+  label,
+  caption,
   leadIcon,
-  primaryButtonLabel = 'Button',
-  secondaryButtonLabel = 'Button',
-  showCloseButton = true,
-  progressLabel = 'Free trial',
-  progressState = '15 days left',
-  progressValue = 50,
+  primaryButtonLabel,
+  secondaryButtonLabel,
+  progressLabel,
+  progressState,
+  progressValue = 0,
   className,
   style,
   onPrimaryClick,
   onSecondaryClick,
   onClose,
+  showCloseButton = Boolean(onClose),
 }: InfoCardProps) {
   const isLg = type === 'lg';
   const surfaceColor = isLg ? colors.semantic.theme.background.surface.warning : colors.semantic.theme.background.surface.success;
@@ -60,6 +60,7 @@ export function InfoCard({
       className={className}
       style={{
         width: SIDEBAR_WIDTH,
+        maxWidth: '100%',
         boxSizing: 'border-box',
         // Inset on all 4 sides — the colored card (orange-1 / green-1)
         // is intended to breathe inside its sidebar slot; sibling rows
@@ -123,30 +124,34 @@ export function InfoCard({
                 </span>
                 <p style={{ ...labelTextStyle, flex: '1 0 0', minWidth: 0 }}>{label}</p>
               </div>
-              <p style={captionTextStyle}>{caption}</p>
+              {caption ? <p style={captionTextStyle}>{caption}</p> : null}
             </div>
 
-            <Button
-              variant="secondary"
-              size="sm"
-              shape="rounded"
-              fullWidth
-              onClick={onPrimaryClick}
-              style={{ borderRadius: radius.scale.lg }}
-            >
-              {primaryButtonLabel}
-            </Button>
+            {primaryButtonLabel ? (
+              <Button
+                variant="secondary"
+                size="sm"
+                shape="rounded"
+                fullWidth
+                onClick={onPrimaryClick}
+                style={{ borderRadius: radius.scale.lg }}
+              >
+                {primaryButtonLabel}
+              </Button>
+            ) : null}
 
-            <Button
-              variant="ghost"
-              size="sm"
-              shape="rounded"
-              fullWidth
-              onClick={onSecondaryClick}
-              style={{ borderRadius: radius.scale.lg }}
-            >
-              {secondaryButtonLabel}
-            </Button>
+            {secondaryButtonLabel ? (
+              <Button
+                variant="ghost"
+                size="sm"
+                shape="rounded"
+                fullWidth
+                onClick={onSecondaryClick}
+                style={{ borderRadius: radius.scale.lg }}
+              >
+                {secondaryButtonLabel}
+              </Button>
+            ) : null}
 
             {showCloseButton ? (
               <button
@@ -212,26 +217,30 @@ export function InfoCard({
                 width: '100%',
               }}
             >
-              <Button
-                variant="secondary"
-                size="sm"
-                shape="rounded"
-                fullWidth
-                onClick={onPrimaryClick}
-                style={{ borderRadius: radius.scale.lg }}
-              >
-                {primaryButtonLabel === 'Button' ? 'Upgrade' : primaryButtonLabel}
-              </Button>
-              <Button
-                variant="secondary"
-                size="sm"
-                shape="rounded"
-                fullWidth
-                onClick={onSecondaryClick}
-                style={{ borderRadius: radius.scale.lg }}
-              >
-                {secondaryButtonLabel === 'Button' ? 'Upgrade' : secondaryButtonLabel}
-              </Button>
+              {primaryButtonLabel ? (
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  shape="rounded"
+                  fullWidth
+                  onClick={onPrimaryClick}
+                  style={{ borderRadius: radius.scale.lg }}
+                >
+                  {primaryButtonLabel}
+                </Button>
+              ) : null}
+              {secondaryButtonLabel ? (
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  shape="rounded"
+                  fullWidth
+                  onClick={onSecondaryClick}
+                  style={{ borderRadius: radius.scale.lg }}
+                >
+                  {secondaryButtonLabel}
+                </Button>
+              ) : null}
             </div>
           </>
         )}

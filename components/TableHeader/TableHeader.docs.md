@@ -4,7 +4,7 @@
 `TableHeader`는 Figma `_Table Header` 컴포넌트(`Direction` variant) 기반의 테이블 헤더 셀입니다.
 
 Single Source of Truth:
-- `/Users/309agent/cursor/309-design-library/style-tokens.ts`
+- `style-tokens.ts`
 
 ## Token Usage
 
@@ -58,6 +58,11 @@ Single Source of Truth:
 ## Validation Notes (Figma)
 - Figma `_Table Header`의 공식 variant 축은 `Direction`만 존재
 - Left/Center 노드를 MCP에서 직접 추출했고, Right는 동일한 레이아웃 규칙에서 `justify-end`로 검증
+
+## 0.2.0에서 바뀐 점
+- `title`을 넘기지 않으면 글자를 그리지 않습니다.
+- 체크박스는 `onCheckboxCheckedChange`를 넘기거나 `showCheckbox`를 켰을 때만 나옵니다.
+- `checkboxAriaLabel`, `sortAriaLabel`로 이름을 정합니다.
 
 ## Usage Examples
 ```tsx

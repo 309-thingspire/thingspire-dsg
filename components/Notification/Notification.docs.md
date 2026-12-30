@@ -81,6 +81,11 @@ Single Source of Truth:
 - 루트에 `aria-atomic="true"`를 적용해 메시지 변경을 일관되게 전달
 - 닫기 아이콘은 `onDismiss`가 있을 때만 실제 `<button>`으로 렌더링
 
+## 0.2.0에서 바뀐 점
+- `title`과 `description`은 넘긴 것만 나옵니다.
+- 버튼은 `primaryActionLabel`, `secondaryActionLabel`이나 요소를 넘겼을 때만 나옵니다. 0.1.x에서는 넘기지 않아도 `Button` 두 개가 나왔습니다.
+- 닫기 아이콘은 `onDismiss`나 `tailIcon`이 있을 때만 나옵니다.
+
 ## Usage Examples
 ```tsx
 import { Button, Notification } from '@309-thingspire/dsg';
@@ -93,7 +98,9 @@ export function Example() {
         status="info"
         title="Title"
         description="Description"
+        primaryActionLabel="Open"
         onPrimaryActionClick={() => console.log('primary')}
+        secondaryActionLabel="Later"
         onSecondaryActionClick={() => console.log('secondary')}
         onDismiss={() => console.log('dismiss')}
       />

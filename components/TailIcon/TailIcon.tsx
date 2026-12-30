@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 
-import { colors, radius, spacing } from '../../style-tokens';
+import { colors, radius, shadows, spacing } from '../../style-tokens';
+import { isFocusVisible } from '../shared/focus-visible';
 import { IconAddLine } from '../icons';
 
 import type { TailIconProps, TailIconSize, TailIconState } from './TailIcon.types';
@@ -55,6 +56,7 @@ export function TailIcon({
   icon,
   disabled = false,
   interactive,
+  ariaLabel,
   className,
   style,
   onClick,
@@ -62,6 +64,7 @@ export function TailIcon({
   onMouseLeave,
 }: TailIconProps) {
   const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
 
   const resolvedState = resolveState(forceState ?? state, hovered, disabled);
   const padding = SIZE_TO_PADDING[size];
@@ -90,6 +93,9 @@ export function TailIcon({
         type="button"
         className={className}
         disabled={resolvedState === 'disabled'}
+        aria-label={ariaLabel}
+        onFocus={(event) => setFocused(isFocusVisible(event.target))}
+        onBlur={() => setFocused(false)}
         onMouseEnter={(event) => {
           if (!disabled) {
             setHovered(true);
@@ -115,6 +121,7 @@ export function TailIcon({
           cursor: resolvedState === 'disabled' ? 'not-allowed' : 'pointer',
           appearance: 'none',
           outline: 'none',
+          boxShadow: focused ? shadows.focusRing.light.css : 'none',
         }}
       >
         {iconNode}

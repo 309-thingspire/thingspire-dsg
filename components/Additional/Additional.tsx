@@ -50,17 +50,19 @@ function Divider() {
 export function Additional({
   type = 'divider',
   text,
-  tailIcon = true,
   tailIconNode,
-  buttons = ['Button', 'Button'],
+  tailIconAriaLabel = 'Add',
+  buttons,
   className,
   style,
   onTailIconClick,
+  tailIcon = Boolean(tailIconNode || onTailIconClick),
   onLeftButtonClick,
   onRightButtonClick,
 }: AdditionalProps) {
   const baseStyle: React.CSSProperties = {
     width: SIDEBAR_WIDTH,
+    maxWidth: '100%',
     boxSizing: 'border-box',
     display: 'flex',
     ...style,
@@ -95,7 +97,7 @@ export function Additional({
         }}
       >
         <p style={{ ...captionTextStyle, flex: '1 0 0', minWidth: 0 }}>
-          {text ?? 'A caption is a brief description accompanying an illustration'}
+          {text}
         </p>
       </div>
     );
@@ -121,12 +123,13 @@ export function Additional({
             paddingBlock: spacing.scale['2'],
           }}
         >
-          <span style={labelTextStyle}>{text ?? 'Label'}</span>
+          <span style={labelTextStyle}>{text}</span>
         </div>
         {tailIcon ? (
           <TailIcon
             size="sm"
             icon={tailIconNode}
+            ariaLabel={tailIconAriaLabel}
             interactive={Boolean(onTailIconClick)}
             onClick={onTailIconClick}
           />
@@ -147,26 +150,30 @@ export function Additional({
         paddingBlock: spacing.scale['6'],
       }}
     >
-      <Button
-        variant="secondary"
-        size="sm"
-        shape="rounded"
-        fullWidth
-        onClick={onLeftButtonClick}
-        style={{ flex: '1 0 0', minWidth: 0, borderRadius: radius.scale.lg }}
-      >
-        {buttons[0]}
-      </Button>
-      <Button
-        variant="secondary"
-        size="sm"
-        shape="rounded"
-        fullWidth
-        onClick={onRightButtonClick}
-        style={{ flex: '1 0 0', minWidth: 0, borderRadius: radius.scale.lg }}
-      >
-        {buttons[1]}
-      </Button>
+      {buttons?.[0] ? (
+        <Button
+          variant="secondary"
+          size="sm"
+          shape="rounded"
+          fullWidth
+          onClick={onLeftButtonClick}
+          style={{ flex: '1 0 0', minWidth: 0, borderRadius: radius.scale.lg }}
+        >
+          {buttons?.[0]}
+        </Button>
+      ) : null}
+      {buttons?.[1] ? (
+        <Button
+          variant="secondary"
+          size="sm"
+          shape="rounded"
+          fullWidth
+          onClick={onRightButtonClick}
+          style={{ flex: '1 0 0', minWidth: 0, borderRadius: radius.scale.lg }}
+        >
+          {buttons?.[1]}
+        </Button>
+      ) : null}
     </div>
   );
 }

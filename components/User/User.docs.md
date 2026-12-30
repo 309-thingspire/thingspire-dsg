@@ -37,3 +37,8 @@
 - `avatarSrc` 미제공 시 fallback 원형 (`purple.2` 배경 + `user-line` 아이콘)
 - hover 시 wrap 영역에 `gray.1a` 배경
 - `tailIcons` 배열로 우측 아이콘 커스터마이즈 가능 (default: `bell-line`, `more-line`)
+
+## 0.2.0에서 바뀐 점
+- 넘기지 않은 글자와 아이콘은 그리지 않습니다. 0.1.x에서는 Figma 견본 문구가 그대로 나왔습니다.
+- `proBadge`와 뒤 아이콘은 켰을 때만 나옵니다.
+- `tailIcons[].ariaLabel`이 버튼 이름으로 쓰입니다.

@@ -49,3 +49,6 @@
 ## Behavior
 - title/content 는 `whiteSpace: nowrap` — 너무 길 경우 caller 가 줄바꿈/ellipsis 직접 처리
 - 모든 텍스트 노드 `ReactNode` 라 인라인 마크업/링크 자유 삽입
+
+## 0.2.0에서 바뀐 점
+- `headline`을 넘기지 않으면 그리지 않습니다.

@@ -5,9 +5,14 @@ import { border, colors, radius, spacing, typography } from '../../style-tokens'
 import { SearchInput } from './SearchInput';
 import type { SearchInputState } from './SearchInput.types';
 
+// Content for the showcase; the component itself shows nothing it was not given.
+const SAMPLE = {
+  placeholder: 'Placeholder',
+  badgeLabel: '⌘K',
+};
+
 const STATES: Array<'auto' | SearchInputState> = ['auto', 'default', 'filled', 'disabled'];
 
-const palette = colors.primitive.palette;
 const textBase = colors.semantic.theme.text.base;
 
 function toTitle(value: string): string {
@@ -24,8 +29,8 @@ export default function SearchInputPreviewPage() {
     <main
       style={{
         minHeight: spacing.scale['844'],
-        backgroundColor: palette.base.white,
-        color: textBase.staticDark,
+        backgroundColor: colors.semantic.theme.background.surface.default,
+        color: textBase.primary,
         padding: spacing.scale['24'],
         fontFamily: typography.scale.bodyM.medium.fontFamily,
       }}
@@ -54,7 +59,7 @@ export default function SearchInputPreviewPage() {
           <p
             style={{
               margin: spacing.scale['0'],
-              color: textBase.staticDarkSecondary,
+              color: textBase.secondary,
               fontFamily: typography.scale.bodyS.regular.fontFamily,
               fontSize: typography.scale.bodyS.regular.fontSize,
               fontWeight: typography.scale.bodyS.regular.fontWeight,
@@ -70,9 +75,9 @@ export default function SearchInputPreviewPage() {
           style={{
             borderStyle: 'solid',
             borderWidth: border.width['1'],
-            borderColor: palette.gray['3'],
+            borderColor: colors.semantic.theme.border.base.neutral,
             borderRadius: radius.scale.xl,
-            backgroundColor: palette.gray['1'],
+            backgroundColor: colors.semantic.theme.background.surface.neutral,
             padding: spacing.scale['16'],
             display: 'grid',
             gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${spacing.scale['224']}px), 1fr))`,
@@ -88,11 +93,11 @@ export default function SearchInputPreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: border.width['1'],
-                borderColor: palette.gray['3'],
+                borderColor: colors.semantic.theme.border.base.neutral,
                 borderRadius: radius.scale.md,
                 paddingInline: spacing.scale['12'],
-                backgroundColor: palette.base.white,
-                color: textBase.staticDark,
+                backgroundColor: colors.semantic.theme.background.surface.default,
+                color: textBase.primary,
               }}
             >
               {STATES.map((item) => (
@@ -113,11 +118,11 @@ export default function SearchInputPreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: border.width['1'],
-                borderColor: palette.gray['3'],
+                borderColor: colors.semantic.theme.border.base.neutral,
                 borderRadius: radius.scale.md,
                 paddingInline: spacing.scale['12'],
-                backgroundColor: palette.base.white,
-                color: textBase.staticDark,
+                backgroundColor: colors.semantic.theme.background.surface.default,
+                color: textBase.primary,
               }}
             />
           </label>
@@ -127,14 +132,14 @@ export default function SearchInputPreviewPage() {
               minHeight: spacing.scale['40'],
               borderStyle: 'solid',
               borderWidth: border.width['1'],
-              borderColor: palette.gray['3'],
+              borderColor: colors.semantic.theme.border.base.neutral,
               borderRadius: radius.scale.md,
               paddingInline: spacing.scale['12'],
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: spacing.scale['8'],
-              backgroundColor: palette.base.white,
+              backgroundColor: colors.semantic.theme.background.surface.default,
             }}
           >
             <span>Lead Icon</span>
@@ -146,14 +151,14 @@ export default function SearchInputPreviewPage() {
               minHeight: spacing.scale['40'],
               borderStyle: 'solid',
               borderWidth: border.width['1'],
-              borderColor: palette.gray['3'],
+              borderColor: colors.semantic.theme.border.base.neutral,
               borderRadius: radius.scale.md,
               paddingInline: spacing.scale['12'],
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: spacing.scale['8'],
-              backgroundColor: palette.base.white,
+              backgroundColor: colors.semantic.theme.background.surface.default,
             }}
           >
             <span>Tail Icon</span>
@@ -165,9 +170,9 @@ export default function SearchInputPreviewPage() {
           style={{
             borderStyle: 'solid',
             borderWidth: border.width['1'],
-            borderColor: palette.gray['3'],
+            borderColor: colors.semantic.theme.border.base.neutral,
             borderRadius: radius.scale.xl,
-            backgroundColor: palette.gray['1'],
+            backgroundColor: colors.semantic.theme.background.surface.neutral,
             padding: spacing.scale['24'],
             display: 'grid',
             gap: spacing.scale['16'],
@@ -187,6 +192,7 @@ export default function SearchInputPreviewPage() {
           </h2>
 
           <SearchInput
+            {...SAMPLE}
             state={state === 'auto' ? undefined : state}
             value={value}
             onValueChange={setValue}
@@ -198,6 +204,7 @@ export default function SearchInputPreviewPage() {
             {(['default', 'filled', 'disabled'] as const).map((item) => (
               <SearchInput
                 key={item}
+                {...SAMPLE}
                 state={item}
                 value={item === 'filled' ? value || 'Placeholder' : value}
                 showLeadIcon={showLeadIcon}

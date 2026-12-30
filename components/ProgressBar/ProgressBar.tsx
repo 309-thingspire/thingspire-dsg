@@ -25,7 +25,6 @@ const textStatus = colors.semantic.theme.text.status;
 
 const PROGRESS_MIN = spacing.scale['0'];
 const PROGRESS_MAX = spacing.scale['10'] * spacing.scale['10'];
-const PROGRESS_DEFAULT = PROGRESS_MAX / spacing.scale['2'];
 
 const SIZE_TO_LINE_HEIGHT: Record<ProgressBarSize, number> = {
   sm: spacing.scale['4'],
@@ -164,11 +163,11 @@ export function ProgressBar({
   size = 'md',
   color,
   interactionState = 'default',
-  progressValue = PROGRESS_DEFAULT,
+  progressValue = PROGRESS_MIN,
   width = spacing.scale['400'],
-  label = 'Label',
-  optionalLabel = '(optional)',
-  helperText = 'Helper text',
+  label,
+  optionalLabel,
+  helperText,
   showLabel = true,
   showOptionalLabel = true,
   showProgressState,
@@ -187,10 +186,12 @@ export function ProgressBar({
   const progress = clampProgress(progressValue);
   const fillColor = disabled ? colors.semantic.theme.border.action.hover : COLOR_TO_FILL[resolvedColor];
   const resolvedShowProgressState = resolveShowProgressState(showProgressState, target);
-  const resolvedShowTailIcon = typeof showTailIcon === 'boolean' ? showTailIcon : resolvedShowProgressState;
-  const resolvedShowHelper = resolveShowHelper(showHelper, direction);
-  const helperColor = isDestructive ? textStatus.destructive : textBase.tertiary;
-  const optionalColor = disabled ? textBase.quaternary : textBase.tertiary;
+  const resolvedShowTailIcon = showTailIcon ?? false;
+  const resolvedShowHelper = resolveShowHelper(showHelper, direction) && Boolean(helperText);
+  // Without a label the row still carries the value of a vertical bar.
+  const showLabelRow = showLabel && (Boolean(label) || (direction === 'vertical' && resolvedShowProgressState));
+  const helperColor = isDestructive ? textStatus.destructive : textBase.secondary;
+  const optionalColor = disabled ? textBase.quaternary : textBase.secondary;
   const primaryTextColor = disabled ? textBase.quaternary : textBase.primary;
   const progressText = valueText ?? `${Math.round(progress)}%`;
 
@@ -200,10 +201,11 @@ export function ProgressBar({
       aria-valuemin={PROGRESS_MIN}
       aria-valuemax={PROGRESS_MAX}
       aria-valuenow={Math.round(progress)}
-      aria-label={label}
+      aria-label={label ?? 'Progress'}
       className={className}
       style={{
         width,
+        maxWidth: '100%',
         display: 'inline-flex',
         flexDirection: direction === 'vertical' ? 'column' : 'row',
         alignItems: direction === 'vertical' ? 'flex-start' : 'center',
@@ -216,7 +218,7 @@ export function ProgressBar({
     >
       <style>{`@keyframes progress-bar-shimmer {0% {background-position: -${spacing.scale['40']}px 0;} 100% {background-position: ${spacing.scale['40']}px 0;}}`}</style>
 
-      {showLabel ? (
+      {showLabelRow ? (
         <div
           style={{
             width: direction === 'vertical' ? '100%' : 'auto',
@@ -247,7 +249,7 @@ export function ProgressBar({
               {label}
             </span>
 
-            {showOptionalLabel ? (
+            {showOptionalLabel && optionalLabel ? (
               <span
                 style={{
                   color: optionalColor,
@@ -309,6 +311,7 @@ export function ProgressBar({
             }}
           >
             <span
+              data-dsg-motion=""
               style={{
                 position: 'absolute',
                 insetBlock: spacing.scale['0'],
@@ -364,6 +367,7 @@ export function ProgressBar({
           }}
         >
           <span
+            data-dsg-motion=""
             style={{
               position: 'absolute',
               insetBlock: spacing.scale['0'],

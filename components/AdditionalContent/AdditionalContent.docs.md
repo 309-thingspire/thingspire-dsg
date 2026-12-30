@@ -53,3 +53,7 @@ FeatureCard / 콘텐츠 카드 안에 추가되는 보조 영역. Figma `Additio
 - segmented 는 controlled (`activeSegmentId`) / uncontrolled (`defaultActiveSegmentId`) 모두 지원
 - search input 은 native `<input>` 으로 controlled / uncontrolled 모두 지원
 - 모든 텍스트 prop 은 `ReactNode`
+
+## 0.2.0에서 바뀐 점
+- 넘기지 않은 글자와 아이콘은 그리지 않습니다. 0.1.x에서는 Figma 견본 문구가 그대로 나왔습니다.
+- 처음 선택되는 탭은 첫 번째 탭입니다. 좌우 화살표 키로 탭을 옮길 수 있습니다.

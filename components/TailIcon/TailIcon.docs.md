@@ -25,3 +25,7 @@
 - `forceState`로 상태 강제 가능 (프리뷰)
 - `interactive` 또는 `onClick` 제공 시 `<button>` 렌더, 아니면 `<span>`
 - hover 시 배경 `gray.1a` (rgba 10,15,41,0.04), disabled 시 quaternary 톤
+
+## 0.2.0에서 바뀐 점
+- `ariaLabel`로 버튼의 이름을 정합니다.
+- 키보드로 이동하면 초점 테두리가 나옵니다.

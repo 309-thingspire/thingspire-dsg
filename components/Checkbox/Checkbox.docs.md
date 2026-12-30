@@ -4,7 +4,7 @@
 `Checkbox`는 Figma `Checkbox` 컴포넌트(`Size`, `Type`, `State`, `Checked`)를 기준으로 구현한 체크 입력 컴포넌트입니다.
 
 Single Source of Truth:
-- `/Users/309agent/cursor/309-design-library/style-tokens.ts`
+- `style-tokens.ts`
 
 ## Token Usage
 
@@ -50,6 +50,11 @@ Single Source of Truth:
 - `aria-checked`를 `true | false | mixed`로 제공
 - `disabled` 속성 사용으로 키보드/포인터 상호작용 차단
 - `ref`는 `<button>`을 가리킴
+
+## 0.2.0에서 바뀐 점
+- 초점 테두리는 키보드로 이동했을 때만 나옵니다.
+- `ariaDescribedBy`로 설명 글을 연결할 수 있습니다.
+- `CheckboxMark`는 체크 모양만 그리는 장식입니다. 이미 누를 수 있는 줄 안에서 씁니다. 누르는 상자가 필요하면 `Checkbox`를 씁니다.
 
 ## Usage Examples
 ```tsx

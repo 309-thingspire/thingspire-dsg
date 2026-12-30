@@ -3,6 +3,40 @@ import React, { useState } from 'react';
 import { colors, spacing, typography } from '../../style-tokens';
 
 import { Sidebar } from './Sidebar';
+import { IconBook2Line } from '../icons';
+
+const ROW_ICON = <IconBook2Line aria-hidden width={20} height={20} />;
+
+// Content for the showcase; the component itself shows nothing it was not given.
+const SAMPLE = {
+  top: {
+    user: { name: 'James', handle: '@james', proBadge: true, showTailIcon1: true, showTailIcon2: true },
+    captionText: 'A caption is a brief description accompanying an illustration',
+  },
+  middle: {
+    blocks: [
+      {
+        id: 'block-1',
+        heading: 'Teamspaces',
+        items: Array.from({ length: 5 }, (_, index) => ({ id: `top-${index + 1}`, label: 'Label', leadIcon: ROW_ICON })),
+      },
+    ],
+  },
+  bottom: {
+    card: {
+      label: 'Label',
+      caption: 'A caption is the words printed underneath a picture or cartoon which explain what it is about.',
+      primaryButtonLabel: 'Button',
+      secondaryButtonLabel: 'Button',
+      showCloseButton: true,
+    },
+    cells: {
+      heading: 'Teamspaces',
+      items: Array.from({ length: 3 }, (_, index) => ({ id: `bottom-${index + 1}`, label: 'Label', leadIcon: ROW_ICON })),
+    },
+    user: { name: 'James', handle: '@james', proBadge: true, showTailIcon1: true, showTailIcon2: true },
+  },
+};
 
 export default function SidebarPreviewPage() {
   const [fill, setFill] = useState(false);
@@ -14,7 +48,7 @@ export default function SidebarPreviewPage() {
     <main
       style={{
         minHeight: '100vh',
-        backgroundColor: colors.primitive.palette.base.white,
+        backgroundColor: colors.semantic.theme.background.surface.default,
         padding: spacing.scale['24'],
         fontFamily: typography.scale.bodyM.medium.fontFamily,
       }}
@@ -39,7 +73,7 @@ export default function SidebarPreviewPage() {
           >
             Sidebar Preview
           </h1>
-          <p style={{ margin: 0, color: colors.primitive.palette.gray['9a'] }}>
+          <p style={{ margin: 0, color: colors.semantic.theme.text.base.secondary }}>
             Top + Middle + Bottom 합성 사이드바 (molecule). fill 토글로 배경 채우기.
           </p>
         </header>
@@ -53,10 +87,10 @@ export default function SidebarPreviewPage() {
 
         <section
           style={{
-            border: `1px solid ${colors.primitive.palette.gray['2']}`,
+            border: `1px solid ${colors.semantic.theme.background.surface.neutralSubtle}`,
             borderRadius: spacing.scale['12'],
             padding: spacing.scale['24'],
-            backgroundColor: colors.primitive.palette.gray['1'],
+            backgroundColor: colors.semantic.theme.background.surface.neutral,
             display: 'flex',
             justifyContent: 'center',
           }}
@@ -64,6 +98,7 @@ export default function SidebarPreviewPage() {
           {/* data-preview-fit: the docs site zooms the 280px instance down when the panel is narrower. */}
           <figure data-preview-fit style={{ margin: spacing.scale['0'], minWidth: spacing.scale['0'] }}>
             <Sidebar
+              {...SAMPLE}
               fill={fill}
               showTop={showTop}
               showMiddle={showMiddle}
@@ -76,10 +111,10 @@ export default function SidebarPreviewPage() {
           <h2 style={{ margin: 0, fontSize: typography.scale.h6.medium.fontSize }}>Fill 비교</h2>
           <div
             style={{
-              border: `1px solid ${colors.primitive.palette.gray['2']}`,
+              border: `1px solid ${colors.semantic.theme.background.surface.neutralSubtle}`,
               borderRadius: spacing.scale['12'],
               padding: spacing.scale['24'],
-              backgroundColor: colors.primitive.palette.gray['1'],
+              backgroundColor: colors.semantic.theme.background.surface.neutral,
               display: 'flex',
               gap: spacing.scale['24'],
               flexWrap: 'wrap',
@@ -95,9 +130,9 @@ export default function SidebarPreviewPage() {
                 minWidth: spacing.scale['0'],
               }}
             >
-              <span style={{ color: colors.primitive.palette.gray['9a'] }}>fill=true</span>
+              <span style={{ color: colors.semantic.theme.text.base.secondary }}>fill=true</span>
               <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
-                <Sidebar fill={true} />
+                <Sidebar {...SAMPLE} fill={true} />
               </figure>
             </div>
             <div
@@ -108,9 +143,9 @@ export default function SidebarPreviewPage() {
                 minWidth: spacing.scale['0'],
               }}
             >
-              <span style={{ color: colors.primitive.palette.gray['9a'] }}>fill=false</span>
+              <span style={{ color: colors.semantic.theme.text.base.secondary }}>fill=false</span>
               <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
-                <Sidebar fill={false} />
+                <Sidebar {...SAMPLE} fill={false} />
               </figure>
             </div>
           </div>

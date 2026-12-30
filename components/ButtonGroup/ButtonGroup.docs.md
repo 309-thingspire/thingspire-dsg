@@ -4,7 +4,7 @@
 `ButtonGroup`는 Figma MCP에서 추출한 `Button Group` / `Button Group Item` variant를 기반으로 여러 액션을 한 줄에서 정렬해 제공하는 컴포넌트입니다.
 
 Single Source of Truth:
-- `/Users/309agent/cursor/309-design-library/style-tokens.ts`
+- `style-tokens.ts`
 
 ## Token Usage
 아래 토큰만 사용합니다.
@@ -100,6 +100,10 @@ Single Source of Truth:
 - disabled 상태는 네이티브 `disabled` 속성 사용
 - active 상태 아이템은 `aria-pressed` 노출
 
+## 0.2.0에서 바뀐 점
+- `items` 기본값이 빈 배열입니다.
+- 초점 테두리는 키보드로 이동했을 때만 나옵니다.
+
 ## Usage Examples
 ```tsx
 import { ButtonGroup } from './ButtonGroup';
@@ -131,4 +135,3 @@ export function Example() {
   );
 }
 ```
-

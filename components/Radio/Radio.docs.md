@@ -4,7 +4,7 @@
 `Radio`는 Figma `Radio` 컴포넌트(`Size`, `Active`, `State`)를 기준으로 구현한 단일 선택 입력 컴포넌트입니다.
 
 Single Source of Truth:
-- `/Users/309agent/cursor/309-design-library/style-tokens.ts`
+- `style-tokens.ts`
 
 ## Token Usage
 
@@ -41,12 +41,17 @@ Single Source of Truth:
 - `state`가 없으면 `hover`, `focus` 인터랙션으로 상태를 계산합니다.
 - `disabled` 또는 `state=disabled`면 상호작용이 비활성화됩니다.
 - 클릭 시 선택되지 않은 경우에만 `onCheckedChange(true)`를 호출합니다.
+- `name`을 주면 선택된 동안 숨은 필드가 `value`(기본 `on`)를 폼과 함께 전송합니다. 선택되지 않았거나 `disabled`면 전송하지 않습니다.
 - 선택(활성) 상태는 체크박스처럼 라임으로 채운 원 + 잉크 점입니다. disabled 선택 상태는 회색 링 + 회색 점입니다.
 
 ## Accessibility Notes
 - 네이티브 `<button>` + `role="radio"` 사용
 - `aria-checked`, `aria-label`, `disabled` 제공
 - 포커스 가능 상태에서 키보드 기본 동작(Enter/Space)을 지원
+
+## 0.2.0에서 바뀐 점
+- 초점 테두리는 키보드로 이동했을 때만 나옵니다.
+- `ref`를 받고, `ariaDescribedBy`로 설명 글을 연결할 수 있습니다.
 
 ## Usage Examples
 ```tsx

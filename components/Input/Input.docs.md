@@ -4,7 +4,7 @@
 `Input`은 Figma `Input` 컴포넌트(`Type`, `Size`, `Target`, `State`)를 코드로 반영한 텍스트 입력 컴포넌트입니다.
 
 Single Source of Truth:
-- `/Users/309agent/cursor/309-design-library/style-tokens.ts`
+- `style-tokens.ts`
 
 ## Token Usage
 아래 토큰만 사용합니다.
@@ -79,6 +79,12 @@ Single Source of Truth:
 ## Token Verification
 - 컬러, 타이포그래피, 간격, radius, border, shadow는 `style-tokens.ts` 참조값만 사용합니다.
 - Figma 상태별 보더/포커스/헬퍼 컬러는 토큰 값으로 매핑되어 하드코딩을 피합니다.
+
+## 0.2.0에서 바뀐 점
+- 넘기지 않은 글자와 아이콘은 그리지 않습니다. 0.1.x에서는 Figma 견본 문구가 그대로 나왔습니다.
+- `optionalLabel`, `helperText`, 앞뒤 선택 상자, 배지는 값을 넘겼을 때만 나옵니다.
+- 보조 글자색이 `text.base.tertiary`에서 `text.base.secondary`로 바뀌었습니다.
+- 아이콘 색이 다크 테마를 따릅니다.
 
 ## Usage Examples
 ```tsx

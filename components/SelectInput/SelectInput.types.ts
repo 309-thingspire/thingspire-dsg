@@ -19,6 +19,8 @@ export interface SelectInputItem {
 
 export interface SelectInputProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange'> {
   id?: string;
+  /** With it, the `id` of each selected item is submitted with the form. */
+  name?: string;
   className?: string;
   style?: CSSProperties;
   size?: SelectInputSize;
@@ -41,6 +43,8 @@ export interface SelectInputProps extends Omit<HTMLAttributes<HTMLDivElement>, '
   leadIcon?: ReactNode;
   tailIcon?: ReactNode;
   items?: SelectInputItem[];
+  /** Shown in the open menu when `items` is empty. */
+  emptyText?: string;
   selectedId?: string;
   defaultSelectedId?: string;
   selectedIds?: string[];

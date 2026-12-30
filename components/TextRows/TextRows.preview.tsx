@@ -7,6 +7,11 @@ import { colors, spacing, typography } from '../../style-tokens';
 import { TextRows } from './TextRows';
 import type { TextRowsDotColor, TextRowsItem } from './TextRows.types';
 
+// Content for the showcase; the component itself shows nothing it was not given.
+const SAMPLE = {
+  headline: 'Headline',
+};
+
 const COLORS: TextRowsDotColor[] = ['purple', 'blue', 'green', 'orange', 'red', 'gray'];
 
 const ALL_ROWS: TextRowsItem[] = Array.from({ length: 10 }, (_, index) => {
@@ -30,7 +35,7 @@ export default function TextRowsPreviewPage() {
     <main
       style={{
         minHeight: '100vh',
-        backgroundColor: colors.primitive.palette.base.white,
+        backgroundColor: colors.semantic.theme.background.surface.default,
         padding: spacing.scale['24'],
         fontFamily: typography.scale.bodyM.medium.fontFamily,
       }}
@@ -56,7 +61,7 @@ export default function TextRowsPreviewPage() {
           >
             Text Rows Preview
           </h1>
-          <p style={{ margin: 0, color: colors.primitive.palette.gray['9a'] }}>
+          <p style={{ margin: 0, color: colors.semantic.theme.text.base.secondary }}>
             세로 stack 의 title-content 행. 좌측 dot+title / 가운데 dotted divider / 우측 content. 1~10 rows.
           </p>
         </header>
@@ -105,10 +110,10 @@ export default function TextRowsPreviewPage() {
 
         <section
           style={{
-            border: `1px solid ${colors.primitive.palette.gray['2']}`,
+            border: `1px solid ${colors.semantic.theme.background.surface.neutralSubtle}`,
             borderRadius: spacing.scale['12'],
             padding: spacing.scale['24'],
-            backgroundColor: colors.primitive.palette.base.white,
+            backgroundColor: colors.semantic.theme.background.surface.default,
             display: 'flex',
             justifyContent: 'flex-start',
           }}
@@ -116,6 +121,7 @@ export default function TextRowsPreviewPage() {
           {/* data-preview-fit: the docs site zooms the instance down when the panel is narrower. */}
           <figure data-preview-fit style={{ margin: spacing.scale['0'], minWidth: spacing.scale['0'] }}>
             <TextRows
+              {...SAMPLE}
               rows={rows}
               showHeadline={showHeadline}
               showDot={showDot}
@@ -132,34 +138,34 @@ export default function TextRowsPreviewPage() {
               gap: spacing.scale['16'],
               // TextRows is 432px wide (400 + 32); columns drop to one when two no longer fit.
               gridTemplateColumns: `repeat(auto-fill, minmax(min(100%, ${spacing.scale['480']}px), 1fr))`,
-              border: `1px solid ${colors.primitive.palette.gray['2']}`,
+              border: `1px solid ${colors.semantic.theme.background.surface.neutralSubtle}`,
               borderRadius: spacing.scale['12'],
               padding: spacing.scale['16'],
-              backgroundColor: colors.primitive.palette.base.white,
+              backgroundColor: colors.semantic.theme.background.surface.default,
             }}
           >
             <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['6'] }}>
-              <span style={{ fontSize: 11, color: colors.primitive.palette.gray['9a'] }}>headline + dot + divider</span>
+              <span style={{ fontSize: 11, color: colors.semantic.theme.text.base.secondary }}>headline + dot + divider</span>
               <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
-                <TextRows rows={ALL_ROWS.slice(0, 5)} />
+                <TextRows {...SAMPLE} rows={ALL_ROWS.slice(0, 5)} />
               </figure>
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['6'] }}>
-              <span style={{ fontSize: 11, color: colors.primitive.palette.gray['9a'] }}>no headline</span>
+              <span style={{ fontSize: 11, color: colors.semantic.theme.text.base.secondary }}>no headline</span>
               <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
-                <TextRows rows={ALL_ROWS.slice(0, 5)} showHeadline={false} />
+                <TextRows {...SAMPLE} rows={ALL_ROWS.slice(0, 5)} showHeadline={false} />
               </figure>
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['6'] }}>
-              <span style={{ fontSize: 11, color: colors.primitive.palette.gray['9a'] }}>no dot</span>
+              <span style={{ fontSize: 11, color: colors.semantic.theme.text.base.secondary }}>no dot</span>
               <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
-                <TextRows rows={ALL_ROWS.slice(0, 5)} showDot={false} />
+                <TextRows {...SAMPLE} rows={ALL_ROWS.slice(0, 5)} showDot={false} />
               </figure>
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['6'] }}>
-              <span style={{ fontSize: 11, color: colors.primitive.palette.gray['9a'] }}>no divider</span>
+              <span style={{ fontSize: 11, color: colors.semantic.theme.text.base.secondary }}>no divider</span>
               <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
-                <TextRows rows={ALL_ROWS.slice(0, 5)} showDivider={false} />
+                <TextRows {...SAMPLE} rows={ALL_ROWS.slice(0, 5)} showDivider={false} />
               </figure>
             </div>
           </div>

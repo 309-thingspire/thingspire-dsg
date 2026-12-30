@@ -1,6 +1,8 @@
 import React, { forwardRef, useEffect, useId, useImperativeHandle, useRef, useState } from 'react';
 
 import { border, colors, radius, shadows, spacing, typography } from '../../style-tokens';
+import { useTopLayer } from '../shared/use-top-layer';
+import { isFocusVisible } from '../shared/focus-visible';
 
 import type { TooltipPlacement, TooltipProps, TooltipSize, TooltipTriggerProps } from './Tooltip.types';
 
@@ -202,28 +204,32 @@ function TooltipBox({
             gap: spacing.scale['4'],
           }}
         >
-          <p
-            style={{
-              margin: spacing.scale['0'],
-              maxWidth: LG_TEXT_MAX_WIDTH,
-              color: textBase.primary,
-              whiteSpace: 'normal',
-              ...toTypographyStyle(config.headlineTypography ?? typography.scale.captionM.medium),
-            }}
-          >
-            {headline}
-          </p>
-          <p
-            style={{
-              margin: spacing.scale['0'],
-              maxWidth: LG_TEXT_MAX_WIDTH,
-              color: textBase.secondary,
-              whiteSpace: 'normal',
-              ...toTypographyStyle(config.descriptionTypography ?? typography.scale.captionM.regular),
-            }}
-          >
-            {description}
-          </p>
+          {headline ? (
+            <p
+              style={{
+                margin: spacing.scale['0'],
+                maxWidth: LG_TEXT_MAX_WIDTH,
+                color: textBase.primary,
+                whiteSpace: 'normal',
+                ...toTypographyStyle(config.headlineTypography ?? typography.scale.captionM.medium),
+              }}
+            >
+              {headline}
+            </p>
+          ) : null}
+          {description ? (
+            <p
+              style={{
+                margin: spacing.scale['0'],
+                maxWidth: LG_TEXT_MAX_WIDTH,
+                color: textBase.secondary,
+                whiteSpace: 'normal',
+                ...toTypographyStyle(config.descriptionTypography ?? typography.scale.captionM.regular),
+              }}
+            >
+              {description}
+            </p>
+          ) : null}
         </div>
       </div>
     );
@@ -314,16 +320,16 @@ function ArrowWrapper({ placement }: { placement: TooltipPlacement }) {
   );
 }
 
-export function Tooltip({
+export const Tooltip = /* @__PURE__ */ forwardRef<HTMLDivElement, TooltipProps>(function Tooltip({
   size = 'sm',
   placement = 'bottomCenter',
-  text = 'Tooltip text',
-  headline = 'Tooltip headline',
-  description = 'Tooltips display informative text when users hover over, focus on, or tap an element',
+  text = '',
+  headline = '',
+  description = '',
   className,
   style,
   ...rest
-}: TooltipProps) {
+}, ref) {
   const resolvedPlacement = normalizePlacement(size, placement);
   const isSidePlacement = resolvedPlacement === 'leftSide' || resolvedPlacement === 'rightSide';
   const isTopPlacement = resolvedPlacement === 'topLeft' || resolvedPlacement === 'topCenter' || resolvedPlacement === 'topRight';
@@ -334,6 +340,7 @@ export function Tooltip({
   return (
     <div
       {...rest}
+      ref={ref}
       role="tooltip"
       className={className}
       style={{
@@ -348,16 +355,7 @@ export function Tooltip({
       {isSidePlacement ? (resolvedPlacement === 'leftSide' ? <>{arrow}{box}</> : <>{box}{arrow}</>) : isTopPlacement ? <>{arrow}{box}</> : <>{box}{arrow}</>}
     </div>
   );
-}
-
-function isFocusVisible(node: HTMLElement): boolean {
-  try {
-    return node.matches(':focus-visible');
-  } catch {
-    // Older jsdom does not know the selector.
-    return true;
-  }
-}
+});
 
 export const TooltipTrigger = /* @__PURE__ */ forwardRef<HTMLButtonElement, TooltipTriggerProps>(function TooltipTrigger({
   active,
@@ -383,6 +381,7 @@ export const TooltipTrigger = /* @__PURE__ */ forwardRef<HTMLButtonElement, Tool
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const tooltipRef = useRef<HTMLDivElement>(null);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   useImperativeHandle(ref, () => triggerRef.current as HTMLButtonElement, []);
@@ -394,6 +393,12 @@ export const TooltipTrigger = /* @__PURE__ */ forwardRef<HTMLButtonElement, Tool
   const hinted = !isControlled && !disabled && (hovered || focused);
   const visibleTooltip = showTooltipOnActive && (resolvedActive || hinted);
 
+  // `tooltipStyle` may hold a position of its own, which counts from the trigger.
+  useTopLayer(visibleTooltip && !tooltipStyle, triggerRef, tooltipRef, (anchor, size) => ({
+    top: anchor.bottom - TRIGGER_TOOLTIP_OFFSET - size.height,
+    left: anchor.left + (anchor.width - size.width) / 2,
+  }));
+
   const hideHint = () => {
     clearTimeout(closeTimerRef.current);
     setHovered(false);
@@ -403,7 +408,6 @@ export const TooltipTrigger = /* @__PURE__ */ forwardRef<HTMLButtonElement, Tool
   const resolvedTooltipProps: TooltipProps = {
     size: 'sm',
     placement: 'bottomCenter',
-    text: 'Tooltip text',
     ...tooltipProps,
   };
 
@@ -461,7 +465,7 @@ export const TooltipTrigger = /* @__PURE__ */ forwardRef<HTMLButtonElement, Tool
   // A one-line tooltip that is already the name is not read again as the description.
   const hasOwnName = rest['aria-label'] !== undefined || rest['aria-labelledby'] !== undefined;
   const isLarge = resolvedTooltipProps.size === 'lg';
-  const fallbackName = isLarge ? resolvedTooltipProps.headline ?? 'Tooltip headline' : resolvedTooltipProps.text;
+  const fallbackName = isLarge ? resolvedTooltipProps.headline : resolvedTooltipProps.text;
 
   const iconBackgroundColor = resolvedActive ? iconBase.staticDark : iconBase.staticDarkQuaternary;
 
@@ -488,7 +492,7 @@ export const TooltipTrigger = /* @__PURE__ */ forwardRef<HTMLButtonElement, Tool
       }}
       onFocus={(event) => {
         // Pointer focus is left out: the click itself opens and closes the tooltip.
-        setFocused(isFocusVisible(event.currentTarget));
+        setFocused(isFocusVisible(event.target));
         onFocus?.(event);
       }}
       onBlur={(event) => {
@@ -535,8 +539,15 @@ export const TooltipTrigger = /* @__PURE__ */ forwardRef<HTMLButtonElement, Tool
       {visibleTooltip ? (
         <Tooltip
           {...resolvedTooltipProps}
+          ref={tooltipRef}
           id={tooltipId}
           style={{
+            margin: spacing.scale['0'],
+            padding: spacing.scale['0'],
+            borderWidth: border.width['0'],
+            backgroundColor: 'transparent',
+            color: 'inherit',
+            overflow: 'visible',
             position: 'absolute',
             left: '50%',
             transform: 'translateX(-50%)',

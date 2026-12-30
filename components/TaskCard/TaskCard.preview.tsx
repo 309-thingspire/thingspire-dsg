@@ -5,9 +5,16 @@ import { border, colors, radius, spacing, typography } from '../../style-tokens'
 import { TaskCard } from './TaskCard';
 import type { TaskCardState } from './TaskCard.types';
 
+// Content for the showcase; the component itself shows nothing it was not given.
+const SAMPLE = {
+  headline: 'Create a new job post',
+  description: 'Design better and spend less time without restricting creative freedom.',
+  caption: 'CFW-481',
+  tags: ['Design', 'Hiring'],
+};
+
 const STATES: Array<'auto' | TaskCardState> = ['auto', 'default', 'hover'];
 
-const palette = colors.primitive.palette;
 const textTokens = colors.semantic.theme.text.base;
 
 function toTitle(value: string): string {
@@ -28,8 +35,8 @@ export default function TaskCardPreviewPage() {
     <main
       style={{
         minHeight: spacing.scale['844'],
-        backgroundColor: palette.base.white,
-        color: textTokens.staticDark,
+        backgroundColor: colors.semantic.theme.background.surface.default,
+        color: textTokens.primary,
         padding: spacing.scale['24'],
         fontFamily: typography.scale.bodyM.medium.fontFamily,
       }}
@@ -58,7 +65,7 @@ export default function TaskCardPreviewPage() {
           <p
             style={{
               margin: spacing.scale['0'],
-              color: textTokens.staticDarkSecondary,
+              color: textTokens.secondary,
               fontFamily: typography.scale.bodyS.regular.fontFamily,
               fontSize: typography.scale.bodyS.regular.fontSize,
               fontWeight: typography.scale.bodyS.regular.fontWeight,
@@ -74,9 +81,9 @@ export default function TaskCardPreviewPage() {
           style={{
             borderStyle: 'solid',
             borderWidth: border.width['1'],
-            borderColor: palette.gray['3'],
+            borderColor: colors.semantic.theme.border.base.neutral,
             borderRadius: radius.scale.xl,
-            backgroundColor: palette.gray['1'],
+            backgroundColor: colors.semantic.theme.background.surface.neutral,
             padding: spacing.scale['16'],
             display: 'grid',
             gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${spacing.scale['224']}px), 1fr))`,
@@ -92,11 +99,11 @@ export default function TaskCardPreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: border.width['1'],
-                borderColor: palette.gray['3'],
+                borderColor: colors.semantic.theme.border.base.neutral,
                 borderRadius: radius.scale.md,
                 paddingInline: spacing.scale['12'],
-                backgroundColor: palette.base.white,
-                color: textTokens.staticDark,
+                backgroundColor: colors.semantic.theme.background.surface.default,
+                color: textTokens.primary,
               }}
             >
               {STATES.map((item) => (
@@ -112,14 +119,14 @@ export default function TaskCardPreviewPage() {
               minHeight: spacing.scale['40'],
               borderStyle: 'solid',
               borderWidth: border.width['1'],
-              borderColor: palette.gray['3'],
+              borderColor: colors.semantic.theme.border.base.neutral,
               borderRadius: radius.scale.md,
               paddingInline: spacing.scale['12'],
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: spacing.scale['8'],
-              backgroundColor: palette.base.white,
+              backgroundColor: colors.semantic.theme.background.surface.default,
             }}
           >
             <span>Interactive</span>
@@ -131,14 +138,14 @@ export default function TaskCardPreviewPage() {
               minHeight: spacing.scale['40'],
               borderStyle: 'solid',
               borderWidth: border.width['1'],
-              borderColor: palette.gray['3'],
+              borderColor: colors.semantic.theme.border.base.neutral,
               borderRadius: radius.scale.md,
               paddingInline: spacing.scale['12'],
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: spacing.scale['8'],
-              backgroundColor: palette.base.white,
+              backgroundColor: colors.semantic.theme.background.surface.default,
             }}
           >
             <span>Description</span>
@@ -150,14 +157,14 @@ export default function TaskCardPreviewPage() {
               minHeight: spacing.scale['40'],
               borderStyle: 'solid',
               borderWidth: border.width['1'],
-              borderColor: palette.gray['3'],
+              borderColor: colors.semantic.theme.border.base.neutral,
               borderRadius: radius.scale.md,
               paddingInline: spacing.scale['12'],
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: spacing.scale['8'],
-              backgroundColor: palette.base.white,
+              backgroundColor: colors.semantic.theme.background.surface.default,
             }}
           >
             <span>Second Tag</span>
@@ -169,9 +176,9 @@ export default function TaskCardPreviewPage() {
           style={{
             borderStyle: 'solid',
             borderWidth: border.width['1'],
-            borderColor: palette.gray['3'],
+            borderColor: colors.semantic.theme.border.base.neutral,
             borderRadius: radius.scale.xl,
-            backgroundColor: palette.gray['1'],
+            backgroundColor: colors.semantic.theme.background.surface.neutral,
             padding: spacing.scale['24'],
             display: 'grid',
             gap: spacing.scale['16'],
@@ -193,6 +200,7 @@ export default function TaskCardPreviewPage() {
           {/* data-preview-fit: the docs site zooms the 400px card down when the panel is narrower. */}
           <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
             <TaskCard
+              {...SAMPLE}
               state={state === 'auto' ? undefined : state}
               interactive={interactive}
               description={
@@ -207,9 +215,9 @@ export default function TaskCardPreviewPage() {
           style={{
             borderStyle: 'solid',
             borderWidth: border.width['1'],
-            borderColor: palette.gray['3'],
+            borderColor: colors.semantic.theme.border.base.neutral,
             borderRadius: radius.scale.xl,
-            backgroundColor: palette.gray['1'],
+            backgroundColor: colors.semantic.theme.background.surface.neutral,
             padding: spacing.scale['24'],
             display: 'grid',
             gap: spacing.scale['16'],
@@ -230,10 +238,10 @@ export default function TaskCardPreviewPage() {
 
           <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['12'] }}>
             <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
-              <TaskCard state="default" interactive={false} />
+              <TaskCard {...SAMPLE} state="default" interactive={false} />
             </figure>
             <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
-              <TaskCard state="hover" interactive={false} />
+              <TaskCard {...SAMPLE} state="hover" interactive={false} />
             </figure>
           </div>
         </section>

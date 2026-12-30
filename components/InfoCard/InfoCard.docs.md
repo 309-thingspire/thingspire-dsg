@@ -35,3 +35,8 @@
 - `type=lg` 의 close 아이콘 클릭 시 `onClose`
 - `type=sm` 의 ProgressBar 는 `progressValue` (0-100), `progressState` ('15 days left') 로 라벨 커스텀
 - 카드 내부 패딩: `type=lg` 상하좌우 `spacing.scale.16`, `type=sm` 상 `spacing.scale.12` / 좌우·하 `spacing.scale.16` (longhand로만 지정 — `padding` shorthand와 `undefined` longhand를 섞으면 React가 상하 패딩을 지웁니다)
+
+## 0.2.0에서 바뀐 점
+- 넘기지 않은 글자와 아이콘은 그리지 않습니다. 0.1.x에서는 Figma 견본 문구가 그대로 나왔습니다.
+- 닫기 버튼은 `onClose`를 넘기거나 `showCloseButton`을 켰을 때만 나옵니다.
+- `sm`에서 버튼 글자를 `Upgrade`로 바꿔 그리지 않습니다.

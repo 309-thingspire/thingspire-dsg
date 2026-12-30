@@ -79,8 +79,9 @@ export function Example() {
 **Auto-sync workflow:** the design library master is the single source
 of truth. When a component changes there and a new version is
 published, run `npm update @309-thingspire/dsg` to pull it (within your
-caret range, e.g. `^0.1.0`). A breaking major needs an explicit
-`npm install @309-thingspire/dsg@latest`.
+caret range, e.g. `^0.1.0`). A version with breaking changes (0.1 → 0.2,
+later 1.x → 2.x) needs an explicit `npm install @309-thingspire/dsg@latest`;
+read [Upgrading to 0.2.0](#upgrading-to-020) first.
 
 `react` / `react-dom` are **peer dependencies** (>=18) — your app
 provides them, the package never bundles its own copy.
@@ -153,6 +154,10 @@ installs them.
 
 After step 2 each component lands at `components/<slug>/<slug>.tsx`
 along with its types, preview, and docs files.
+
+Everything the component imports comes with it: the other components it
+uses, the icons it uses, and `components/shared/` (`style-tokens.ts` and
+small helpers). Files you already have are kept.
 
 ---
 
@@ -469,6 +474,10 @@ npx @309-thingspire/ui add button --overwrite
 `styles/reset.css` with the registry versions, so keep your own token
 overrides in a separate stylesheet rather than editing those files.
 
+It also replaces the components that the one you name is built from
+(`add modal --overwrite` replaces `button`, `input` and others), so commit
+your own edits first and review the diff.
+
 Because the components are plain source in your repo after
 installation, you can also:
 
@@ -477,6 +486,33 @@ installation, you can also:
 - Lock to a specific deployment by setting
   `THINGSPIRE_UI_REGISTRY=https://thingspire-<hash>.vercel.app/r`
 - Vendor the library into your own monorepo and skip the CLI
+
+### Upgrading to 0.2.0
+
+0.2.0 fixes defects across all components in one release. Some of the
+fixes change what you see, so check these when you upgrade from 0.1.x:
+
+- **Nothing is drawn that you did not pass.** 0.1.x filled missing props
+  with the samples from Figma ("Button", "Medium length headline", a list
+  of names in an empty select, "Pro" badges in a dropdown). If a screen
+  loses a text, icon, badge or button after the upgrade, pass it.
+- **Default numbers are neutral.** `progressValue` starts at `0` (was
+  `50`), `QuantityStepper` starts at `min` (was `2`).
+- **The first tab is selected by default** in `TabMenu`, `Actions`,
+  `AdditionalContent` and `AdditionalMeta` (was the second).
+- **Colours with too little contrast are stronger:** destructive red,
+  orange text, helper texts and placeholders. In the dark theme, icons and
+  badge texts that were nearly invisible now follow the theme.
+- **Focus rings only show for keyboard users**, no longer after a click.
+- **`CheckboxLabel` and `RadioLabel` are one control.** Clicking the box
+  runs your handler once (it ran twice), and Tab stops once.
+- **`Radio`, `Toggle`, `SearchInput` and `SelectInput` submit their value**
+  when you give them a `name`. Remove any hidden input you added yourself,
+  or the value is sent twice.
+- **Menus open above everything**, so `overflow: hidden` no longer cuts
+  them off.
+
+Each component's document has a "0.2.0에서 바뀐 점" section with the details.
 
 ---
 
@@ -495,7 +531,8 @@ your-project/
 │   │   └── button.docs.md
 │   ├── checkbox/
 │   │   └── …
-│   └── icons/                        # only if you ran `add icons`
+│   ├── shared/                       # style-tokens.ts and helpers
+│   └── icons/                        # the icons in use; all of them after `add icons`
 │       ├── index.ts
 │       ├── types.ts
 │       └── icon-<kebab>.tsx × 2,278

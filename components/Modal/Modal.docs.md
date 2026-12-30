@@ -33,7 +33,7 @@
 - `payment`: `plans` (`{ id, label, badge? }[]`, `[]`이면 토글 숨김), `selectedPlanId` / `defaultSelectedPlanId` / `onSelectedPlanIdChange`, `cardField`, `emailField`, `primaryAction`
 - `login`: `usernameField`, `passwordField`, `primaryAction`, `dividerLabel`, `socialActions`, `forgotPasswordAction`, `signUpPrompt`, `signUpAction`, `showPasswordLabel`, `hidePasswordLabel`
 - `inviteFriend`: `inviteField` (+ `buttonLabel`, `onButtonClick`), `invitedFriendsLabel` (기본 `Invited friends [n]`), `invitedFriends` (`{ name, email, avatarSrc?, rewardLabel? }[]`), `shareActions`
-- `update`: `imageSlot`, `showPagination`, `dotCount` (기본 6), `activeDotIndex` / `defaultActiveDotIndex` / `onActiveDotIndexChange`
+- `update`: `imageSlot`, `showPagination`, `dotCount` (기본 0), `activeDotIndex` / `defaultActiveDotIndex` / `onActiveDotIndexChange`
 - `slot`: `children`
 
 ### 값 규칙
@@ -84,7 +84,7 @@
 ### Text / Icon
 - `colors.semantic.theme.text.base.primary` / `secondary` / `tertiary`
 - `colors.semantic.theme.text.status.success` (보상 금액)
-- `colors.semantic.theme.text.accent.purple` (아바타 기본 아이콘)
+- `colors.semantic.theme.text.accent.purpleInverted` (아바타 기본 아이콘)
 - `colors.semantic.theme.semantic.brand.11` (Slot 글자)
 - `colors.semantic.theme.icon.base.secondary` (닫기, 버튼 아이콘) / `tertiary` (필드 아이콘)
 
@@ -116,6 +116,11 @@
 
 하위 컴포넌트에서 물려받은 차이 (Modal 밖에서 고칠 항목)
 - Input / TabMenu는 테두리가 바깥에 더해져 Figma보다 2px씩 큽니다 → payment 388 (Figma 382), login 446 (442), invite 500 (498). info 214, update 510, slot 328은 Figma와 같습니다.
+
+## 0.2.0에서 바뀐 점
+- 넘기지 않은 글자와 아이콘은 그리지 않습니다. 0.1.x에서는 Figma 견본 문구가 그대로 나왔습니다.
+- `plans`, `invitedFriends`, `socialActions`, `shareActions`도 넘긴 것만 나옵니다.
+- `dotCount` 기본값이 `0`이고, 2 이상일 때만 페이지 표시가 나옵니다.
 
 ## Usage
 

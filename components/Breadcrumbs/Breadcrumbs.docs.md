@@ -5,7 +5,7 @@
 구현 기준은 Figma MCP 노드 `2563:20470`이며, 스타일 값은 `style-tokens.ts`만 사용합니다.
 
 Single Source of Truth:
-- `/Users/309agent/cursor/309-design-library/style-tokens.ts`
+- `style-tokens.ts`
 
 ## Token Usage
 아래 토큰만 사용합니다.
@@ -62,6 +62,9 @@ Figma variant axes:
 - 현재 항목은 `aria-current="page"` 적용
 - 비활성 항목은 `aria-disabled` 적용
 - 링크 가능한 항목은 `<a>`로 렌더링
+
+## 0.2.0에서 바뀐 점
+- `items` 기본값이 빈 배열입니다.
 
 ## Usage Examples
 ```tsx

@@ -4,7 +4,7 @@
 `TableCell`은 Figma `_Table Cell` 컴포넌트( `Type × Size × Direction` )를 코드로 구현한 데이터 테이블 셀입니다.
 
 Single Source of Truth:
-- `/Users/309agent/cursor/309-design-library/style-tokens.ts`
+- `style-tokens.ts`
 
 ## Token Usage
 
@@ -118,6 +118,12 @@ Single Source of Truth:
 - Figma `_Table Cell` 노드에서 공식 variant 축은 `Type/Size/Direction`만 존재
 - `hover/focus/disabled`는 별도 variant 축으로 정의되어 있지 않음
 - 따라서 본 컴포넌트는 Figma에서 확인된 기본 시각 상태를 우선 구현하고, 제어형 요소는 접근성 속성과 콜백 중심으로 동작
+
+## 0.2.0에서 바뀐 점
+- 아이콘 원, 아바타 테두리, 막대 바탕이 다크 테마를 따릅니다.
+- 넘기지 않은 글자와 아이콘은 그리지 않습니다. 0.1.x에서는 Figma 견본 문구가 그대로 나왔습니다.
+- 안쪽 버튼에 콜백과 이름을 줄 수 있습니다: `onTailButtonClick`, `onButtonClick`, `onButtonGroupPrimaryClick`, `onButtonGroupSecondaryClick`과 각각의 `…AriaLabel`.
+- `controlAriaLabel`로 체크박스, 라디오, 토글의 이름을 정합니다.
 
 ## Usage Examples
 ```tsx

@@ -1,6 +1,8 @@
-import React, { forwardRef, useEffect, useId, useImperativeHandle, useMemo, useRef, useState } from 'react';
+import React, { forwardRef, useEffect, useId, useImperativeHandle, useRef, useState } from 'react';
 
 import { border, colors, radius, shadows, spacing, typography } from '../../style-tokens';
+import { placeMenu, useTopLayer } from '../shared/use-top-layer';
+import { isFocusVisible } from '../shared/focus-visible';
 import {
   IconArrowDownSLine,
   IconArrowRightSLine,
@@ -11,7 +13,7 @@ import {
   IconSettingsLine,
 } from '../icons';
 
-import { Checkbox } from '../Checkbox/Checkbox';
+import { CheckboxMark } from '../Checkbox/Checkbox';
 
 import type {
   DropdownItem,
@@ -33,16 +35,10 @@ const MENU_WIDTH_MAP: Record<DropdownMenuWidth, number> = {
   wide: spacing.scale['320'],
 };
 
-const DEFAULT_ITEMS: DropdownItem[] = [
-  { id: 'option-1', label: 'Option', caption: 'Caption', supportText: '@support', badgeLabel: 'Pro', avatarText: 'B' },
-  { id: 'option-2', label: 'Option', caption: 'Caption', supportText: '@support', badgeLabel: 'Pro', avatarText: 'B' },
-  { id: 'option-3', label: 'Dropdown', caption: 'Caption', supportText: '@support', badgeLabel: 'Pro', avatarText: 'B' },
-  { id: 'option-4', label: 'Option', caption: 'Caption', supportText: '@support', badgeLabel: 'Pro', avatarText: 'B' },
-  { id: 'option-5', label: 'Option', caption: 'Caption', supportText: '@support', badgeLabel: 'Pro', avatarText: 'B' },
-  { id: 'option-6', label: 'Option', caption: 'Caption', supportText: '@support', badgeLabel: 'Pro', avatarText: 'B' },
-  { id: 'option-7', label: 'Option', caption: 'Caption', supportText: '@support', badgeLabel: 'Pro', avatarText: 'B' },
-  { id: 'option-8', label: 'Option', caption: 'Caption', supportText: '@support', badgeLabel: 'Pro', avatarText: 'B' },
-];
+const NO_ITEMS: DropdownItem[] = [];
+
+// Distance from the top of the trigger to the menu: the trigger's height plus the gap.
+const MENU_TOP = spacing.scale['40'] + spacing.scale['8'];
 
 function resolveVisualState(
   forcedState: DropdownVisualState | undefined,
@@ -101,40 +97,21 @@ function getAvatarSize(variant: DropdownVariant, size: DropdownSize): number {
   return spacing.scale['20'];
 }
 
-function shouldShowLeadingIcon(variant: DropdownVariant, item: DropdownItem): boolean {
-  if (typeof item.showLeadingIcon === 'boolean') {
-    return item.showLeadingIcon;
-  }
-
-  return true;
+// Each part of a row shows when the item brings its content, or when the item asks for it.
+function shouldShowLeadingIcon(itemType: DropdownItemType, item: DropdownItem): boolean {
+  return item.showLeadingIcon ?? (Boolean(item.leadingIcon) || itemType === 'avatar');
 }
 
-function shouldShowBadge(variant: DropdownVariant, item: DropdownItem): boolean {
-  if (typeof item.showBadge === 'boolean') {
-    return item.showBadge;
-  }
-
-  if (variant === 'select' || variant === 'extended' || variant === 'base') {
-    return true;
-  }
-
-  return false;
+function shouldShowBadge(item: DropdownItem): boolean {
+  return (item.showBadge ?? true) && Boolean(item.badgeLabel);
 }
 
-function shouldShowToggle(variant: DropdownVariant, item: DropdownItem): boolean {
-  if (typeof item.showToggle === 'boolean') {
-    return item.showToggle;
-  }
-
-  return variant === 'base' || variant === 'extended';
+function shouldShowToggle(item: DropdownItem): boolean {
+  return item.showToggle ?? item.toggleActive !== undefined;
 }
 
-function shouldShowTailIcon(variant: DropdownVariant, item: DropdownItem): boolean {
-  if (typeof item.showTailIcon === 'boolean') {
-    return item.showTailIcon;
-  }
-
-  return variant === 'base' || variant === 'extended';
+function shouldShowTailIcon(item: DropdownItem): boolean {
+  return item.showTailIcon ?? Boolean(item.tailIcon);
 }
 
 function Chevron({ open, disabled }: { open: boolean; disabled: boolean }) {
@@ -156,6 +133,7 @@ function Chevron({ open, disabled }: { open: boolean; disabled: boolean }) {
             width: spacing.scale['16'],
             height: spacing.scale['16'],
             display: 'block',
+            color: colors.semantic.theme.icon.base.primary,
             opacity: disabled ? 0.5 : 1,
           }}
         />
@@ -166,6 +144,7 @@ function Chevron({ open, disabled }: { open: boolean; disabled: boolean }) {
             width: spacing.scale['16'],
             height: spacing.scale['16'],
             display: 'block',
+            color: colors.semantic.theme.icon.base.primary,
             opacity: disabled ? 0.5 : 1,
           }}
         />
@@ -192,6 +171,7 @@ function CheckMark({ disabled }: { disabled: boolean }) {
           width: '100%',
           height: '100%',
           display: 'block',
+          color: colors.semantic.theme.icon.base.primary,
           opacity: disabled ? 0.4 : 1,
         }}
       />
@@ -203,7 +183,7 @@ export const Dropdown = /* @__PURE__ */ forwardRef<HTMLButtonElement, DropdownPr
   id,
   className,
   style,
-  label = 'Dropdown',
+  label = 'Select...',
   variant = 'select',
   state,
   selectMode = 'single',
@@ -215,6 +195,7 @@ export const Dropdown = /* @__PURE__ */ forwardRef<HTMLButtonElement, DropdownPr
   defaultOpen = false,
   disabled = false,
   showScrollbar = false,
+  emptyText = 'No options',
   items,
   selectedIds: controlledSelectedIds,
   defaultSelectedIds = [],
@@ -241,13 +222,7 @@ export const Dropdown = /* @__PURE__ */ forwardRef<HTMLButtonElement, DropdownPr
   const isOpen = open ?? uncontrolledOpen;
   const selectedIds = controlledSelectedIds ?? uncontrolledSelectedIds;
 
-  const normalizedItems = useMemo(() => {
-    if (!items || items.length === 0) {
-      return DEFAULT_ITEMS;
-    }
-
-    return items;
-  }, [items]);
+  const normalizedItems = items ?? NO_ITEMS;
 
   const menuWidth = MENU_WIDTH_MAP[width];
   const menuRole = variant === 'select' ? 'listbox' : 'menu';
@@ -276,7 +251,7 @@ export const Dropdown = /* @__PURE__ */ forwardRef<HTMLButtonElement, DropdownPr
   };
 
   const getEnabledItems = () =>
-    Array.from(menuRef.current?.querySelectorAll<HTMLButtonElement>(`[role="${optionRole}"]:not(:disabled)`) ?? []);
+    Array.from(menuRef.current?.querySelectorAll<HTMLButtonElement>(`[role="${optionRole}"]:not(:disabled), [role="menuitemcheckbox"]:not(:disabled)`) ?? []);
 
   // Closing removes the focused item from the page, so the focus goes back to the trigger first.
   const closeAndRestoreFocus = () => {
@@ -365,12 +340,20 @@ export const Dropdown = /* @__PURE__ */ forwardRef<HTMLButtonElement, DropdownPr
     return () => document.removeEventListener('pointerdown', handlePointerDown);
   });
 
+  useTopLayer(isOpen, rootRef, menuRef, (anchor, menu) =>
+    placeMenu(anchor, menu, { offset: MENU_TOP, align: position }),
+  );
+
   const handleItemSelection = (item: DropdownItem, itemDisabled: boolean) => {
     if (itemDisabled) {
       return;
     }
 
     onItemClick?.(item);
+
+    if (shouldShowToggle(item)) {
+      item.onToggleChange?.(!item.toggleActive);
+    }
 
     if (variant !== 'select') {
       return;
@@ -422,7 +405,7 @@ export const Dropdown = /* @__PURE__ */ forwardRef<HTMLButtonElement, DropdownPr
         aria-controls={menuId}
         disabled={triggerDisabled}
         onClick={handleTriggerClick}
-        onFocus={() => setTriggerFocused(true)}
+        onFocus={(event) => setTriggerFocused(isFocusVisible(event.target))}
         onBlur={() => setTriggerFocused(false)}
         style={{
           minHeight: spacing.scale['40'],
@@ -474,15 +457,19 @@ export const Dropdown = /* @__PURE__ */ forwardRef<HTMLButtonElement, DropdownPr
           aria-multiselectable={variant === 'select' && selectMode === 'multiple' ? true : undefined}
           style={{
             position: 'absolute',
-            top: spacing.scale['40'] + spacing.scale['8'],
+            top: MENU_TOP,
             [position === 'right' ? 'right' : 'left']: spacing.scale['0'],
             width: menuWidth,
+            maxWidth: '100vw',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'stretch',
             gap: spacing.scale['0'],
             paddingBlock: spacing.scale['4'],
             paddingInline: spacing.scale['0'],
+            margin: spacing.scale['0'],
+            color: 'inherit',
+            overflow: 'visible',
             borderStyle: 'solid',
             borderWidth: border.width['1'],
             borderColor: colors.semantic.theme.border.action.normal,
@@ -493,6 +480,20 @@ export const Dropdown = /* @__PURE__ */ forwardRef<HTMLButtonElement, DropdownPr
             zIndex: spacing.scale['20'],
           }}
         >
+          {normalizedItems.length === 0 ? (
+            <p
+              style={{
+                margin: spacing.scale['0'],
+                paddingInline: spacing.scale['16'],
+                paddingBlock: spacing.scale['8'],
+                color: textBase.secondary,
+                ...toTypographyStyle(typography.scale.captionL.regular),
+              }}
+            >
+              {emptyText}
+            </p>
+          ) : null}
+
           {normalizedItems.map((item) => {
             const itemHovered = hoveredItemId === item.id;
             const itemFocused = focusedItemId === item.id;
@@ -502,16 +503,16 @@ export const Dropdown = /* @__PURE__ */ forwardRef<HTMLButtonElement, DropdownPr
             const isDisabled = visualState === 'disabled';
             const isSelected = selectedIds.includes(item.id);
 
-            const showLeadingIcon = shouldShowLeadingIcon(variant, item);
-            const showBadge = shouldShowBadge(variant, item);
-            const showToggle = shouldShowToggle(variant, item);
-            const showTailIcon = shouldShowTailIcon(variant, item);
+            const showLeadingIcon = shouldShowLeadingIcon(itemType, item);
+            const showBadge = shouldShowBadge(item);
+            const showToggle = shouldShowToggle(item);
+            const showTailIcon = shouldShowTailIcon(item);
 
             const rowHeight = getRowHeight(variant);
             const avatarSize = getAvatarSize(variant, size);
 
             const labelColor = isDisabled ? textBase.quaternary : textBase.primary;
-            const subTextColor = isDisabled ? textBase.quaternary : textBase.tertiary;
+            const subTextColor = isDisabled ? textBase.quaternary : textBase.secondary;
 
             const overlayBackground = (() => {
               if (isSelected && variant === 'select') {
@@ -562,7 +563,7 @@ export const Dropdown = /* @__PURE__ */ forwardRef<HTMLButtonElement, DropdownPr
                       ...toTypographyStyle(avatarTypography),
                     }}
                   >
-                    {item.avatarText ?? 'B'}
+                    {item.avatarText ?? item.label.slice(0, 1)}
                   </span>
                 );
               }
@@ -596,6 +597,7 @@ export const Dropdown = /* @__PURE__ */ forwardRef<HTMLButtonElement, DropdownPr
                           width: '100%',
                           height: '100%',
                           display: 'block',
+                          color: colors.semantic.theme.icon.base.primary,
                           opacity: isDisabled ? 0.4 : 1,
                         }}
                       />
@@ -623,6 +625,7 @@ export const Dropdown = /* @__PURE__ */ forwardRef<HTMLButtonElement, DropdownPr
                       width: '100%',
                       height: '100%',
                       display: 'block',
+                      color: colors.semantic.theme.icon.base.primary,
                       opacity: isDisabled ? 0.4 : 1,
                     }}
                   />
@@ -674,6 +677,7 @@ export const Dropdown = /* @__PURE__ */ forwardRef<HTMLButtonElement, DropdownPr
                         width: '100%',
                         height: '100%',
                         display: 'block',
+                        color: colors.semantic.theme.icon.base.primary,
                         opacity: isDisabled ? 0.4 : 1,
                       }}
                     />
@@ -684,6 +688,7 @@ export const Dropdown = /* @__PURE__ */ forwardRef<HTMLButtonElement, DropdownPr
                         width: '100%',
                         height: '100%',
                         display: 'block',
+                        color: colors.semantic.theme.icon.base.primary,
                         opacity: isDisabled ? 0.4 : 1,
                       }}
                     />
@@ -723,7 +728,7 @@ export const Dropdown = /* @__PURE__ */ forwardRef<HTMLButtonElement, DropdownPr
                       paddingInline: spacing.scale['2'],
                     }}
                   >
-                    {item.badgeLabel ?? 'Pro'}
+                    {item.badgeLabel}
                   </span>
                 </span>
               </span>
@@ -780,14 +785,7 @@ export const Dropdown = /* @__PURE__ */ forwardRef<HTMLButtonElement, DropdownPr
                   pointerEvents: 'none',
                 }}
               >
-                <Checkbox
-                  size="sm"
-                  type="default"
-                  checked={isSelected}
-                  state={isDisabled ? 'disabled' : visualState}
-                  disabled={isDisabled}
-                  ariaLabel={`${item.label} selection`}
-                />
+                <CheckboxMark checked={isSelected} state={visualState} />
               </span>
             ) : null;
 
@@ -795,10 +793,11 @@ export const Dropdown = /* @__PURE__ */ forwardRef<HTMLButtonElement, DropdownPr
               <button
                 key={item.id}
                 type="button"
-                role={optionRole}
+                role={showToggle ? 'menuitemcheckbox' : optionRole}
+                aria-checked={showToggle ? Boolean(item.toggleActive) : undefined}
                 // The arrow keys move between items; Tab leaves the menu.
                 tabIndex={-1}
-                aria-selected={variant === 'select' ? isSelected : undefined}
+                aria-selected={variant === 'select' && !showToggle ? isSelected : undefined}
                 disabled={isDisabled}
                 onMouseEnter={() => setHoveredItemId(item.id)}
                 onMouseLeave={() => setHoveredItemId((prev) => (prev === item.id ? null : prev))}

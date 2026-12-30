@@ -5,10 +5,16 @@ import { border, colors, radius, spacing, typography } from '../../style-tokens'
 import { Banner } from './Banner';
 import type { BannerDirection, BannerState } from './Banner.types';
 
+// Content for the showcase; the component itself shows nothing it was not given.
+const SAMPLE = {
+  badgeLabel: 'Badge',
+  headline: 'Medium length headline',
+  description: 'Design better and spend less time without restricting creative freedom.',
+};
+
 const DIRECTIONS: BannerDirection[] = ['horizontal', 'vertical'];
 const STATES: Array<'auto' | BannerState> = ['auto', 'default', 'hover'];
 
-const palette = colors.primitive.palette;
 const textTokens = colors.semantic.theme.text.base;
 
 function toTitle(value: string): string {
@@ -25,8 +31,8 @@ export default function BannerPreviewPage() {
     <main
       style={{
         minHeight: spacing.scale['844'],
-        backgroundColor: palette.base.white,
-        color: textTokens.staticDark,
+        backgroundColor: colors.semantic.theme.background.surface.default,
+        color: textTokens.primary,
         padding: spacing.scale['24'],
         fontFamily: typography.scale.bodyM.medium.fontFamily,
       }}
@@ -55,7 +61,7 @@ export default function BannerPreviewPage() {
           <p
             style={{
               margin: spacing.scale['0'],
-              color: textTokens.staticDarkSecondary,
+              color: textTokens.secondary,
               fontFamily: typography.scale.bodyS.regular.fontFamily,
               fontSize: typography.scale.bodyS.regular.fontSize,
               fontWeight: typography.scale.bodyS.regular.fontWeight,
@@ -71,9 +77,9 @@ export default function BannerPreviewPage() {
           style={{
             borderStyle: 'solid',
             borderWidth: border.width['1'],
-            borderColor: palette.gray['3'],
+            borderColor: colors.semantic.theme.border.base.neutral,
             borderRadius: radius.scale.xl,
-            backgroundColor: palette.gray['1'],
+            backgroundColor: colors.semantic.theme.background.surface.neutral,
             padding: spacing.scale['16'],
             display: 'grid',
             gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${spacing.scale['224']}px), 1fr))`,
@@ -89,11 +95,11 @@ export default function BannerPreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: border.width['1'],
-                borderColor: palette.gray['3'],
+                borderColor: colors.semantic.theme.border.base.neutral,
                 borderRadius: radius.scale.md,
                 paddingInline: spacing.scale['12'],
-                backgroundColor: palette.base.white,
-                color: textTokens.staticDark,
+                backgroundColor: colors.semantic.theme.background.surface.default,
+                color: textTokens.primary,
               }}
             >
               {DIRECTIONS.map((item) => (
@@ -113,11 +119,11 @@ export default function BannerPreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: border.width['1'],
-                borderColor: palette.gray['3'],
+                borderColor: colors.semantic.theme.border.base.neutral,
                 borderRadius: radius.scale.md,
                 paddingInline: spacing.scale['12'],
-                backgroundColor: palette.base.white,
-                color: textTokens.staticDark,
+                backgroundColor: colors.semantic.theme.background.surface.default,
+                color: textTokens.primary,
               }}
             >
               {STATES.map((item) => (
@@ -133,14 +139,14 @@ export default function BannerPreviewPage() {
               minHeight: spacing.scale['40'],
               borderStyle: 'solid',
               borderWidth: border.width['1'],
-              borderColor: palette.gray['3'],
+              borderColor: colors.semantic.theme.border.base.neutral,
               borderRadius: radius.scale.md,
               paddingInline: spacing.scale['12'],
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: spacing.scale['8'],
-              backgroundColor: palette.base.white,
+              backgroundColor: colors.semantic.theme.background.surface.default,
             }}
           >
             <span>Interactive</span>
@@ -152,14 +158,14 @@ export default function BannerPreviewPage() {
               minHeight: spacing.scale['40'],
               borderStyle: 'solid',
               borderWidth: border.width['1'],
-              borderColor: palette.gray['3'],
+              borderColor: colors.semantic.theme.border.base.neutral,
               borderRadius: radius.scale.md,
               paddingInline: spacing.scale['12'],
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: spacing.scale['8'],
-              backgroundColor: palette.base.white,
+              backgroundColor: colors.semantic.theme.background.surface.default,
             }}
           >
             <span>Badge</span>
@@ -171,9 +177,9 @@ export default function BannerPreviewPage() {
           style={{
             borderStyle: 'solid',
             borderWidth: border.width['1'],
-            borderColor: palette.gray['3'],
+            borderColor: colors.semantic.theme.border.base.neutral,
             borderRadius: radius.scale.xl,
-            backgroundColor: palette.gray['1'],
+            backgroundColor: colors.semantic.theme.background.surface.neutral,
             padding: spacing.scale['24'],
             display: 'grid',
             gap: spacing.scale['16'],
@@ -195,6 +201,7 @@ export default function BannerPreviewPage() {
           {/* data-preview-fit: the docs site zooms the banner down when the panel is narrower. */}
           <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
             <Banner
+              {...SAMPLE}
               direction={direction}
               state={state === 'auto' ? undefined : state}
               interactive={interactive}
@@ -207,9 +214,9 @@ export default function BannerPreviewPage() {
           style={{
             borderStyle: 'solid',
             borderWidth: border.width['1'],
-            borderColor: palette.gray['3'],
+            borderColor: colors.semantic.theme.border.base.neutral,
             borderRadius: radius.scale.xl,
-            backgroundColor: palette.gray['1'],
+            backgroundColor: colors.semantic.theme.background.surface.neutral,
             padding: spacing.scale['24'],
             display: 'grid',
             gap: spacing.scale['16'],
@@ -230,16 +237,16 @@ export default function BannerPreviewPage() {
 
           <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['16'] }}>
             <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
-              <Banner direction="horizontal" state="default" interactive={false} />
+              <Banner {...SAMPLE} direction="horizontal" state="default" interactive={false} />
             </figure>
             <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
-              <Banner direction="horizontal" state="hover" interactive={false} />
+              <Banner {...SAMPLE} direction="horizontal" state="hover" interactive={false} />
             </figure>
             <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
-              <Banner direction="vertical" state="default" interactive={false} />
+              <Banner {...SAMPLE} direction="vertical" state="default" interactive={false} />
             </figure>
             <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
-              <Banner direction="vertical" state="hover" interactive={false} />
+              <Banner {...SAMPLE} direction="vertical" state="hover" interactive={false} />
             </figure>
           </div>
         </section>

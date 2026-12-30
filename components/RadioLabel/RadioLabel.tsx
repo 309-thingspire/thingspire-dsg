@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { forwardRef, useId, useState } from 'react';
 
 import { colors, spacing, typography } from '../../style-tokens';
+import { isFocusVisible } from '../shared/focus-visible';
 
 import { Radio } from '../Radio/Radio';
 import type { RadioVisualState } from '../Radio/Radio.types';
@@ -71,21 +72,24 @@ function resolveVisualState(
   return 'default';
 }
 
-export function RadioLabel({
+export const RadioLabel = /* @__PURE__ */ forwardRef<HTMLButtonElement, RadioLabelProps>(function RadioLabel({
   id,
+  name,
+  value,
   className,
   style,
   size = 'sm',
   checked = false,
   state,
-  label = 'Radio label',
-  caption = 'Caption',
+  label,
+  caption,
   showCaption = true,
   disabled = false,
   onCheckedChange,
-}: RadioLabelProps) {
+}, ref) {
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
+  const captionId = useId();
 
   const config = SIZE_CONFIG[size];
   const visualState = resolveVisualState(state, disabled, hovered, focused);
@@ -101,28 +105,15 @@ export function RadioLabel({
     }
   };
 
+  // The Radio is the only control. `<label>` passes a click on the text on to it, so there is one tab stop
+  // and one call per click.
   return (
-    <div
+    <label
       id={id}
-      role="radio"
-      aria-checked={checked}
-      aria-disabled={isDisabled || undefined}
-      tabIndex={isDisabled ? -1 : 0}
-      onClick={handleSelect}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      onFocus={() => setFocused(true)}
+      onFocus={(event) => setFocused(isFocusVisible(event.target))}
       onBlur={() => setFocused(false)}
-      onKeyDown={(event) => {
-        if (isDisabled) {
-          return;
-        }
-
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault();
-          handleSelect();
-        }
-      }}
       className={className}
       style={{
         display: 'inline-flex',
@@ -144,14 +135,16 @@ export function RadioLabel({
         }}
       >
         <Radio
+          ref={ref}
+          name={name}
+          value={value}
           size={size}
           checked={checked}
           state={visualState}
           disabled={isDisabled}
-          onCheckedChange={() => {
-            handleSelect();
-          }}
+          onCheckedChange={handleSelect}
           ariaLabel={label}
+          ariaDescribedBy={showCaption && caption ? captionId : undefined}
         />
       </span>
 
@@ -174,8 +167,9 @@ export function RadioLabel({
           {label}
         </span>
 
-        {showCaption ? (
+        {showCaption && caption ? (
           <span
+            id={captionId}
             style={{
               color: textBase.secondary,
               ...toTypographyStyle(config.captionTypography),
@@ -185,6 +179,6 @@ export function RadioLabel({
           </span>
         ) : null}
       </span>
-    </div>
+    </label>
   );
-}
+});

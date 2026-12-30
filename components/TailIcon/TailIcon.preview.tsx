@@ -16,7 +16,7 @@ export default function TailIconPreviewPage() {
     <main
       style={{
         minHeight: '100vh',
-        backgroundColor: colors.primitive.palette.base.white,
+        backgroundColor: colors.semantic.theme.background.surface.default,
         padding: spacing.scale['24'],
         fontFamily: typography.scale.bodyM.medium.fontFamily,
       }}
@@ -45,7 +45,7 @@ export default function TailIconPreviewPage() {
           <p
             style={{
               margin: 0,
-              color: colors.primitive.palette.gray['9a'],
+              color: colors.semantic.theme.text.base.secondary,
               fontSize: typography.scale.bodyS.regular.fontSize,
               fontWeight: typography.scale.bodyS.regular.fontWeight,
               lineHeight: `${typography.scale.bodyS.regular.lineHeight}px`,
@@ -76,12 +76,12 @@ export default function TailIconPreviewPage() {
 
         <section
           style={{
-            border: `1px solid ${colors.primitive.palette.gray['2']}`,
+            border: `1px solid ${colors.semantic.theme.background.surface.neutralSubtle}`,
             borderRadius: spacing.scale['12'],
             padding: spacing.scale['24'],
             display: 'flex',
             justifyContent: 'center',
-            backgroundColor: colors.primitive.palette.base.white,
+            backgroundColor: colors.semantic.theme.background.surface.default,
           }}
         >
           <TailIcon size={size} forceState={state} interactive />
@@ -91,10 +91,10 @@ export default function TailIconPreviewPage() {
           <h2 style={{ margin: 0, fontSize: typography.scale.h6.medium.fontSize }}>전체 매트릭스</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'auto repeat(3, 1fr)', gap: spacing.scale['8'] }}>
             <div />
-            {STATES.map((s) => <div key={s} style={{ textAlign: 'center', color: colors.primitive.palette.gray['9a'] }}>{s}</div>)}
+            {STATES.map((s) => <div key={s} style={{ textAlign: 'center', color: colors.semantic.theme.text.base.secondary }}>{s}</div>)}
             {SIZES.map((sz) => (
               <React.Fragment key={sz}>
-                <div style={{ color: colors.primitive.palette.gray['9a'] }}>{sz}</div>
+                <div style={{ color: colors.semantic.theme.text.base.secondary }}>{sz}</div>
                 {STATES.map((st) => (
                   <div key={`${sz}-${st}`} style={{ display: 'flex', justifyContent: 'center', padding: spacing.scale['8'] }}>
                     <TailIcon size={sz} forceState={st} interactive />

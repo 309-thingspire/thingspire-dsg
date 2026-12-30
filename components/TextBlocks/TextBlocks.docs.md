@@ -45,3 +45,6 @@
 - `flex: 1 0 0` + `min-width: 0` 으로 모든 block 동등 너비 + ellipsis 가능
 - 외곽 `overflow: hidden` + `radius lg` 로 끝 모서리 라운딩
 - title/label 모두 `ReactNode` 라 인라인 마크업 자유 삽입
+
+## 0.2.0에서 바뀐 점
+- `rows`를 넘기지 않으면 아무것도 그리지 않습니다.

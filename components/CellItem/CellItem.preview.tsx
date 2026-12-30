@@ -5,6 +5,15 @@ import { colors, spacing, typography } from '../../style-tokens';
 import { CellItem } from './CellItem';
 import type { CellItemState, CellItemTarget, CellItemType } from './CellItem.types';
 
+// Content for the showcase; the component itself shows nothing it was not given.
+const SAMPLE = {
+  label: 'Label',
+  showLeadIcon: true,
+  tailIcon1: true,
+  tailIcon2: true,
+  badge: '02',
+};
+
 const TYPES: CellItemType[] = ['default', 'iconOnly'];
 const STATES: CellItemState[] = ['default', 'hover', 'disabled'];
 const TARGETS: CellItemTarget[] = ['default', 'indented'];
@@ -19,7 +28,7 @@ export default function CellItemPreviewPage() {
     <main
       style={{
         minHeight: '100vh',
-        backgroundColor: colors.primitive.palette.base.white,
+        backgroundColor: colors.semantic.theme.background.surface.default,
         padding: spacing.scale['24'],
         fontFamily: typography.scale.bodyM.medium.fontFamily,
       }}
@@ -44,7 +53,7 @@ export default function CellItemPreviewPage() {
           >
             CellItem Preview
           </h1>
-          <p style={{ margin: 0, color: colors.primitive.palette.gray['9a'] }}>
+          <p style={{ margin: 0, color: colors.semantic.theme.text.base.secondary }}>
             사이드바 행. type × state × active × target = 18종 매트릭스.
           </p>
         </header>
@@ -75,15 +84,15 @@ export default function CellItemPreviewPage() {
 
         <section
           style={{
-            border: `1px solid ${colors.primitive.palette.gray['2']}`,
+            border: `1px solid ${colors.semantic.theme.background.surface.neutralSubtle}`,
             borderRadius: spacing.scale['12'],
             padding: spacing.scale['24'],
-            backgroundColor: colors.primitive.palette.base.white,
+            backgroundColor: colors.semantic.theme.background.surface.default,
           }}
         >
           {/* data-preview-fit: the docs site zooms the 280px instance down when the panel is narrower. */}
           <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
-            <CellItem type={type} forceState={state} active={active} target={target} />
+            <CellItem {...SAMPLE} type={type} forceState={state} active={active} target={target} />
           </figure>
         </section>
 
@@ -95,10 +104,10 @@ export default function CellItemPreviewPage() {
               // CellItem is 280px wide; columns drop to one when two no longer fit.
               gridTemplateColumns: `repeat(auto-fill, minmax(min(100%, ${spacing.scale['288']}px), 1fr))`,
               gap: spacing.scale['8'],
-              border: `1px solid ${colors.primitive.palette.gray['2']}`,
+              border: `1px solid ${colors.semantic.theme.background.surface.neutralSubtle}`,
               borderRadius: spacing.scale['12'],
               padding: spacing.scale['16'],
-              backgroundColor: colors.primitive.palette.base.white,
+              backgroundColor: colors.semantic.theme.background.surface.default,
             }}
           >
             {STATES.flatMap((s) => TARGETS.flatMap((t) => [false, true].map((a) => (
@@ -106,9 +115,9 @@ export default function CellItemPreviewPage() {
                 key={`${s}-${t}-${a}`}
                 style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['4'] }}
               >
-                <div style={{ fontSize: 11, color: colors.primitive.palette.gray['9a'] }}>{s} / {t} / active={String(a)}</div>
+                <div style={{ fontSize: 11, color: colors.semantic.theme.text.base.secondary }}>{s} / {t} / active={String(a)}</div>
                 <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
-                  <CellItem forceState={s} target={t} active={a} />
+                  <CellItem {...SAMPLE} forceState={s} target={t} active={a} />
                 </figure>
               </div>
             ))))}
@@ -122,16 +131,16 @@ export default function CellItemPreviewPage() {
               display: 'flex',
               flexWrap: 'wrap',
               gap: spacing.scale['8'],
-              border: `1px solid ${colors.primitive.palette.gray['2']}`,
+              border: `1px solid ${colors.semantic.theme.background.surface.neutralSubtle}`,
               borderRadius: spacing.scale['12'],
               padding: spacing.scale['16'],
-              backgroundColor: colors.primitive.palette.base.white,
+              backgroundColor: colors.semantic.theme.background.surface.default,
             }}
           >
             {STATES.map((s) => [false, true].map((a) => (
               <div key={`icon-${s}-${a}`} style={{ display: 'grid', gap: spacing.scale['4'], textAlign: 'center' }}>
-                <div style={{ fontSize: 11, color: colors.primitive.palette.gray['9a'] }}>{s} / active={String(a)}</div>
-                <CellItem type="iconOnly" forceState={s} active={a} />
+                <div style={{ fontSize: 11, color: colors.semantic.theme.text.base.secondary }}>{s} / active={String(a)}</div>
+                <CellItem {...SAMPLE} type="iconOnly" forceState={s} active={a} />
               </div>
             )))}
           </div>

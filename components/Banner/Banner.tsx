@@ -66,9 +66,9 @@ export function Banner({
   direction = 'horizontal',
   state,
   interactive = true,
-  badgeLabel = 'Badge',
-  headline = 'Medium length headline',
-  description = 'Design better and spend less time without restricting creative freedom.',
+  badgeLabel,
+  headline,
+  description,
   showBadge = true,
   imageSlot,
   className,
@@ -124,7 +124,7 @@ export function Banner({
           minWidth: isHorizontal ? spacing.scale['0'] : undefined,
         }}
       >
-        {showBadge ? (
+        {showBadge && badgeLabel ? (
           <div
             style={{
               width: '100%',
@@ -155,7 +155,7 @@ export function Banner({
                   justifyContent: 'center',
                   paddingInline: spacing.scale['4'],
                   paddingBlock: spacing.scale['0'],
-                  color: colors.semantic.theme.text.status.success,
+                  color: colors.semantic.theme.text.accent.greenInverted,
                   ...getTypographyStyle(typography.scale.captionL.medium),
                   textAlign: 'center',
                   whiteSpace: 'nowrap',
@@ -176,26 +176,30 @@ export function Banner({
             gap: spacing.scale['8'],
           }}
         >
-          <h3
-            style={{
-              margin: spacing.scale['0'],
-              width: '100%',
-              color: textTokens.primary,
-              ...getTypographyStyle(typography.scale.h6.semiBold),
-            }}
-          >
-            {headline}
-          </h3>
-          <p
-            style={{
-              margin: spacing.scale['0'],
-              width: '100%',
-              color: textTokens.secondary,
-              ...getTypographyStyle(typography.scale.bodyS.regular),
-            }}
-          >
-            {description}
-          </p>
+          {headline ? (
+            <h3
+              style={{
+                margin: spacing.scale['0'],
+                width: '100%',
+                color: textTokens.primary,
+                ...getTypographyStyle(typography.scale.h6.semiBold),
+              }}
+            >
+              {headline}
+            </h3>
+          ) : null}
+          {description ? (
+            <p
+              style={{
+                margin: spacing.scale['0'],
+                width: '100%',
+                color: textTokens.secondary,
+                ...getTypographyStyle(typography.scale.bodyS.regular),
+              }}
+            >
+              {description}
+            </p>
+          ) : null}
         </div>
       </div>
 

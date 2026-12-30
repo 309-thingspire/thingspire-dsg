@@ -223,7 +223,8 @@ async function cmdAdd(cwd, flags, slugs) {
     let written = 0
     let skipped = 0
     for (const file of item.files ?? []) {
-      const dest = path.join(cwd, file.path)
+      // Registry paths start with `components/`; put them in the configured folder.
+      const dest = path.join(cwd, file.path.replace(/^components(?=\/)/, () => componentsDir))
       await ensureDir(path.dirname(dest))
       if (!overwrite && (await fileExists(dest))) {
         console.log(`    skip (exists): ${path.relative(cwd, dest)}`)

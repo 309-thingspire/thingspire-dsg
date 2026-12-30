@@ -7,6 +7,19 @@ import { colors, spacing, typography } from '../../style-tokens';
 import { AdditionalContent } from './AdditionalContent';
 import type { AdditionalContentType } from './AdditionalContent.types';
 
+const CAPTION = 'A caption is a brief description accompanying an illustration';
+
+// Content for the showcase; the component itself shows nothing it was not given.
+const SAMPLE = {
+  buttonLabel: 'Button',
+  tags: ['Best sellers', 'Pro access', 'UI Kits', 'Framer'],
+  segmentedTabs: [
+    { id: 'tab-1', label: 'Label' },
+    { id: 'tab-2', label: 'Label', badge: '12' },
+  ],
+  defaultActiveSegmentId: 'tab-2',
+};
+
 const TYPES: AdditionalContentType[] = [
   'divider',
   'label',
@@ -25,7 +38,7 @@ export default function AdditionalContentPreviewPage() {
     <main
       style={{
         minHeight: '100vh',
-        backgroundColor: colors.primitive.palette.base.white,
+        backgroundColor: colors.semantic.theme.background.surface.default,
         padding: spacing.scale['24'],
         fontFamily: typography.scale.bodyM.medium.fontFamily,
       }}
@@ -51,7 +64,7 @@ export default function AdditionalContentPreviewPage() {
           >
             Additional Content Preview
           </h1>
-          <p style={{ margin: 0, color: colors.primitive.palette.gray['9a'] }}>
+          <p style={{ margin: 0, color: colors.semantic.theme.text.base.secondary }}>
             FeatureCard / 콘텐츠 카드 안에 넣는 보조 영역. 8 sub-shape (320 wide).
           </p>
         </header>
@@ -69,17 +82,17 @@ export default function AdditionalContentPreviewPage() {
 
         <section
           style={{
-            border: `1px solid ${colors.primitive.palette.gray['2']}`,
+            border: `1px solid ${colors.semantic.theme.background.surface.neutralSubtle}`,
             borderRadius: spacing.scale['12'],
             padding: spacing.scale['24'],
-            backgroundColor: colors.primitive.palette.base.white,
+            backgroundColor: colors.semantic.theme.background.surface.default,
             display: 'flex',
             justifyContent: 'flex-start',
           }}
         >
           {/* data-preview-fit: the docs site zooms the instance down when the panel is narrower. */}
           <figure data-preview-fit style={{ margin: spacing.scale['0'], minWidth: spacing.scale['0'] }}>
-            <AdditionalContent type={type} />
+            <AdditionalContent {...SAMPLE} type={type} text={type === 'caption' ? CAPTION : 'Label'} />
           </figure>
         </section>
 
@@ -89,17 +102,17 @@ export default function AdditionalContentPreviewPage() {
             style={{
               display: 'grid',
               gap: spacing.scale['8'],
-              border: `1px solid ${colors.primitive.palette.gray['2']}`,
+              border: `1px solid ${colors.semantic.theme.background.surface.neutralSubtle}`,
               borderRadius: spacing.scale['12'],
               padding: spacing.scale['16'],
-              backgroundColor: colors.primitive.palette.base.white,
+              backgroundColor: colors.semantic.theme.background.surface.default,
             }}
           >
             {TYPES.map((t) => (
               <div key={t} style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['4'] }}>
-                <span style={{ fontSize: 11, color: colors.primitive.palette.gray['9a'] }}>type={t}</span>
+                <span style={{ fontSize: 11, color: colors.semantic.theme.text.base.secondary }}>type={t}</span>
                 <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
-                  <AdditionalContent type={t} />
+                  <AdditionalContent {...SAMPLE} type={t} text={t === 'caption' ? CAPTION : 'Label'} />
                 </figure>
               </div>
             ))}

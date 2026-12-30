@@ -22,11 +22,11 @@ function PreviewSlot() {
         borderWidth: border.width['1'],
         borderColor: border.color.theme.action.focus,
         borderRadius: radius.scale.xl,
-        backgroundColor: colors.primitive.palette.base.white,
+        backgroundColor: colors.semantic.theme.background.surface.default,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        color: colors.semantic.theme.text.base.staticDark,
+        color: colors.semantic.theme.text.base.primary,
         fontFamily: typography.scale.h6.medium.fontFamily,
         fontSize: typography.scale.h6.medium.fontSize,
         fontWeight: typography.scale.h6.medium.fontWeight,
@@ -54,8 +54,8 @@ export default function AccordionPreviewPage() {
     <main
       style={{
         minHeight: '100vh',
-        backgroundColor: colors.primitive.palette.base.white,
-        color: colors.semantic.theme.text.base.staticDark,
+        backgroundColor: colors.semantic.theme.background.surface.default,
+        color: colors.semantic.theme.text.base.primary,
         padding: spacing.scale['24'],
         fontFamily: typography.scale.bodyM.medium.fontFamily,
       }}
@@ -84,7 +84,7 @@ export default function AccordionPreviewPage() {
           <p
             style={{
               margin: 0,
-              color: colors.semantic.theme.text.base.staticDarkSecondary,
+              color: colors.semantic.theme.text.base.secondary,
               fontSize: typography.scale.bodyS.regular.fontSize,
               fontWeight: typography.scale.bodyS.regular.fontWeight,
               lineHeight: `${typography.scale.bodyS.regular.lineHeight}px`,
@@ -103,7 +103,7 @@ export default function AccordionPreviewPage() {
           }}
         >
           <label style={{ display: 'grid', gap: spacing.scale['4'] }}>
-            <span style={{ color: colors.semantic.theme.text.base.staticDarkSecondary }}>Size</span>
+            <span style={{ color: colors.semantic.theme.text.base.secondary }}>Size</span>
             <select
               value={size}
               onChange={(event) => setSize(event.target.value as AccordionSize)}
@@ -111,9 +111,9 @@ export default function AccordionPreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: spacing.scale['1'],
-                borderColor: colors.primitive.palette.gray['3'],
-                backgroundColor: colors.primitive.palette.base.white,
-                color: colors.semantic.theme.text.base.staticDark,
+                borderColor: colors.semantic.theme.border.base.neutral,
+                backgroundColor: colors.semantic.theme.background.surface.default,
+                color: colors.semantic.theme.text.base.primary,
                 paddingInline: spacing.scale['12'],
                 borderRadius: spacing.scale['8'],
               }}
@@ -127,7 +127,7 @@ export default function AccordionPreviewPage() {
           </label>
 
           <label style={{ display: 'grid', gap: spacing.scale['4'] }}>
-            <span style={{ color: colors.semantic.theme.text.base.staticDarkSecondary }}>State</span>
+            <span style={{ color: colors.semantic.theme.text.base.secondary }}>State</span>
             <select
               value={state}
               onChange={(event) => setState(event.target.value as 'default' | AccordionVisualState)}
@@ -135,9 +135,9 @@ export default function AccordionPreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: spacing.scale['1'],
-                borderColor: colors.primitive.palette.gray['3'],
-                backgroundColor: colors.primitive.palette.base.white,
-                color: colors.semantic.theme.text.base.staticDark,
+                borderColor: colors.semantic.theme.border.base.neutral,
+                backgroundColor: colors.semantic.theme.background.surface.default,
+                color: colors.semantic.theme.text.base.primary,
                 paddingInline: spacing.scale['12'],
                 borderRadius: spacing.scale['8'],
               }}
@@ -155,14 +155,14 @@ export default function AccordionPreviewPage() {
               minHeight: spacing.scale['40'],
               borderStyle: 'solid',
               borderWidth: spacing.scale['1'],
-              borderColor: colors.primitive.palette.gray['3'],
+              borderColor: colors.semantic.theme.border.base.neutral,
               borderRadius: spacing.scale['8'],
               paddingInline: spacing.scale['12'],
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: spacing.scale['8'],
-              backgroundColor: colors.primitive.palette.base.white,
+              backgroundColor: colors.semantic.theme.background.surface.default,
             }}
           >
             <span>Expanded</span>
@@ -174,14 +174,14 @@ export default function AccordionPreviewPage() {
               minHeight: spacing.scale['40'],
               borderStyle: 'solid',
               borderWidth: spacing.scale['1'],
-              borderColor: colors.primitive.palette.gray['3'],
+              borderColor: colors.semantic.theme.border.base.neutral,
               borderRadius: spacing.scale['8'],
               paddingInline: spacing.scale['12'],
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: spacing.scale['8'],
-              backgroundColor: colors.primitive.palette.base.white,
+              backgroundColor: colors.semantic.theme.background.surface.default,
             }}
           >
             <span>Disabled</span>
@@ -193,14 +193,14 @@ export default function AccordionPreviewPage() {
               minHeight: spacing.scale['40'],
               borderStyle: 'solid',
               borderWidth: spacing.scale['1'],
-              borderColor: colors.primitive.palette.gray['3'],
+              borderColor: colors.semantic.theme.border.base.neutral,
               borderRadius: spacing.scale['8'],
               paddingInline: spacing.scale['12'],
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: spacing.scale['8'],
-              backgroundColor: colors.primitive.palette.base.white,
+              backgroundColor: colors.semantic.theme.background.surface.default,
             }}
           >
             <span>Leading Icon</span>
@@ -212,14 +212,14 @@ export default function AccordionPreviewPage() {
               minHeight: spacing.scale['40'],
               borderStyle: 'solid',
               borderWidth: spacing.scale['1'],
-              borderColor: colors.primitive.palette.gray['3'],
+              borderColor: colors.semantic.theme.border.base.neutral,
               borderRadius: spacing.scale['8'],
               paddingInline: spacing.scale['12'],
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: spacing.scale['8'],
-              backgroundColor: colors.primitive.palette.base.white,
+              backgroundColor: colors.semantic.theme.background.surface.default,
             }}
           >
             <span>Description</span>
@@ -231,14 +231,14 @@ export default function AccordionPreviewPage() {
               minHeight: spacing.scale['40'],
               borderStyle: 'solid',
               borderWidth: spacing.scale['1'],
-              borderColor: colors.primitive.palette.gray['3'],
+              borderColor: colors.semantic.theme.border.base.neutral,
               borderRadius: spacing.scale['8'],
               paddingInline: spacing.scale['12'],
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: spacing.scale['8'],
-              backgroundColor: colors.primitive.palette.base.white,
+              backgroundColor: colors.semantic.theme.background.surface.default,
             }}
           >
             <span>Slot</span>
@@ -250,12 +250,12 @@ export default function AccordionPreviewPage() {
           style={{
             borderStyle: 'solid',
             borderWidth: spacing.scale['1'],
-            borderColor: colors.primitive.palette.gray['3'],
+            borderColor: colors.semantic.theme.border.base.neutral,
             borderRadius: spacing.scale['12'],
             padding: spacing.scale['24'],
             display: 'grid',
             gap: spacing.scale['16'],
-            backgroundColor: colors.primitive.palette.gray['1'],
+            backgroundColor: colors.semantic.theme.background.surface.neutral,
           }}
         >
           <h2
@@ -294,12 +294,12 @@ export default function AccordionPreviewPage() {
           style={{
             borderStyle: 'solid',
             borderWidth: spacing.scale['1'],
-            borderColor: colors.primitive.palette.gray['3'],
+            borderColor: colors.semantic.theme.border.base.neutral,
             borderRadius: spacing.scale['12'],
             padding: spacing.scale['24'],
             display: 'grid',
             gap: spacing.scale['16'],
-            backgroundColor: colors.primitive.palette.gray['1'],
+            backgroundColor: colors.semantic.theme.background.surface.neutral,
           }}
         >
           <h2
@@ -323,7 +323,7 @@ export default function AccordionPreviewPage() {
               >
                 <span
                   style={{
-                    color: colors.semantic.theme.text.base.staticDarkSecondary,
+                    color: colors.semantic.theme.text.base.secondary,
                     fontSize: typography.scale.captionM.medium.fontSize,
                     fontWeight: typography.scale.captionM.medium.fontWeight,
                     lineHeight: `${typography.scale.captionM.medium.lineHeight}px`,
@@ -344,7 +344,7 @@ export default function AccordionPreviewPage() {
                     >
                       <span
                         style={{
-                          color: colors.semantic.theme.text.base.staticDarkSecondary,
+                          color: colors.semantic.theme.text.base.secondary,
                           fontSize: typography.scale.captionM.medium.fontSize,
                           fontWeight: typography.scale.captionM.medium.fontWeight,
                           lineHeight: `${typography.scale.captionM.medium.lineHeight}px`,

@@ -10,7 +10,6 @@ const STATES: Array<'auto' | ToggleVisualState> = ['auto', 'default', 'hover', '
 const ACTIVE_OPTIONS: boolean[] = [false, true];
 
 const textBase = colors.semantic.theme.text.base;
-const palette = colors.primitive.palette;
 
 function toTitle(value: string): string {
   return value.charAt(0).toUpperCase() + value.slice(1);
@@ -38,8 +37,8 @@ export default function TogglePreviewPage() {
     <main
       style={{
         minHeight: spacing.scale['844'],
-        backgroundColor: palette.base.white,
-        color: textBase.staticDark,
+        backgroundColor: colors.semantic.theme.background.surface.default,
+        color: textBase.primary,
         padding: spacing.scale['24'],
         fontFamily: typography.scale.bodyM.medium.fontFamily,
       }}
@@ -68,7 +67,7 @@ export default function TogglePreviewPage() {
           <p
             style={{
               margin: spacing.scale['0'],
-              color: textBase.staticDarkSecondary,
+              color: textBase.secondary,
               fontFamily: typography.scale.bodyS.regular.fontFamily,
               fontSize: typography.scale.bodyS.regular.fontSize,
               fontWeight: typography.scale.bodyS.regular.fontWeight,
@@ -84,9 +83,9 @@ export default function TogglePreviewPage() {
           style={{
             borderStyle: 'solid',
             borderWidth: border.width['1'],
-            borderColor: palette.gray['3'],
+            borderColor: colors.semantic.theme.border.base.neutral,
             borderRadius: radius.scale.xl,
-            backgroundColor: palette.gray['1'],
+            backgroundColor: colors.semantic.theme.background.surface.neutral,
             padding: spacing.scale['16'],
             display: 'grid',
             gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${spacing.scale['224']}px), 1fr))`,
@@ -102,11 +101,11 @@ export default function TogglePreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: border.width['1'],
-                borderColor: palette.gray['3'],
+                borderColor: colors.semantic.theme.border.base.neutral,
                 borderRadius: radius.scale.md,
                 paddingInline: spacing.scale['12'],
-                backgroundColor: palette.base.white,
-                color: textBase.staticDark,
+                backgroundColor: colors.semantic.theme.background.surface.default,
+                color: textBase.primary,
               }}
             >
               {SIZES.map((item) => (
@@ -126,11 +125,11 @@ export default function TogglePreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: border.width['1'],
-                borderColor: palette.gray['3'],
+                borderColor: colors.semantic.theme.border.base.neutral,
                 borderRadius: radius.scale.md,
                 paddingInline: spacing.scale['12'],
-                backgroundColor: palette.base.white,
-                color: textBase.staticDark,
+                backgroundColor: colors.semantic.theme.background.surface.default,
+                color: textBase.primary,
               }}
             >
               {STATES.map((item) => (
@@ -146,14 +145,14 @@ export default function TogglePreviewPage() {
               minHeight: spacing.scale['40'],
               borderStyle: 'solid',
               borderWidth: border.width['1'],
-              borderColor: palette.gray['3'],
+              borderColor: colors.semantic.theme.border.base.neutral,
               borderRadius: radius.scale.md,
               paddingInline: spacing.scale['12'],
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: spacing.scale['8'],
-              backgroundColor: palette.base.white,
+              backgroundColor: colors.semantic.theme.background.surface.default,
             }}
           >
             <span>Active</span>
@@ -165,14 +164,14 @@ export default function TogglePreviewPage() {
               minHeight: spacing.scale['40'],
               borderStyle: 'solid',
               borderWidth: border.width['1'],
-              borderColor: palette.gray['3'],
+              borderColor: colors.semantic.theme.border.base.neutral,
               borderRadius: radius.scale.md,
               paddingInline: spacing.scale['12'],
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: spacing.scale['8'],
-              backgroundColor: palette.base.white,
+              backgroundColor: colors.semantic.theme.background.surface.default,
             }}
           >
             <span>Disabled</span>
@@ -184,9 +183,9 @@ export default function TogglePreviewPage() {
           style={{
             borderStyle: 'solid',
             borderWidth: border.width['1'],
-            borderColor: palette.gray['3'],
+            borderColor: colors.semantic.theme.border.base.neutral,
             borderRadius: radius.scale.xl,
-            backgroundColor: palette.gray['1'],
+            backgroundColor: colors.semantic.theme.background.surface.neutral,
             padding: spacing.scale['24'],
             display: 'grid',
             gap: spacing.scale['16'],
@@ -212,9 +211,9 @@ export default function TogglePreviewPage() {
           style={{
             borderStyle: 'solid',
             borderWidth: border.width['1'],
-            borderColor: palette.gray['3'],
+            borderColor: colors.semantic.theme.border.base.neutral,
             borderRadius: radius.scale.xl,
-            backgroundColor: palette.gray['1'],
+            backgroundColor: colors.semantic.theme.background.surface.neutral,
             padding: spacing.scale['24'],
             display: 'grid',
             gap: spacing.scale['16'],
@@ -241,7 +240,7 @@ export default function TogglePreviewPage() {
               >
                 <span
                   style={{
-                    color: textBase.staticDarkSecondary,
+                    color: textBase.secondary,
                     fontFamily: typography.scale.captionL.medium.fontFamily,
                     fontSize: typography.scale.captionL.medium.fontSize,
                     fontWeight: typography.scale.captionL.medium.fontWeight,
@@ -266,7 +265,7 @@ export default function TogglePreviewPage() {
                     <span
                       style={{
                         flex: `0 0 ${spacing.scale['96']}px`,
-                        color: textBase.staticDarkSecondary,
+                        color: textBase.secondary,
                         fontFamily: typography.scale.captionL.regular.fontFamily,
                         fontSize: typography.scale.captionL.regular.fontSize,
                         fontWeight: typography.scale.captionL.regular.fontWeight,
@@ -290,7 +289,7 @@ export default function TogglePreviewPage() {
                         <Toggle size={sizeItem} checked={activeItem} state={stateItem} aria-label={`${sizeItem}-${stateItem}-${activeItem ? 'on' : 'off'}`} />
                         <span
                           style={{
-                            color: textBase.staticDarkSecondary,
+                            color: textBase.secondary,
                             fontFamily: typography.scale.captionM.medium.fontFamily,
                             fontSize: typography.scale.captionM.medium.fontSize,
                             fontWeight: typography.scale.captionM.medium.fontWeight,

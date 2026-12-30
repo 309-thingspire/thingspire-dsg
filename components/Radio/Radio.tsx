@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { forwardRef, useState } from 'react';
 
 import { border, colors, radius, shadows, spacing } from '../../style-tokens';
+import { isFocusVisible } from '../shared/focus-visible';
 
 import type { RadioProps, RadioSize, RadioVisualState } from './Radio.types';
 
@@ -49,7 +50,7 @@ function resolveVisualState(
   return 'default';
 }
 
-export function Radio({
+export const Radio = /* @__PURE__ */ forwardRef<HTMLButtonElement, RadioProps>(function Radio({
   id,
   name,
   value,
@@ -62,7 +63,8 @@ export function Radio({
   onCheckedChange,
   onClick,
   ariaLabel,
-}: RadioProps) {
+  ariaDescribedBy,
+}, ref) {
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
 
@@ -139,52 +141,62 @@ export function Radio({
     onClick?.();
   };
 
+  // A `<button>` never sends a value with its form, so a selected radio with a `name` adds a hidden field.
+  // Like the native radio, nothing is sent while it is unselected or disabled.
+  const sendsValue = Boolean(name) && checked && !isDisabled;
+
   return (
-    <button
-      id={id}
-      name={name}
-      value={value}
-      type="button"
-      role="radio"
-      aria-checked={checked}
-      aria-label={ariaLabel}
-      disabled={isDisabled}
-      onClick={handleSelect}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      onFocus={() => setFocused(true)}
-      onBlur={() => setFocused(false)}
-      className={className}
-      style={{
-        width: config.controlSize,
-        height: config.controlSize,
-        display: 'grid',
-        placeItems: 'center',
-        padding: spacing.scale['0'],
-        margin: spacing.scale['0'],
-        borderStyle: 'solid',
-        borderWidth,
-        borderColor,
-        borderRadius: radius.scale.full,
-        backgroundColor,
-        boxShadow,
-        cursor: isDisabled ? 'not-allowed' : 'pointer',
-        boxSizing: 'border-box',
-        ...style,
-      }}
-    >
-      {checked ? (
-        <span
-          aria-hidden="true"
-          style={{
-            width: config.dotSize,
-            height: config.dotSize,
-            borderRadius: radius.scale.full,
-            backgroundColor: isDisabled ? bgCheckbox.disabled : colors.semantic.theme.text.button.primary,
-            display: 'block',
-          }}
-        />
-      ) : null}
-    </button>
+    <>
+      <button
+        ref={ref}
+        id={id}
+        name={name}
+        value={value}
+        type="button"
+        role="radio"
+        aria-checked={checked}
+        aria-label={ariaLabel}
+        aria-describedby={ariaDescribedBy}
+        disabled={isDisabled}
+        onClick={handleSelect}
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+        onFocus={(event) => setFocused(isFocusVisible(event.target))}
+        onBlur={() => setFocused(false)}
+        className={className}
+        style={{
+          width: config.controlSize,
+          height: config.controlSize,
+          display: 'grid',
+          placeItems: 'center',
+          padding: spacing.scale['0'],
+          margin: spacing.scale['0'],
+          borderStyle: 'solid',
+          borderWidth,
+          borderColor,
+          borderRadius: radius.scale.full,
+          backgroundColor,
+          boxShadow,
+          cursor: isDisabled ? 'not-allowed' : 'pointer',
+          boxSizing: 'border-box',
+          ...style,
+        }}
+      >
+        {checked ? (
+          <span
+            aria-hidden="true"
+            style={{
+              width: config.dotSize,
+              height: config.dotSize,
+              borderRadius: radius.scale.full,
+              backgroundColor: isDisabled ? bgCheckbox.disabled : colors.semantic.theme.text.button.primary,
+              display: 'block',
+            }}
+          />
+        ) : null}
+      </button>
+
+      {sendsValue ? <input type="hidden" name={name} value={value ?? 'on'} /> : null}
+    </>
   );
-}
+});

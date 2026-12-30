@@ -10,6 +10,13 @@ import type {
   TextContainerSize,
 } from './TextContainer.types';
 
+// Content for the showcase; the component itself shows nothing it was not given.
+const SAMPLE = {
+  headline: 'Medium length headline',
+  description: 'Design better and spend less time without restricting creative freedom.',
+  caption: 'Caption',
+};
+
 const SIZES: TextContainerSize[] = ['lg', 'md', 'sm', 'xs', 'xxs', 'xxxs', 'xxxxs'];
 const ALIGNS: TextContainerAlign[] = ['left', 'center'];
 
@@ -23,7 +30,7 @@ export default function TextContainerPreviewPage() {
     <main
       style={{
         minHeight: '100vh',
-        backgroundColor: colors.primitive.palette.base.white,
+        backgroundColor: colors.semantic.theme.background.surface.default,
         padding: spacing.scale['24'],
         fontFamily: typography.scale.bodyM.medium.fontFamily,
       }}
@@ -49,7 +56,7 @@ export default function TextContainerPreviewPage() {
           >
             Text Container Preview
           </h1>
-          <p style={{ margin: 0, color: colors.primitive.palette.gray['9a'] }}>
+          <p style={{ margin: 0, color: colors.semantic.theme.text.base.secondary }}>
             Headline + description + caption 의 3-단 텍스트 블록. 7 size × 2 align = 14 variant.
           </p>
         </header>
@@ -95,10 +102,10 @@ export default function TextContainerPreviewPage() {
 
         <section
           style={{
-            border: `1px solid ${colors.primitive.palette.gray['2']}`,
+            border: `1px solid ${colors.semantic.theme.background.surface.neutralSubtle}`,
             borderRadius: spacing.scale['12'],
             padding: spacing.scale['24'],
-            backgroundColor: colors.primitive.palette.base.white,
+            backgroundColor: colors.semantic.theme.background.surface.default,
             display: 'flex',
             justifyContent: align === 'center' ? 'center' : 'flex-start',
           }}
@@ -106,6 +113,7 @@ export default function TextContainerPreviewPage() {
           {/* data-preview-fit: the docs site zooms the instance down when the panel is narrower. */}
           <figure data-preview-fit style={{ margin: spacing.scale['0'], minWidth: spacing.scale['0'] }}>
             <TextContainer
+              {...SAMPLE}
               size={size}
               align={align}
               showDescription={showDescription}
@@ -124,10 +132,10 @@ export default function TextContainerPreviewPage() {
               // Columns drop to one when two 400px containers no longer fit side by side.
               gridTemplateColumns: `repeat(auto-fill, minmax(min(100%, ${spacing.scale['400']}px), 1fr))`,
               gap: spacing.scale['24'],
-              border: `1px solid ${colors.primitive.palette.gray['2']}`,
+              border: `1px solid ${colors.semantic.theme.background.surface.neutralSubtle}`,
               borderRadius: spacing.scale['12'],
               padding: spacing.scale['24'],
-              backgroundColor: colors.primitive.palette.base.white,
+              backgroundColor: colors.semantic.theme.background.surface.default,
             }}
           >
             {SIZES.flatMap((s) =>
@@ -136,11 +144,11 @@ export default function TextContainerPreviewPage() {
                   key={`${s}-${a}`}
                   style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['6'] }}
                 >
-                  <span style={{ fontSize: 11, color: colors.primitive.palette.gray['9a'] }}>
+                  <span style={{ fontSize: 11, color: colors.semantic.theme.text.base.secondary }}>
                     size={s} / align={a}
                   </span>
                   <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
-                    <TextContainer size={s} align={a} />
+                    <TextContainer {...SAMPLE} size={s} align={a} />
                   </figure>
                 </div>
               )),

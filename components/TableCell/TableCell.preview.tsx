@@ -4,6 +4,28 @@ import { border, colors, radius, spacing, typography } from '../../style-tokens'
 
 import { TableCell } from './TableCell';
 import type { TableCellDirection, TableCellSize, TableCellType } from './TableCell.types';
+import type { TableCellProps } from './TableCell.types';
+
+// Content for the showcase; the component itself shows nothing it was not given.
+const SAMPLE: TableCellProps = {
+  title: 'Title',
+  caption: 'Caption',
+  badgeLabel: 'Badge',
+  badges: [
+    { label: 'Badge', tone: 'blue' },
+    { label: 'Badge', tone: 'green' },
+    { label: '+2', tone: 'gray' },
+  ],
+  avatarLabel: 'A',
+  avatars: [
+    { id: 'avatar-1', label: 'A', tone: 'purple' },
+    { id: 'avatar-2', label: 'B', tone: 'orange' },
+    { id: 'avatar-3', label: 'C', tone: 'blue' },
+    { id: 'avatar-4', label: 'D', tone: 'gray' },
+  ],
+  avatarOverflowLabel: '+5',
+  chartPoints: [14, 14, 24, 46, 40, 56, 82],
+};
 
 const TYPES: TableCellType[] = [
   'leadPrimary',
@@ -27,7 +49,6 @@ const DIRECTIONS: TableCellDirection[] = ['left', 'center', 'right'];
 
 const HUNDRED = spacing.scale['40'] + spacing.scale['40'] + spacing.scale['20'];
 
-const palette = colors.primitive.palette;
 const textBase = colors.semantic.theme.text.base;
 
 function toTitle(value: string): string {
@@ -101,8 +122,8 @@ export default function TableCellPreviewPage() {
     <main
       style={{
         minHeight: spacing.scale['844'],
-        backgroundColor: palette.base.white,
-        color: textBase.staticDark,
+        backgroundColor: colors.semantic.theme.background.surface.default,
+        color: textBase.primary,
         padding: spacing.scale['24'],
         fontFamily: typography.scale.bodyM.medium.fontFamily,
       }}
@@ -127,7 +148,7 @@ export default function TableCellPreviewPage() {
           <p
             style={{
               margin: spacing.scale['0'],
-              color: textBase.staticDarkSecondary,
+              color: textBase.secondary,
               ...toTypography(typography.scale.bodyS.regular),
             }}
           >
@@ -139,9 +160,9 @@ export default function TableCellPreviewPage() {
           style={{
             borderStyle: 'solid',
             borderWidth: border.width['1'],
-            borderColor: palette.gray['3'],
+            borderColor: colors.semantic.theme.border.base.neutral,
             borderRadius: radius.scale.xl,
-            backgroundColor: palette.gray['1'],
+            backgroundColor: colors.semantic.theme.background.surface.neutral,
             padding: spacing.scale['16'],
             display: 'grid',
             gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${spacing.scale['224']}px), 1fr))`,
@@ -157,11 +178,11 @@ export default function TableCellPreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: border.width['1'],
-                borderColor: palette.gray['3'],
+                borderColor: colors.semantic.theme.border.base.neutral,
                 borderRadius: radius.scale.md,
                 paddingInline: spacing.scale['12'],
-                backgroundColor: palette.base.white,
-                color: textBase.staticDark,
+                backgroundColor: colors.semantic.theme.background.surface.default,
+                color: textBase.primary,
               }}
             >
               {TYPES.map((item) => (
@@ -181,11 +202,11 @@ export default function TableCellPreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: border.width['1'],
-                borderColor: palette.gray['3'],
+                borderColor: colors.semantic.theme.border.base.neutral,
                 borderRadius: radius.scale.md,
                 paddingInline: spacing.scale['12'],
-                backgroundColor: palette.base.white,
-                color: textBase.staticDark,
+                backgroundColor: colors.semantic.theme.background.surface.default,
+                color: textBase.primary,
               }}
             >
               {SIZES.map((item) => (
@@ -205,11 +226,11 @@ export default function TableCellPreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: border.width['1'],
-                borderColor: palette.gray['3'],
+                borderColor: colors.semantic.theme.border.base.neutral,
                 borderRadius: radius.scale.md,
                 paddingInline: spacing.scale['12'],
-                backgroundColor: palette.base.white,
-                color: textBase.staticDark,
+                backgroundColor: colors.semantic.theme.background.surface.default,
+                color: textBase.primary,
               }}
             >
               {DIRECTIONS.map((item) => (
@@ -225,14 +246,14 @@ export default function TableCellPreviewPage() {
               minHeight: spacing.scale['40'],
               borderStyle: 'solid',
               borderWidth: border.width['1'],
-              borderColor: palette.gray['3'],
+              borderColor: colors.semantic.theme.border.base.neutral,
               borderRadius: radius.scale.md,
               paddingInline: spacing.scale['12'],
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: spacing.scale['8'],
-              backgroundColor: palette.base.white,
+              backgroundColor: colors.semantic.theme.background.surface.default,
             }}
           >
             <span>Disabled</span>
@@ -250,14 +271,14 @@ export default function TableCellPreviewPage() {
                   minHeight: spacing.scale['40'],
                   borderStyle: 'solid',
                   borderWidth: border.width['1'],
-                  borderColor: palette.gray['3'],
+                  borderColor: colors.semantic.theme.border.base.neutral,
                   borderRadius: radius.scale.md,
                   paddingInline: spacing.scale['12'],
                   display: 'inline-flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
                   gap: spacing.scale['8'],
-                  backgroundColor: palette.base.white,
+                  backgroundColor: colors.semantic.theme.background.surface.default,
                 }}
               >
                 <span>Lead Icon</span>
@@ -273,14 +294,14 @@ export default function TableCellPreviewPage() {
                   minHeight: spacing.scale['40'],
                   borderStyle: 'solid',
                   borderWidth: border.width['1'],
-                  borderColor: palette.gray['3'],
+                  borderColor: colors.semantic.theme.border.base.neutral,
                   borderRadius: radius.scale.md,
                   paddingInline: spacing.scale['12'],
                   display: 'inline-flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
                   gap: spacing.scale['8'],
-                  backgroundColor: palette.base.white,
+                  backgroundColor: colors.semantic.theme.background.surface.default,
                 }}
               >
                 <span>Avatar</span>
@@ -296,14 +317,14 @@ export default function TableCellPreviewPage() {
                   minHeight: spacing.scale['40'],
                   borderStyle: 'solid',
                   borderWidth: border.width['1'],
-                  borderColor: palette.gray['3'],
+                  borderColor: colors.semantic.theme.border.base.neutral,
                   borderRadius: radius.scale.md,
                   paddingInline: spacing.scale['12'],
                   display: 'inline-flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
                   gap: spacing.scale['8'],
-                  backgroundColor: palette.base.white,
+                  backgroundColor: colors.semantic.theme.background.surface.default,
                 }}
               >
                 <span>Tail Button</span>
@@ -319,14 +340,14 @@ export default function TableCellPreviewPage() {
                   minHeight: spacing.scale['40'],
                   borderStyle: 'solid',
                   borderWidth: border.width['1'],
-                  borderColor: palette.gray['3'],
+                  borderColor: colors.semantic.theme.border.base.neutral,
                   borderRadius: radius.scale.md,
                   paddingInline: spacing.scale['12'],
                   display: 'inline-flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
                   gap: spacing.scale['8'],
-                  backgroundColor: palette.base.white,
+                  backgroundColor: colors.semantic.theme.background.surface.default,
                 }}
               >
                 <span>Caption</span>
@@ -345,14 +366,14 @@ export default function TableCellPreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: border.width['1'],
-                borderColor: palette.gray['3'],
+                borderColor: colors.semantic.theme.border.base.neutral,
                 borderRadius: radius.scale.md,
                 paddingInline: spacing.scale['12'],
                 display: 'inline-flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
                 gap: spacing.scale['8'],
-                backgroundColor: palette.base.white,
+                backgroundColor: colors.semantic.theme.background.surface.default,
               }}
             >
               <span>Caption</span>
@@ -370,14 +391,14 @@ export default function TableCellPreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: border.width['1'],
-                borderColor: palette.gray['3'],
+                borderColor: colors.semantic.theme.border.base.neutral,
                 borderRadius: radius.scale.md,
                 paddingInline: spacing.scale['12'],
                 display: 'inline-flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
                 gap: spacing.scale['8'],
-                backgroundColor: palette.base.white,
+                backgroundColor: colors.semantic.theme.background.surface.default,
               }}
             >
               <span>Checked</span>
@@ -395,14 +416,14 @@ export default function TableCellPreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: border.width['1'],
-                borderColor: palette.gray['3'],
+                borderColor: colors.semantic.theme.border.base.neutral,
                 borderRadius: radius.scale.md,
                 paddingInline: spacing.scale['12'],
                 display: 'inline-flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
                 gap: spacing.scale['8'],
-                backgroundColor: palette.base.white,
+                backgroundColor: colors.semantic.theme.background.surface.default,
               }}
             >
               <span>Checked</span>
@@ -420,14 +441,14 @@ export default function TableCellPreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: border.width['1'],
-                borderColor: palette.gray['3'],
+                borderColor: colors.semantic.theme.border.base.neutral,
                 borderRadius: radius.scale.md,
                 paddingInline: spacing.scale['12'],
                 display: 'inline-flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
                 gap: spacing.scale['8'],
-                backgroundColor: palette.base.white,
+                backgroundColor: colors.semantic.theme.background.surface.default,
               }}
             >
               <span>Checked</span>
@@ -458,9 +479,9 @@ export default function TableCellPreviewPage() {
           style={{
             borderStyle: 'solid',
             borderWidth: border.width['1'],
-            borderColor: palette.gray['3'],
+            borderColor: colors.semantic.theme.border.base.neutral,
             borderRadius: radius.scale.xl,
-            backgroundColor: palette.gray['1'],
+            backgroundColor: colors.semantic.theme.background.surface.neutral,
             padding: spacing.scale['24'],
             display: 'grid',
             gap: spacing.scale['16'],
@@ -480,6 +501,7 @@ export default function TableCellPreviewPage() {
               section's justifyItems start, which would size the figure to its content and stop it shrinking. */}
           <figure data-preview-fit style={{ margin: spacing.scale['0'], justifySelf: 'stretch' }}>
             <TableCell
+              {...SAMPLE}
               type={type}
               size={size}
               direction={direction}
@@ -503,9 +525,9 @@ export default function TableCellPreviewPage() {
           style={{
             borderStyle: 'solid',
             borderWidth: border.width['1'],
-            borderColor: palette.gray['3'],
+            borderColor: colors.semantic.theme.border.base.neutral,
             borderRadius: radius.scale.xl,
-            backgroundColor: palette.gray['1'],
+            backgroundColor: colors.semantic.theme.background.surface.neutral,
             padding: spacing.scale['24'],
             display: 'grid',
             gap: spacing.scale['16'],
@@ -535,11 +557,12 @@ export default function TableCellPreviewPage() {
                   gap: spacing.scale['4'],
                 }}
               >
-                <span style={{ ...toTypography(typography.scale.captionM.medium), color: textBase.staticDarkSecondary }}>
+                <span style={{ ...toTypography(typography.scale.captionM.medium), color: textBase.secondary }}>
                   {toTitle(item)}
                 </span>
                 <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
                   <TableCell
+                    {...SAMPLE}
                     type={type}
                     size={size}
                     direction={item}

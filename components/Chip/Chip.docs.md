@@ -79,6 +79,11 @@
 - `htmlType`으로 native button type(`button | submit | reset`) 지정 가능
 - `onDismiss`가 있으면 닫기 표시가 별도 `<button>`이 되고, 이름은 `dismissAriaLabel`(기본 `'Remove'`)입니다.
 
+## 0.2.0에서 바뀐 점
+- `children`을 넘기지 않으면 글자를 그리지 않습니다.
+- `ref`를 받습니다.
+- 초점 테두리는 키보드로 이동했을 때만 나옵니다.
+
 ## Usage Examples
 ```tsx
 import { Chip } from '@309-thingspire/dsg';

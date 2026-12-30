@@ -7,6 +7,18 @@ import { colors, spacing, typography } from '../../style-tokens';
 import { Actions } from './Actions';
 import type { ActionsDevice, ActionsType } from './Actions.types';
 
+// Content for the showcase; the component itself shows nothing it was not given.
+const SAMPLE = {
+  primaryLabel: 'Get started',
+  secondaryLabel: 'Try Blank free',
+  inputActionLabel: 'Get early access',
+  tabs: [
+    { id: 'monthly', label: 'Monthly' },
+    { id: 'annual', label: 'Annual', badge: 'Save 25%' },
+  ],
+  defaultActiveTabId: 'annual',
+};
+
 const TYPES: ActionsType[] = ['button', 'input', 'tabs'];
 const DEVICES: ActionsDevice[] = ['desktop', 'mobile'];
 
@@ -18,7 +30,7 @@ export default function ActionsPreviewPage() {
     <main
       style={{
         minHeight: '100vh',
-        backgroundColor: colors.primitive.palette.base.white,
+        backgroundColor: colors.semantic.theme.background.surface.default,
         padding: spacing.scale['24'],
         fontFamily: typography.scale.bodyM.medium.fontFamily,
       }}
@@ -44,7 +56,7 @@ export default function ActionsPreviewPage() {
           >
             Actions Preview
           </h1>
-          <p style={{ margin: 0, color: colors.primitive.palette.gray['9a'] }}>
+          <p style={{ margin: 0, color: colors.semantic.theme.text.base.secondary }}>
             Hero / 가입 영역에 사용되는 액션 단위. 3 type × 2 device = 6 variants.
           </p>
         </header>
@@ -74,17 +86,17 @@ export default function ActionsPreviewPage() {
 
         <section
           style={{
-            border: `1px solid ${colors.primitive.palette.gray['2']}`,
+            border: `1px solid ${colors.semantic.theme.background.surface.neutralSubtle}`,
             borderRadius: spacing.scale['12'],
             padding: spacing.scale['24'],
-            backgroundColor: colors.primitive.palette.base.white,
+            backgroundColor: colors.semantic.theme.background.surface.default,
             display: 'flex',
             justifyContent: 'flex-start',
           }}
         >
           {/* data-preview-fit: the docs site zooms the instance down when the panel is narrower. */}
           <figure data-preview-fit style={{ margin: spacing.scale['0'], minWidth: spacing.scale['0'] }}>
-            <Actions type={type} device={device} />
+            <Actions {...SAMPLE} type={type} device={device} />
           </figure>
         </section>
 
@@ -96,10 +108,10 @@ export default function ActionsPreviewPage() {
               // Columns drop to one when the widest variant (390px) no longer fits twice.
               gridTemplateColumns: `repeat(auto-fill, minmax(min(100%, ${spacing.scale['390']}px), 1fr))`,
               gap: spacing.scale['16'],
-              border: `1px solid ${colors.primitive.palette.gray['2']}`,
+              border: `1px solid ${colors.semantic.theme.background.surface.neutralSubtle}`,
               borderRadius: spacing.scale['12'],
               padding: spacing.scale['16'],
-              backgroundColor: colors.primitive.palette.base.white,
+              backgroundColor: colors.semantic.theme.background.surface.default,
             }}
           >
             {TYPES.flatMap((t) =>
@@ -108,11 +120,11 @@ export default function ActionsPreviewPage() {
                   key={`${t}-${d}`}
                   style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['6'] }}
                 >
-                  <span style={{ fontSize: 11, color: colors.primitive.palette.gray['9a'] }}>
+                  <span style={{ fontSize: 11, color: colors.semantic.theme.text.base.secondary }}>
                     type={t} / device={d}
                   </span>
                   <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
-                    <Actions type={t} device={d} />
+                    <Actions {...SAMPLE} type={t} device={d} />
                   </figure>
                 </div>
               )),

@@ -16,6 +16,35 @@ const DEFAULT_BOTTOM_LINKS: NavigationBarLinkItem[] = [
   { id: 'voice-cloning', label: 'Voice Cloning', badgeText: '08' },
 ];
 
+// Content for the showcase; the component itself shows nothing it was not given.
+const SAMPLE = {
+  searchShortcutLabel: '/',
+  ctaLabel: 'Try for free',
+  helpLabel: 'Help',
+  languageItems: [
+    { id: 'ko', label: '한국어' },
+    { id: 'en', label: 'English' },
+    { id: 'ja', label: '日本語' },
+    { id: 'zh', label: '中文' },
+  ],
+};
+
+function getSampleLinks(type: NavigationBarType): NavigationBarLinkItem[] {
+  if (type === '06') {
+    return [
+      { id: 'explore', label: 'Explore' },
+      { id: 'pro-access', label: 'Pro Access', accent: true },
+    ];
+  }
+
+  return [
+    { id: 'library', label: 'Library' },
+    { id: 'studio', label: 'Studio' },
+    { id: 'pronunciation-dictionary', label: 'Pronunciation Dictionary' },
+    type === '07' ? { id: 'voice-cloning', label: 'Voice Cloning', hasChevron: true } : { id: 'voice', label: 'Voice' },
+  ];
+}
+
 const CUSTOM_MAIN_LINKS: NavigationBarLinkItem[] = [
   { id: 'home', label: 'Home' },
   { id: 'docs', label: 'Docs' },
@@ -60,8 +89,8 @@ export default function NavigationBarPreviewPage() {
       style={{
         minHeight: spacing.scale['844'],
         padding: spacing.scale['24'],
-        backgroundColor: colors.primitive.palette.base.white,
-        color: colors.semantic.theme.text.base.staticDark,
+        backgroundColor: colors.semantic.theme.background.surface.default,
+        color: colors.semantic.theme.text.base.primary,
         fontFamily: typography.scale.bodyM.medium.fontFamily,
       }}
     >
@@ -91,7 +120,7 @@ export default function NavigationBarPreviewPage() {
           <p
             style={{
               margin: spacing.scale['0'],
-              color: colors.semantic.theme.text.base.staticDarkSecondary,
+              color: colors.semantic.theme.text.base.secondary,
               ...{
                 fontFamily: typography.scale.bodyS.regular.fontFamily,
                 fontSize: typography.scale.bodyS.regular.fontSize,
@@ -109,9 +138,9 @@ export default function NavigationBarPreviewPage() {
           style={{
             borderStyle: 'solid',
             borderWidth: border.width['1'],
-            borderColor: colors.primitive.palette.gray['3'],
+            borderColor: colors.semantic.theme.border.base.neutral,
             borderRadius: radius.scale.xl,
-            backgroundColor: colors.primitive.palette.gray['1'],
+            backgroundColor: colors.semantic.theme.background.surface.neutral,
             padding: spacing.scale['16'],
             display: 'grid',
             gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${spacing.scale['224']}px), 1fr))`,
@@ -127,11 +156,11 @@ export default function NavigationBarPreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: border.width['1'],
-                borderColor: colors.primitive.palette.gray['3'],
+                borderColor: colors.semantic.theme.border.base.neutral,
                 borderRadius: radius.scale.md,
                 paddingInline: spacing.scale['12'],
-                backgroundColor: colors.primitive.palette.base.white,
-                color: colors.semantic.theme.text.base.staticDark,
+                backgroundColor: colors.semantic.theme.background.surface.default,
+                color: colors.semantic.theme.text.base.primary,
               }}
             >
               {TYPES.map((item) => (
@@ -151,11 +180,11 @@ export default function NavigationBarPreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: border.width['1'],
-                borderColor: colors.primitive.palette.gray['3'],
+                borderColor: colors.semantic.theme.border.base.neutral,
                 borderRadius: radius.scale.md,
                 paddingInline: spacing.scale['12'],
-                backgroundColor: colors.primitive.palette.base.white,
-                color: colors.semantic.theme.text.base.staticDark,
+                backgroundColor: colors.semantic.theme.background.surface.default,
+                color: colors.semantic.theme.text.base.primary,
               }}
             >
               {INTERACTION_STATES.map((item) => (
@@ -175,11 +204,11 @@ export default function NavigationBarPreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: border.width['1'],
-                borderColor: colors.primitive.palette.gray['3'],
+                borderColor: colors.semantic.theme.border.base.neutral,
                 borderRadius: radius.scale.md,
                 paddingInline: spacing.scale['12'],
-                backgroundColor: colors.primitive.palette.base.white,
-                color: colors.semantic.theme.text.base.staticDark,
+                backgroundColor: colors.semantic.theme.background.surface.default,
+                color: colors.semantic.theme.text.base.primary,
               }}
             >
               {WIDTH_OPTIONS.map((item) => (
@@ -199,11 +228,11 @@ export default function NavigationBarPreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: border.width['1'],
-                borderColor: colors.primitive.palette.gray['3'],
+                borderColor: colors.semantic.theme.border.base.neutral,
                 borderRadius: radius.scale.md,
                 paddingInline: spacing.scale['12'],
-                backgroundColor: colors.primitive.palette.base.white,
-                color: colors.semantic.theme.text.base.staticDark,
+                backgroundColor: colors.semantic.theme.background.surface.default,
+                color: colors.semantic.theme.text.base.primary,
               }}
             >
               {resolvedBottomLinks.map((item) => (
@@ -219,14 +248,14 @@ export default function NavigationBarPreviewPage() {
               minHeight: spacing.scale['40'],
               borderStyle: 'solid',
               borderWidth: border.width['1'],
-              borderColor: colors.primitive.palette.gray['3'],
+              borderColor: colors.semantic.theme.border.base.neutral,
               borderRadius: radius.scale.md,
               paddingInline: spacing.scale['12'],
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: spacing.scale['8'],
-              backgroundColor: colors.primitive.palette.base.white,
+              backgroundColor: colors.semantic.theme.background.surface.default,
             }}
           >
             <span>Custom Links</span>
@@ -238,9 +267,9 @@ export default function NavigationBarPreviewPage() {
           style={{
             borderStyle: 'solid',
             borderWidth: border.width['1'],
-            borderColor: colors.primitive.palette.gray['3'],
+            borderColor: colors.semantic.theme.border.base.neutral,
             borderRadius: radius.scale.xl,
-            backgroundColor: colors.primitive.palette.gray['1'],
+            backgroundColor: colors.semantic.theme.background.surface.neutral,
             padding: spacing.scale['16'],
             display: 'grid',
             gap: spacing.scale['12'],
@@ -264,10 +293,11 @@ export default function NavigationBarPreviewPage() {
           {/* data-preview-fit: the docs site zooms the bar down to the panel width. */}
           <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
             <NavigationBar
+              {...SAMPLE}
               type={type}
               width={width}
               interactionState={interactionState}
-              links={resolvedMainLinks}
+              links={resolvedMainLinks ?? getSampleLinks(type)}
               bottomLinks={resolvedBottomLinks}
               activeBottomLinkId={activeBottomLinkId}
               onLinkClick={(id) => setLastAction(`Main: ${id}`)}
@@ -284,7 +314,7 @@ export default function NavigationBarPreviewPage() {
           <p
             style={{
               margin: spacing.scale['0'],
-              color: colors.semantic.theme.text.base.staticDarkSecondary,
+              color: colors.semantic.theme.text.base.secondary,
               ...{
                 fontFamily: typography.scale.captionL.regular.fontFamily,
                 fontSize: typography.scale.captionL.regular.fontSize,
@@ -302,9 +332,9 @@ export default function NavigationBarPreviewPage() {
           style={{
             borderStyle: 'solid',
             borderWidth: border.width['1'],
-            borderColor: colors.primitive.palette.gray['3'],
+            borderColor: colors.semantic.theme.border.base.neutral,
             borderRadius: radius.scale.xl,
-            backgroundColor: colors.primitive.palette.gray['1'],
+            backgroundColor: colors.semantic.theme.background.surface.neutral,
             padding: spacing.scale['16'],
             display: 'grid',
             gap: spacing.scale['12'],
@@ -329,7 +359,7 @@ export default function NavigationBarPreviewPage() {
             <div key={variant} style={{ display: 'grid', gap: spacing.scale['4'] }}>
               <span
                 style={{
-                  color: colors.semantic.theme.text.base.staticDarkSecondary,
+                  color: colors.semantic.theme.text.base.secondary,
                   ...{
                     fontFamily: typography.scale.captionL.medium.fontFamily,
                     fontSize: typography.scale.captionL.medium.fontSize,
@@ -343,10 +373,11 @@ export default function NavigationBarPreviewPage() {
               </span>
               <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
                 <NavigationBar
+                  {...SAMPLE}
                   type={variant}
                   width={spacing.scale['1024']}
                   interactionState={interactionState}
-                  links={resolvedMainLinks}
+                  links={resolvedMainLinks ?? getSampleLinks(variant)}
                   bottomLinks={resolvedBottomLinks}
                   activeBottomLinkId={activeBottomLinkId}
                   onLinkClick={(id) => setLastAction(`Main: ${id}`)}

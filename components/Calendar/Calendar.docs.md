@@ -4,7 +4,7 @@
 `Calendar`는 Figma `Calendar` 컴포넌트(`Type=Date | Date Range`)를 기준으로 날짜 선택과 기간 선택을 지원하는 컴포넌트입니다.
 
 Single Source of Truth:
-- `/Users/309agent/cursor/309-design-library/style-tokens.ts`
+- `style-tokens.ts`
 
 ## Token Usage
 아래 토큰만 사용합니다.
@@ -92,6 +92,11 @@ Single Source of Truth:
 - disabled 날짜는 실제 `disabled` 속성 적용
 - 키보드 포커스 시 `shadows.focusRing.light.css` 적용
 - Footer 입력은 `<label for>`로 연결된 네이티브 `<input>` (라벨이 없는 Time 칸은 `aria-label` "Start time" / "End time"), 잘못된 값은 `aria-invalid`
+
+## 0.2.0에서 바뀐 점
+- `locale`이 `ko`로 시작하면 버튼과 이름표가 한국어로, 날짜가 `YYYY-MM-DD`로 나옵니다. 요일 글자는 `locale`에서 가져옵니다.
+- `labels`로 고정 문구를 하나씩 바꿀 수 있습니다.
+- 날짜 버튼에 전체 날짜 이름이 붙고, 오늘은 `aria-current="date"`로 알립니다.
 
 ## Usage Examples
 ```tsx

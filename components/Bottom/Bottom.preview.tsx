@@ -3,6 +3,23 @@ import React, { useState } from 'react';
 import { colors, spacing, typography } from '../../style-tokens';
 
 import { Bottom } from './Bottom';
+import { IconBook2Line } from '../icons';
+
+// Content for the showcase; the component itself shows nothing it was not given.
+const SAMPLE = {
+  card: {
+    label: 'Label',
+    caption: 'A caption is the words printed underneath a picture or cartoon which explain what it is about.',
+    primaryButtonLabel: 'Button',
+    secondaryButtonLabel: 'Button',
+    showCloseButton: true,
+  },
+  cells: {
+    heading: 'Teamspaces',
+    items: Array.from({ length: 3 }, (_, index) => ({ id: `item-${index + 1}`, label: 'Label', leadIcon: <IconBook2Line aria-hidden width={20} height={20} /> })),
+  },
+  user: { name: 'James', handle: '@james', proBadge: true, showTailIcon1: true, showTailIcon2: true },
+};
 
 export default function BottomPreviewPage() {
   const [showCard, setShowCard] = useState(true);
@@ -13,7 +30,7 @@ export default function BottomPreviewPage() {
     <main
       style={{
         minHeight: '100vh',
-        backgroundColor: colors.primitive.palette.base.white,
+        backgroundColor: colors.semantic.theme.background.surface.default,
         padding: spacing.scale['24'],
         fontFamily: typography.scale.bodyM.medium.fontFamily,
       }}
@@ -38,7 +55,7 @@ export default function BottomPreviewPage() {
           >
             Bottom Preview
           </h1>
-          <p style={{ margin: 0, color: colors.primitive.palette.gray['9a'] }}>
+          <p style={{ margin: 0, color: colors.semantic.theme.text.base.secondary }}>
             사이드바 하단 영역 합성: InfoCard(lg) + Cells block + User.
           </p>
         </header>
@@ -51,17 +68,17 @@ export default function BottomPreviewPage() {
 
         <section
           style={{
-            border: `1px solid ${colors.primitive.palette.gray['2']}`,
+            border: `1px solid ${colors.semantic.theme.background.surface.neutralSubtle}`,
             borderRadius: spacing.scale['12'],
             padding: spacing.scale['24'],
-            backgroundColor: colors.primitive.palette.base.white,
+            backgroundColor: colors.semantic.theme.background.surface.default,
             display: 'flex',
             justifyContent: 'center',
           }}
         >
           {/* data-preview-fit: the docs site zooms the 280px instance down when the panel is narrower. */}
           <figure data-preview-fit style={{ margin: spacing.scale['0'], minWidth: spacing.scale['0'] }}>
-            <Bottom showCard={showCard} showCells={showCells} showUser={showUser} />
+            <Bottom {...SAMPLE} showCard={showCard} showCells={showCells} showUser={showUser} />
           </figure>
         </section>
       </section>

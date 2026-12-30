@@ -5,7 +5,7 @@
 구현 기준은 Figma MCP 노드 `953:18063`이며, `Type(fill/line/segmented)` + `Size(lg/md/sm)` variant를 그대로 반영합니다.
 
 Single Source of Truth:
-- `/Users/309agent/cursor/309-design-library/style-tokens.ts`
+- `style-tokens.ts`
 
 ## Token Usage
 아래 토큰만 사용합니다.
@@ -98,15 +98,24 @@ Single Source of Truth:
 - roving focus(tabIndex) + 방향키 내비게이션 지원
 - `disabled` 아이템은 클릭/키보드 선택 불가
 
+## 0.2.0에서 바뀐 점
+- `items`를 넘기지 않으면 탭을 그리지 않습니다.
+- 처음 선택되는 탭은 첫 번째 탭입니다(0.1.x는 두 번째).
+
 ## Usage Examples
 ```tsx
 import { TabMenu } from './TabMenu';
 
+const items = [
+  { id: 'open', label: 'Open' },
+  { id: 'done', label: 'Done' },
+];
+
 export function Example() {
   return (
     <>
-      <TabMenu type="fill" size="lg" />
-      <TabMenu type="line" size="md" defaultSelectedId="tab-03" />
+      <TabMenu type="fill" size="lg" items={items} />
+      <TabMenu type="line" size="md" items={items} defaultSelectedId="done" />
       <TabMenu
         type="segmented"
         size="sm"

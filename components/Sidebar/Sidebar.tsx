@@ -28,6 +28,7 @@ export function Sidebar({
       className={className}
       style={{
         width: SIDEBAR_WIDTH,
+        maxWidth: '100%',
         // Grow with the content instead of clipping it: the fill must always
         // reach the User row at the bottom.
         minHeight: height,

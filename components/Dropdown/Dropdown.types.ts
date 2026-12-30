@@ -49,6 +49,8 @@ export interface DropdownProps {
   defaultOpen?: boolean;
   disabled?: boolean;
   showScrollbar?: boolean;
+  /** Shown in the open menu while `items` is empty. */
+  emptyText?: string;
   items?: DropdownItem[];
   selectedIds?: string[];
   defaultSelectedIds?: string[];

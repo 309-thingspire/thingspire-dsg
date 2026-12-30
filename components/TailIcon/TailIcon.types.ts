@@ -13,6 +13,8 @@ export interface TailIconProps {
   icon?: ReactNode;
   disabled?: boolean;
   interactive?: boolean;
+  /** Name of the button. The icon has no text, so set it whenever `onClick` is set. */
+  ariaLabel?: string;
   className?: string;
   style?: CSSProperties;
   onClick?: MouseEventHandler<HTMLButtonElement>;

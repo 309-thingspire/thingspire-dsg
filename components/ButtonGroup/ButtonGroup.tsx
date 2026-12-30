@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 
 import { border, colors, radius, spacing, typography } from '../../style-tokens';
+import { isFocusVisible } from '../shared/focus-visible';
 
 import type {
   ButtonGroupItemAlign,
@@ -291,13 +292,13 @@ function ButtonGroupItemButton({
   };
 
   const leadingIcon =
-    item.leadingIcon ?? (type === 'default' && (item.showLeadingIcon ?? true) ? <ScanIcon size={config.iconSize} color={visual.iconColor} /> : null);
+    item.leadingIcon ?? (type === 'default' && item.showLeadingIcon ? <ScanIcon size={config.iconSize} color={visual.iconColor} /> : null);
   const trailingIcon =
-    item.trailingIcon ?? (type === 'default' && (item.showTrailingIcon ?? true) ? <ArrowRightIcon size={config.iconSize} color={visual.iconColor} /> : null);
+    item.trailingIcon ?? (type === 'default' && item.showTrailingIcon ? <ArrowRightIcon size={config.iconSize} color={visual.iconColor} /> : null);
   const centerIcon = item.icon ?? <ScanIcon size={config.iconSize} color={visual.iconColor} />;
-  const showBadge = type === 'default' && (item.showBadge ?? true);
-  const label = item.label ?? 'Button';
-  const badgeLabel = item.badgeLabel ?? '16';
+  const showBadge = type === 'default' && (item.showBadge ?? true) && item.badgeLabel !== undefined;
+  const { label } = item;
+  const { badgeLabel } = item;
 
   return (
     <button
@@ -312,7 +313,7 @@ function ButtonGroupItemButton({
       }}
       onMouseDown={() => setPressed(true)}
       onMouseUp={() => setPressed(false)}
-      onFocus={() => setFocused(true)}
+      onFocus={(event) => setFocused(isFocusVisible(event.target))}
       onBlur={() => {
         setFocused(false);
         setPressed(false);
@@ -463,7 +464,7 @@ function ButtonGroupItemButton({
 export function ButtonGroup({
   size = 'lg',
   shape = 'rounded',
-  items,
+  items = [],
   forceState,
   onItemClick,
   role = 'group',

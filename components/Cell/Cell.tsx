@@ -11,18 +11,13 @@ export function Cell({
   expandable = false,
   defaultExpanded = true,
   expanded,
-  label = 'Label',
+  label,
   active,
   leadIcon,
   badge = false,
   tailIcon1 = false,
   tailIcon2 = false,
-  childItems = [
-    { label: 'Label' },
-    { label: 'Label' },
-    { label: 'Label' },
-    { label: 'Label' },
-  ],
+  childItems = [],
   className,
   style,
   onMainClick,
@@ -51,6 +46,7 @@ export function Cell({
       className={className}
       style={{
         width: SIDEBAR_WIDTH,
+        maxWidth: '100%',
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'flex-start',
@@ -67,7 +63,8 @@ export function Cell({
         badge={badge}
         tailIcon1={tailIcon1}
         tailIcon2={tailIcon2}
-        onClick={handleMainClick}
+        ariaExpanded={expandable ? isExpanded : undefined}
+        onClick={expandable || onMainClick ? handleMainClick : undefined}
       />
 
       {expandable && isExpanded

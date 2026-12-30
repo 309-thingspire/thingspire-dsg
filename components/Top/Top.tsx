@@ -9,15 +9,15 @@ import type { TopProps } from './Top.types';
 const SIDEBAR_WIDTH = spacing.primitive['256'] + spacing.scale['24'];
 
 export function Top({
-  showUser = true,
-  showDivider = true,
-  showCaption = true,
-  showButtonStack = true,
-  showLabel = true,
   user,
   captionText,
   buttonLabels,
   labelText,
+  showUser = Boolean(user),
+  showDivider = true,
+  showCaption = Boolean(captionText),
+  showButtonStack = Boolean(buttonLabels),
+  showLabel = Boolean(labelText),
   className,
   style,
 }: TopProps) {
@@ -26,6 +26,7 @@ export function Top({
       className={className}
       style={{
         width: SIDEBAR_WIDTH,
+        maxWidth: '100%',
         boxSizing: 'border-box',
         display: 'flex',
         flexDirection: 'column',

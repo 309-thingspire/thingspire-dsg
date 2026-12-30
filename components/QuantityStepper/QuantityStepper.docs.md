@@ -4,7 +4,7 @@
 `QuantityStepper`는 Figma `Quantity Stepper` 컴포넌트(`Size=lg|md`, `Shape=Rounded|Pill`, `State=Default|Hover|Focused`)를 React + TypeScript로 구현한 수량 증감 컴포넌트입니다.
 
 Single Source of Truth:
-- `/Users/309agent/cursor/309-design-library/style-tokens.ts`
+- `style-tokens.ts`
 
 ## Token Usage
 아래 토큰만 사용합니다.
@@ -58,6 +58,10 @@ Single Source of Truth:
 - 루트에 `role="spinbutton"` + `aria-valuenow/min/max`를 제공합니다.
 - 증감 버튼은 각각 `aria-label`(`Decrease quantity`, `Increase quantity`)을 가집니다.
 - 비활성 상태는 `aria-disabled`와 버튼 `disabled`를 함께 적용합니다.
+
+## 0.2.0에서 바뀐 점
+- `defaultValue` 기본값이 `min`입니다(0.1.x는 `2`).
+- `ref`를 받습니다.
 
 ## Usage Examples
 ```tsx

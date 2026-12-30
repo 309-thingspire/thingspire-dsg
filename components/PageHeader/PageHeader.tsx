@@ -2,7 +2,7 @@ import React from 'react';
 
 import { colors, radius, spacing, typography } from '../../style-tokens';
 import { Button } from '../Button/Button';
-import { IconAddLine, IconArrowLeftLine } from '../icons';
+import { IconArrowLeftLine } from '../icons';
 
 import type { PageHeaderActionItem, PageHeaderProps } from './PageHeader.types';
 
@@ -40,34 +40,16 @@ const DEFAULT_ICON: React.CSSProperties = {
   display: 'block',
 };
 
-function defaultLeadIcon() {
-  return <IconAddLine aria-hidden style={DEFAULT_ICON} />;
-}
-
-const DEFAULT_TOP_ACTIONS: PageHeaderActionItem[] = [
-  { id: 'top-1', label: 'Button', variant: 'tertiary' },
-  { id: 'top-2', label: 'Button', variant: 'primary' },
-];
-
-const DEFAULT_BOTTOM_LEFT: PageHeaderActionItem[] = [
-  { id: 'bl-1', label: 'Button', variant: 'secondary' },
-  { id: 'bl-2', label: 'Button', variant: 'secondary' },
-];
-
-const DEFAULT_BOTTOM_RIGHT: PageHeaderActionItem[] = [
-  { id: 'br-1', label: 'Button', variant: 'ghost' },
-  { id: 'br-2', label: 'Button', variant: 'secondary' },
-];
+const NO_ACTIONS: PageHeaderActionItem[] = [];
 
 function ActionButton({ item, fallbackVariant }: { item: PageHeaderActionItem; fallbackVariant: PageHeaderActionItem['variant'] }) {
   const variant = item.variant ?? fallbackVariant ?? 'secondary';
-  const leadIcon = item.leadIcon ?? defaultLeadIcon();
   return (
     <Button
       variant={variant}
       size="sm"
       shape="rounded"
-      leftIcon={leadIcon}
+      leftIcon={item.leadIcon}
       rightIcon={item.rightIcon}
       disabled={item.disabled}
       onClick={item.onClick}
@@ -81,15 +63,15 @@ function ActionButton({ item, fallbackVariant }: { item: PageHeaderActionItem; f
 export function PageHeader({
   showTop = true,
   showBottom = true,
-  showBackButton = true,
   backIcon,
   onBackClick,
-  headline = 'Medium length headline',
-  description = 'Design better and spend less time without restricting creative freedom.',
+  showBackButton = Boolean(onBackClick),
+  headline,
+  description,
   showDescription = true,
-  topActions = DEFAULT_TOP_ACTIONS,
-  bottomLeftActions = DEFAULT_BOTTOM_LEFT,
-  bottomRightActions = DEFAULT_BOTTOM_RIGHT,
+  topActions = NO_ACTIONS,
+  bottomLeftActions = NO_ACTIONS,
+  bottomRightActions = NO_ACTIONS,
   width = spacing.scale['800'],
   className,
   style,
@@ -99,6 +81,7 @@ export function PageHeader({
       className={className}
       style={{
         width,
+        maxWidth: '100%',
         boxSizing: 'border-box',
         display: 'flex',
         flexDirection: 'column',
@@ -131,7 +114,6 @@ export function PageHeader({
                 border: 'none',
                 cursor: 'pointer',
                 appearance: 'none',
-                outline: 'none',
                 color: colors.semantic.theme.text.base.primary,
                 flexShrink: 0,
               }}
@@ -155,7 +137,7 @@ export function PageHeader({
               gap: spacing.scale['8'],
             }}
           >
-            <p style={headlineStyle}>{headline}</p>
+            {headline ? <p style={headlineStyle}>{headline}</p> : null}
             {showDescription && description ? (
               <p style={descriptionStyle}>{description}</p>
             ) : null}
@@ -180,7 +162,7 @@ export function PageHeader({
         </div>
       ) : null}
 
-      {showBottom ? (
+      {showBottom && bottomLeftActions.length + bottomRightActions.length > 0 ? (
         <div
           style={{
             width: '100%',

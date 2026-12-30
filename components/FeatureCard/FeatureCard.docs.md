@@ -4,7 +4,7 @@
 `FeatureCard`는 Figma `Feature Card` 컴포넌트(`Type=Elevated|Flat|Custom`, `Alignment=Image first|Content first`)를 React + TypeScript로 구현한 카드입니다.
 
 Single Source of Truth:
-- `/Users/309agent/cursor/309-design-library/style-tokens.ts`
+- `style-tokens.ts`
 
 ## Token Usage
 아래 토큰만 사용합니다.
@@ -72,6 +72,11 @@ Single Source of Truth:
 - 루트는 `<article>`로 렌더링됩니다.
 - 액션은 네이티브 `<button type="button">` 사용합니다.
 
+## 0.2.0에서 바뀐 점
+- 넘기지 않은 글자와 아이콘은 그리지 않습니다. 0.1.x에서는 Figma 견본 문구가 그대로 나왔습니다.
+- 배지 글자색은 `text.accent.greenInverted`입니다.
+- 다크 테마에서 설명 글이 보이지 않던 문제를 고쳤습니다.
+
 ## Usage Examples
 ```tsx
 import { FeatureCard } from './FeatureCard';
@@ -79,7 +84,7 @@ import { FeatureCard } from './FeatureCard';
 export function Example() {
   return (
     <>
-      <FeatureCard type="elevated" alignment="imageFirst" />
+      <FeatureCard type="elevated" alignment="imageFirst" headline="Track your progress" />
 
       <FeatureCard
         type="flat"

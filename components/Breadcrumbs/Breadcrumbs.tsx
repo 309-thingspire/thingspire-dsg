@@ -239,7 +239,7 @@ function BreadcrumbLabel({
 }
 
 export function Breadcrumbs({
-  items,
+  items = [],
   size = 'sm',
   divider = 'icon',
   forceState,
