@@ -4,6 +4,8 @@ export type SearchInputState = 'default' | 'filled' | 'disabled';
 
 export interface SearchInputProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange'> {
   id?: string;
+  /** Name of the inner `<input>`. With it, the value is submitted with the form. */
+  name?: string;
   className?: string;
   style?: CSSProperties;
   state?: SearchInputState;

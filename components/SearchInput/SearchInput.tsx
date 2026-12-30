@@ -72,6 +72,7 @@ function IconSlot({
 
 export function SearchInput({
   id,
+  name,
   className,
   style,
   state,
@@ -168,6 +169,7 @@ export function SearchInput({
             }}
           >
             <input
+              name={name}
               aria-label={inputAriaLabel}
               value={resolvedValue}
               placeholder={placeholder}
