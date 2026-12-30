@@ -1,6 +1,6 @@
 {
   "name": "@309-thingspire/ui",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Thingspire UI design library CLI — copy components, types, and tokens into your project.",
   "type": "module",
   "bin": {
