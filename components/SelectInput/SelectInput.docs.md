@@ -92,7 +92,11 @@ Single Source of Truth:
 ## Behavior
 - `state`를 전달하면 해당 시각 상태를 강제합니다.
 - `state` 미전달 시 hover/focus/value 기반으로 자동 상태를 계산합니다.
-- `focus` 상태에서는 Figma와 동일하게 dropdown panel이 열립니다.
+- `state="focus"`를 직접 전달하면 Figma focus variant처럼 dropdown panel이 열린 모습으로 그립니다. 실제 포커스만으로는 열리지 않습니다.
+- 열기: trigger 클릭, `Enter`, `Space`, `↑`, `↓`.
+- 닫기: trigger 다시 클릭, `Esc`, 바깥 누르기, `Tab`으로 나가기, 단일 선택에서 항목 선택.
+- 열린 동안 `↑` `↓` `Home` `End`로 항목을 옮기고 `Enter`나 `Space`로 고릅니다. 포커스는 trigger에 남습니다.
+- `open`을 전달하면 그 값을 따르고, 열고 닫는 요청은 `onOpenChange`로만 알립니다.
 - `type=default | avatar`: 단일 선택, 아이템 선택 시 패널 닫힘.
 - `type=multi-select`: 다중 선택 토글, 패널 유지.
 - `target=destructive`는 border/helper/filled text가 destructive 계열로 변경됩니다.
@@ -101,7 +105,10 @@ Single Source of Truth:
 - 메뉴는 가로로 스크롤되지 않습니다(`overflow-x: hidden`). 긴 label과 supportText는 한 줄로 이어지고 끝이 말줄임표(…)로 잘립니다. 트리거에 표시되는 선택값도 같습니다.
 
 ## Accessibility Notes
-- Trigger: `button` + `aria-haspopup="listbox"` + `aria-expanded` + `aria-controls`
+- Trigger: `button` + `role="combobox"` + `aria-haspopup="listbox"` + `aria-expanded` + `aria-controls`. 옮긴 항목은 `aria-activedescendant`로 알립니다.
+- 이름은 보이는 `label`입니다. `triggerAriaLabel`을 전달하면 그 값이 우선합니다. `showLabel={false}`면 `label` 값을 이름으로 씁니다.
+- helper 텍스트는 `aria-describedby`로 연결되고, `target=destructive`면 `aria-invalid`가 붙습니다.
+- `ref`는 trigger `<button>`을 가리킵니다.
 - Dropdown: `role="listbox"`, multi-select 시 `aria-multiselectable`
 - Option row: `role="option"` + `aria-selected`
 - `disabled` 상태에서 trigger/option 상호작용을 차단합니다.

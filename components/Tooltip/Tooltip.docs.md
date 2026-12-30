@@ -88,13 +88,18 @@ Single Source of Truth:
   - 배치/사이즈 조합만 시각 variant로 존재
 - Tooltip Trigger
   - `active` controlled / `defaultActive` uncontrolled 지원
-  - 클릭 시 active 토글 + `onActiveChange` 호출
+  - 마우스를 올리거나 키보드로 포커스하면 툴팁 표시, 벗어나면 숨김. 이때 `onActiveChange`는 호출하지 않음
+  - 클릭 시 active 토글 + `onActiveChange` 호출. active인 동안 툴팁 유지
+  - `Esc`로 닫힘
+  - `active`를 전달하면 그 값만 따름(hover/focus로 표시하지 않음)
 - Transition
   - Figma 노드에서 별도 모션 토큰 정의가 없어 transition 미적용
 
 ## Accessibility Notes
 - Tooltip: `role="tooltip"`
-- Trigger: `button` + `aria-pressed`, 활성 시 `aria-describedby`로 tooltip 연결
+- Trigger: `button` + `aria-pressed`. 이름은 툴팁 문구(`lg`는 `headline`)이며 `aria-label`로 바꿀 수 있음
+- `aria-label`을 줬거나 `lg`면 표시 중에 `aria-describedby`로 tooltip 연결
+- `ref`는 트리거 `<button>`을 가리킴
 - `disabled` 상태에서 토글 차단
 
 ## Usage Examples

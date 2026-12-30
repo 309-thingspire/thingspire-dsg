@@ -87,6 +87,10 @@ Single Source of Truth:
 
 ## Behavior
 - 트리거 버튼 클릭으로 열림/닫힘 전환
+- 트리거에서 `Enter`, `Space`, `↑`, `↓`로 열면 메뉴 항목으로 포커스가 이동
+- `Esc`, 바깥 누르기, `Tab`으로 나가기로 닫힘. 메뉴 안에서 `Esc`를 누르면 포커스가 트리거로 돌아감
+- `open`을 전달하면 그 값을 따르고, 열고 닫는 요청은 `onOpenChange`로만 알림
+- `variant=base | extended`는 항목을 눌러도 닫히지 않음. 닫으려면 `onItemClick`에서 `open`을 바꿈
 - `variant=select`:
   - `single`: 하나만 선택되고 선택 시 메뉴 닫힘
   - `multiple`: 선택 토글(체크박스 표시)
@@ -98,7 +102,8 @@ Single Source of Truth:
 - Select 모드 메뉴: `role="listbox"` + `aria-multiselectable`
 - Select 모드 아이템: `role="option"` + `aria-selected`
 - Base/Extended 모드 아이템: `role="menuitem"`
-- Enter/Space 키로 아이템 선택 가능
+- `↑` `↓` `Home` `End`로 아이템 이동(disabled 아이템은 건너뜀), Enter/Space 키로 아이템 선택
+- `ref`는 트리거 `<button>`을 가리킴
 
 ## Usage Examples
 ```tsx

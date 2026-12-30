@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { forwardRef, useState } from 'react';
 
 import { border, colors, radius, shadows, spacing } from '../../style-tokens';
 
@@ -117,7 +117,7 @@ function resolveIcon(type: CheckboxType, checked: boolean): 'check' | 'minus' | 
   return checked ? 'check' : null;
 }
 
-export function Checkbox({
+export const Checkbox = /* @__PURE__ */ forwardRef<HTMLButtonElement, CheckboxProps>(function Checkbox({
   id,
   name,
   value,
@@ -131,7 +131,7 @@ export function Checkbox({
   onCheckedChange,
   onClick,
   ariaLabel,
-}: CheckboxProps) {
+}, ref) {
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
 
@@ -197,58 +197,66 @@ export function Checkbox({
     onClick?.();
   };
 
-  return (
-    <button
-      id={id}
-      name={name}
-      value={value}
-      type="button"
-      role="checkbox"
-      aria-checked={type === 'indeterminate' ? 'mixed' : controlledChecked}
-      aria-label={ariaLabel}
-      disabled={isDisabled}
-      onClick={handleToggle}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      onFocus={() => setFocused(true)}
-      onBlur={() => setFocused(false)}
-      className={className}
-      style={{
-        width: config.boxSize,
-        height: config.boxSize,
-        display: 'grid',
-        placeItems: 'center',
-        padding: spacing.scale['0'],
-        margin: spacing.scale['0'],
-        borderStyle: 'solid',
-        borderWidth: icon || isDisabled ? border.width['0'] : border.width['1'],
-        borderColor,
-        borderRadius: radius.scale.xs,
-        backgroundColor,
-        boxShadow,
-        cursor: isDisabled ? 'not-allowed' : 'pointer',
-        boxSizing: 'border-box',
-        ...style,
-      }}
-    >
-      {icon ? (
-        <span
-          aria-hidden="true"
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            width: spacing.scale['8'],
-            height: icon === 'check' ? config.iconCheckHeight : config.iconMinusHeight,
-            // Ink mark on the lime checked fill; white on the gray disabled fill.
-            color: isDisabled ? textBase.staticWhite : colors.semantic.theme.text.button.primary,
-            overflow: 'visible',
-          }}
-        >
-          {icon === 'check' ? <CheckGlyph /> : <MinusGlyph />}
-        </span>
-      ) : null}
+  // A `<button>` never sends a value with its form, so a checked box with a `name` adds a hidden field.
+  // Like the native checkbox, nothing is sent while it is unchecked or disabled.
+  const sendsValue = Boolean(name) && controlledChecked && !isDisabled;
 
-    </button>
+  return (
+    <>
+      <button
+        ref={ref}
+        id={id}
+        name={name}
+        value={value}
+        type="button"
+        role="checkbox"
+        aria-checked={type === 'indeterminate' ? 'mixed' : controlledChecked}
+        aria-label={ariaLabel}
+        disabled={isDisabled}
+        onClick={handleToggle}
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
+        className={className}
+        style={{
+          width: config.boxSize,
+          height: config.boxSize,
+          display: 'grid',
+          placeItems: 'center',
+          padding: spacing.scale['0'],
+          margin: spacing.scale['0'],
+          borderStyle: 'solid',
+          borderWidth: icon || isDisabled ? border.width['0'] : border.width['1'],
+          borderColor,
+          borderRadius: radius.scale.xs,
+          backgroundColor,
+          boxShadow,
+          cursor: isDisabled ? 'not-allowed' : 'pointer',
+          boxSizing: 'border-box',
+          ...style,
+        }}
+      >
+        {icon ? (
+          <span
+            aria-hidden="true"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              width: spacing.scale['8'],
+              height: icon === 'check' ? config.iconCheckHeight : config.iconMinusHeight,
+              // Ink mark on the lime checked fill; white on the gray disabled fill.
+              color: isDisabled ? textBase.staticWhite : colors.semantic.theme.text.button.primary,
+              overflow: 'visible',
+            }}
+          >
+            {icon === 'check' ? <CheckGlyph /> : <MinusGlyph />}
+          </span>
+        ) : null}
+      </button>
+
+      {sendsValue ? <input type="hidden" name={name} value={value ?? 'on'} /> : null}
+    </>
   );
-}
+});

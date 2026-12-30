@@ -1,4 +1,4 @@
-import React, { useId, useMemo, useState } from 'react';
+import React, { forwardRef, useEffect, useId, useImperativeHandle, useRef, useState } from 'react';
 
 import { border, colors, radius, shadows, spacing, typography } from '../../style-tokens';
 
@@ -54,6 +54,8 @@ const TOOLTIP_MAX_WIDTH = spacing.scale['320'];
 const LG_TEXT_MAX_WIDTH = spacing.scale['192'] + spacing.scale['8'];
 const TRIGGER_SIZE = spacing.scale['24'];
 const TRIGGER_ICON_SIZE = spacing.scale['14'];
+// Time to move the pointer across the gap between the trigger and its tooltip.
+const TRIGGER_CLOSE_DELAY = 120;
 const TRIGGER_TOOLTIP_OFFSET = spacing.scale['24'] + spacing.scale['6'];
 
 // Tooltip surface + text follow the theme together (surface.default and
@@ -348,7 +350,16 @@ export function Tooltip({
   );
 }
 
-export function TooltipTrigger({
+function isFocusVisible(node: HTMLElement): boolean {
+  try {
+    return node.matches(':focus-visible');
+  } catch {
+    // Older jsdom does not know the selector.
+    return true;
+  }
+}
+
+export const TooltipTrigger = /* @__PURE__ */ forwardRef<HTMLButtonElement, TooltipTriggerProps>(function TooltipTrigger({
   active,
   defaultActive = false,
   disabled = false,
@@ -357,16 +368,37 @@ export function TooltipTrigger({
   tooltipProps,
   tooltipStyle,
   onClick,
+  onMouseEnter,
+  onMouseLeave,
+  onFocus,
+  onBlur,
   className,
   style,
   ...rest
-}: TooltipTriggerProps) {
+}, ref) {
   const isControlled = active !== undefined;
   const [internalActive, setInternalActive] = useState(defaultActive);
   const resolvedActive = isControlled ? Boolean(active) : internalActive;
 
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
+  useImperativeHandle(ref, () => triggerRef.current as HTMLButtonElement, []);
+  useEffect(() => () => clearTimeout(closeTimerRef.current), []);
+
   const tooltipId = useId();
-  const visibleTooltip = showTooltipOnActive && resolvedActive;
+  // Hover and keyboard focus show the tooltip; a click keeps it open. When `active` is passed,
+  // the parent alone decides.
+  const hinted = !isControlled && !disabled && (hovered || focused);
+  const visibleTooltip = showTooltipOnActive && (resolvedActive || hinted);
+
+  const hideHint = () => {
+    clearTimeout(closeTimerRef.current);
+    setHovered(false);
+    setFocused(false);
+  };
 
   const resolvedTooltipProps: TooltipProps = {
     size: 'sm',
@@ -387,21 +419,82 @@ export function TooltipTrigger({
       setInternalActive(next);
     }
 
+    // The second click closes the tooltip even though the pointer is still on the trigger.
+    if (!next) {
+      hideHint();
+    }
+
     onActiveChange?.(next);
     onClick?.(event);
   };
+
+  // Esc closes the tooltip wherever the focus is. Subscribes again on every render while the
+  // tooltip is open, so it always sees the current state.
+  useEffect(() => {
+    if (!visibleTooltip || isControlled) {
+      return undefined;
+    }
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') {
+        return;
+      }
+
+      // `preventDefault` tells an enclosing Modal that this Esc is already used.
+      if (triggerRef.current === document.activeElement) {
+        event.preventDefault();
+      }
+
+      hideHint();
+
+      if (internalActive) {
+        setInternalActive(false);
+        onActiveChange?.(false);
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown, true);
+    return () => document.removeEventListener('keydown', handleKeyDown, true);
+  });
+
+  // The icon has no text, so the tooltip content names the button unless the caller names it.
+  // A one-line tooltip that is already the name is not read again as the description.
+  const hasOwnName = rest['aria-label'] !== undefined || rest['aria-labelledby'] !== undefined;
+  const isLarge = resolvedTooltipProps.size === 'lg';
+  const fallbackName = isLarge ? resolvedTooltipProps.headline ?? 'Tooltip headline' : resolvedTooltipProps.text;
 
   const iconBackgroundColor = resolvedActive ? iconBase.staticDark : iconBase.staticDarkQuaternary;
 
   return (
     <button
+      aria-label={hasOwnName ? undefined : fallbackName}
       {...rest}
+      ref={triggerRef}
       type="button"
       aria-pressed={resolvedActive}
       aria-disabled={disabled || undefined}
-      aria-describedby={visibleTooltip ? tooltipId : undefined}
+      aria-describedby={visibleTooltip && (hasOwnName || isLarge) ? tooltipId : undefined}
       disabled={disabled}
       onClick={handleToggle}
+      onMouseEnter={(event) => {
+        clearTimeout(closeTimerRef.current);
+        setHovered(true);
+        onMouseEnter?.(event);
+      }}
+      onMouseLeave={(event) => {
+        clearTimeout(closeTimerRef.current);
+        closeTimerRef.current = setTimeout(() => setHovered(false), TRIGGER_CLOSE_DELAY);
+        onMouseLeave?.(event);
+      }}
+      onFocus={(event) => {
+        // Pointer focus is left out: the click itself opens and closes the tooltip.
+        setFocused(isFocusVisible(event.currentTarget));
+        onFocus?.(event);
+      }}
+      onBlur={(event) => {
+        setFocused(false);
+        onBlur?.(event);
+      }}
       className={className}
       style={{
         width: TRIGGER_SIZE,
@@ -454,6 +547,6 @@ export function TooltipTrigger({
       ) : null}
     </button>
   );
-}
+});
 
 export default Tooltip;

@@ -43,11 +43,13 @@ Single Source of Truth:
 - `type=indeterminate`에서는 mixed 상태(`aria-checked="mixed"`) 유지
 - `state` prop이 주어지면 강제 상태, 없으면 hover/focus 상호작용으로 상태 반영
 - `disabled` 또는 `state=disabled`면 상호작용 비활성화
+- `name`을 주면 체크된 동안 숨은 필드가 `value`(기본 `on`)를 폼과 함께 전송. 체크 해제, `indeterminate`, `disabled`면 전송하지 않음
 
 ## Accessibility Notes
 - 네이티브 `<button>` + `role="checkbox"` 사용
 - `aria-checked`를 `true | false | mixed`로 제공
 - `disabled` 속성 사용으로 키보드/포인터 상호작용 차단
+- `ref`는 `<button>`을 가리킴
 
 ## Usage Examples
 ```tsx
