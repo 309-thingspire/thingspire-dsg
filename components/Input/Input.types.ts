@@ -8,7 +8,27 @@ export type InputTarget = 'default' | 'destructive';
 
 export type InputVisualState = 'default' | 'hover' | 'focus' | 'filled' | 'disabled';
 
-export interface InputProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange'> {
+/** Form attributes that belong to the inner `<input>`, not to the wrapper. */
+type NativeInputProps = Pick<
+  InputHTMLAttributes<HTMLInputElement>,
+  | 'name'
+  | 'form'
+  | 'autoComplete'
+  | 'autoFocus'
+  | 'inputMode'
+  | 'required'
+  | 'readOnly'
+  | 'minLength'
+  | 'maxLength'
+  | 'pattern'
+  | 'min'
+  | 'max'
+  | 'step'
+>;
+
+export interface InputProps
+  extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange' | keyof NativeInputProps>,
+    NativeInputProps {
   id?: string;
   className?: string;
   style?: CSSProperties;
@@ -38,6 +58,7 @@ export interface InputProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChan
   showTailDropdown?: boolean;
   leadIcon?: ReactNode;
   tailIcon?: ReactNode;
+  /** Replaces the visible `label` as the name read by screen readers. */
   inputAriaLabel?: string;
   /** Native `type` of the inner `<input>` (e.g. `password`, `email`). `type` is the Figma variant axis. */
   htmlType?: InputHTMLAttributes<HTMLInputElement>['type'];

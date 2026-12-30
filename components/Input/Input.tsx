@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { forwardRef, useId, useState } from 'react';
 
 import { border, colors, radius, shadows, spacing, typography } from '../../style-tokens';
 import { IconArrowDownSLine, IconEarthLine, IconInformationLine } from '../icons';
@@ -192,7 +192,7 @@ function IconSlot({
   );
 }
 
-export function Input({
+export const Input = /* @__PURE__ */ forwardRef<HTMLInputElement, InputProps>(function Input({
   id,
   className,
   style,
@@ -201,7 +201,7 @@ export function Input({
   target = 'default',
   state,
   disabled = false,
-  label = 'Label',
+  label: labelProp,
   optionalLabel = '(optional)',
   helperText = 'Helper text',
   placeholder = 'Placeholder',
@@ -222,14 +222,40 @@ export function Input({
   showTailDropdown = true,
   leadIcon,
   tailIcon,
-  inputAriaLabel = 'Input field',
+  inputAriaLabel,
   htmlType,
+  name,
+  form,
+  autoComplete,
+  autoFocus,
+  inputMode,
+  required,
+  readOnly,
+  minLength,
+  maxLength,
+  pattern,
+  min,
+  max,
+  step,
+  'aria-label': ariaLabel = inputAriaLabel,
+  'aria-labelledby': ariaLabelledBy,
+  'aria-describedby': ariaDescribedBy,
+  'aria-invalid': ariaInvalid = target === 'destructive' ? true : undefined,
   onValueChange,
   onButtonClick,
   onMouseEnter,
   onMouseLeave,
   ...rest
-}: InputProps) {
+}, ref) {
+  const label = labelProp ?? 'Label';
+
+  const fieldId = useId();
+  const inputId = `${fieldId}-input`;
+  const helperId = `${fieldId}-helper`;
+  // The visible label names the field. Without one, `label` or a generic name is announced.
+  const hasVisibleLabel = showLabel && Boolean(label);
+  const describedBy = [ariaDescribedBy, showHelper && helperText ? helperId : undefined].filter(Boolean).join(' ');
+
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [uncontrolledValue, setUncontrolledValue] = useState(defaultValue);
@@ -328,11 +354,13 @@ export function Input({
             padding: spacing.scale['0'],
           }}
         >
-          <div
+          <label
+            htmlFor={inputId}
             style={{
               display: 'flex',
               alignItems: 'flex-start',
               gap: spacing.scale['4'],
+              margin: spacing.scale['0'],
               paddingInline: spacing.scale['0'],
               paddingBlock: spacing.scale['2'],
               whiteSpace: 'nowrap',
@@ -354,7 +382,7 @@ export function Input({
             >
               {optionalLabel}
             </span>
-          </div>
+          </label>
         </div>
       ) : null}
 
@@ -486,8 +514,26 @@ export function Input({
                 }}
               >
                 <input
+                  ref={ref}
+                  id={inputId}
                   type={htmlType}
-                  aria-label={inputAriaLabel}
+                  name={name}
+                  form={form}
+                  autoComplete={autoComplete}
+                  autoFocus={autoFocus}
+                  inputMode={inputMode}
+                  required={required}
+                  readOnly={readOnly}
+                  minLength={minLength}
+                  maxLength={maxLength}
+                  pattern={pattern}
+                  min={min}
+                  max={max}
+                  step={step}
+                  aria-label={ariaLabel ?? (hasVisibleLabel || ariaLabelledBy ? undefined : labelProp || 'Input field')}
+                  aria-labelledby={ariaLabelledBy}
+                  aria-describedby={describedBy || undefined}
+                  aria-invalid={ariaInvalid}
                   value={hasFilledValue ? (resolvedValue || 'Filled text') : resolvedValue}
                   placeholder={placeholder}
                   disabled={componentDisabled}
@@ -629,6 +675,7 @@ export function Input({
         >
           <IconSlot size={spacing.scale['16']} disabled={componentDisabled}><IconInformationLine /></IconSlot>
           <span
+            id={helperId}
             style={{
               color: helperColor,
               ...fieldTypography,
@@ -641,4 +688,4 @@ export function Input({
       ) : null}
     </div>
   );
-}
+});

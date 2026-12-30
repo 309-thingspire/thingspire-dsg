@@ -66,12 +66,15 @@ Single Source of Truth:
 - `type=external`은 좌측 외부 프리픽스 영역(`externalLabel`)을 포함합니다.
 - 너비는 부모를 채웁니다(`width: 100%`, 최소 `spacing.scale.144`). 폭은 감싸는 요소(폼 컬럼, 그리드 셀)에서 정합니다.
 - `htmlType`은 내부 `<input>`의 네이티브 `type`입니다 (`password`, `email` 등). `type`은 Figma variant 축이라 이름이 다릅니다 (Button의 `htmlType`과 같은 규칙). 미지정 시 기존처럼 text.
+- `name`, `form`, `autoComplete`, `autoFocus`, `inputMode`, `required`, `readOnly`, `minLength`, `maxLength`, `pattern`, `min`, `max`, `step`은 내부 `<input>`에 전달됩니다. `name`을 주면 폼을 제출할 때 값이 함께 전송됩니다. `id`, `className`, `style`과 나머지 속성은 바깥 요소에 붙습니다.
 
 ## Accessibility Notes
 - 실제 `<input>` 요소를 사용합니다.
 - `disabled` 상태에서 입력/버튼 상호작용을 차단합니다.
 - 포커스 시 Figma focus ring(`light`, `lightDestructive`)을 적용합니다.
-- `inputAriaLabel`로 입력 필드 보조 텍스트를 지정할 수 있습니다.
+- 보이는 `label`은 `<label>`로 입력칸과 연결되어 이름이 됩니다. `inputAriaLabel`을 전달하면 그 값이 우선합니다. `showLabel={false}`면 `label` 값을 이름으로 씁니다.
+- helper 텍스트는 `aria-describedby`로 연결되고, `target=destructive`면 `aria-invalid`가 붙습니다.
+- `ref`는 내부 `<input>`을 가리킵니다.
 
 ## Token Verification
 - 컬러, 타이포그래피, 간격, radius, border, shadow는 `style-tokens.ts` 참조값만 사용합니다.
