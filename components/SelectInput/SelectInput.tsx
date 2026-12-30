@@ -1,4 +1,4 @@
-import React, { useCallback, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import React, { forwardRef, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
 import { border, colors, radius, shadows, spacing, typography } from '../../style-tokens';
 
@@ -411,7 +411,7 @@ function ShortcutBadge({ label, disabled }: { label: string; disabled: boolean }
   );
 }
 
-export function SelectInput({
+export const SelectInput = /* @__PURE__ */ forwardRef<HTMLButtonElement, SelectInputProps>(function SelectInput({
   id,
   className,
   style,
@@ -422,7 +422,7 @@ export function SelectInput({
   disabled = false,
   open,
   defaultOpen = false,
-  label = 'Label',
+  label: labelProp,
   optionalLabel = '(optional)',
   helperText = 'Helper text',
   placeholder = 'Select...',
@@ -442,21 +442,29 @@ export function SelectInput({
   onSelectedIdChange,
   onSelectedIdsChange,
   onOpenChange,
-  triggerAriaLabel = 'Select input',
+  triggerAriaLabel,
   onMouseEnter,
   onMouseLeave,
   ...rest
-}: SelectInputProps) {
+}, ref) {
+  const label = labelProp ?? 'Label';
+
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen);
   const [uncontrolledSelectedId, setUncontrolledSelectedId] = useState<string | undefined>(defaultSelectedId);
   const [uncontrolledSelectedIds, setUncontrolledSelectedIds] = useState<string[]>(defaultSelectedIds);
-  const [hoveredOptionId, setHoveredOptionId] = useState<string | null>(null);
+  // The highlighted option: the one under the pointer, or the one the arrow keys moved to.
+  const [activeOptionId, setActiveOptionId] = useState<string | null>(null);
 
   const menuId = useId();
+  const labelId = `${menuId}-label`;
+  const helperId = `${menuId}-helper`;
   const rootRef = useRef<HTMLDivElement>(null);
   const menuScrollRef = useRef<HTMLDivElement>(null);
+  const activeOptionRef = useRef<HTMLButtonElement>(null);
+  // Only arrow-key moves scroll the menu; scrolling to a hovered row would move it under the pointer.
+  const scrollToActiveRef = useRef(false);
   const [menuScroll, setMenuScroll] = useState({ top: 0, client: 0, scroll: 0 });
 
   // The menu hides the native scrollbar and draws its own thumb, so track
@@ -495,8 +503,9 @@ export function SelectInput({
   const resolvedState = resolveVisualState(state, disabled, hovered, focused, hasValue);
   const componentDisabled = resolvedState === 'disabled';
 
-  const forcedFocusState = resolvedState === 'focus';
-  const isOpen = componentDisabled ? false : forcedFocusState ? true : open ?? uncontrolledOpen;
+  // `state="focus"` draws the Figma focus variant, which shows the menu. Real keyboard or pointer
+  // focus only draws the focus ring: the menu opens on click or on a key.
+  const isOpen = componentDisabled ? false : state === 'focus' ? true : open ?? uncontrolledOpen;
 
   const interactive = state === undefined;
 
@@ -529,6 +538,12 @@ export function SelectInput({
   const captionMMediumTypography = toTypographyStyle(typography.scale.captionM.medium);
 
   const setOpenState = (nextOpen: boolean) => {
+    if (nextOpen === isOpen) {
+      return;
+    }
+
+    setActiveOptionId(null);
+
     if (open === undefined) {
       setUncontrolledOpen(nextOpen);
     }
@@ -552,12 +567,78 @@ export function SelectInput({
     onSelectedIdsChange?.(nextSelectedIds);
   };
 
-  const handleTriggerClick = () => {
+  const handleTriggerClick = (event: React.MouseEvent<HTMLButtonElement>) => {
     if (componentDisabled || !interactive) {
       return;
     }
 
+    // Safari does not focus a button on click, and the keys below need the focus here.
+    event.currentTarget.focus({ preventScroll: true });
     setOpenState(!isOpen);
+  };
+
+  const moveActiveOption = (index: number) => {
+    const lastIndex = normalizedItems.length - 1;
+    scrollToActiveRef.current = true;
+    setActiveOptionId(normalizedItems[Math.min(Math.max(index, 0), lastIndex)].id);
+  };
+
+  // The trigger keeps the focus; the highlighted option is announced through `aria-activedescendant`.
+  const handleTriggerKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>) => {
+    if (componentDisabled || !interactive || event.ctrlKey || event.metaKey) {
+      return;
+    }
+
+    const lastIndex = normalizedItems.length - 1;
+    const selectedIndex = normalizedItems.findIndex((item) =>
+      type === 'multi-select' ? selectedIds.includes(item.id) : item.id === selectedId,
+    );
+
+    if (!isOpen) {
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp' || event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        setOpenState(true);
+        moveActiveOption(selectedIndex !== -1 ? selectedIndex : event.key === 'ArrowUp' ? lastIndex : 0);
+      }
+
+      return;
+    }
+
+    const activeIndex = normalizedItems.findIndex((item) => item.id === activeOptionId);
+
+    switch (event.key) {
+      case 'ArrowDown':
+        event.preventDefault();
+        moveActiveOption(activeIndex !== -1 ? activeIndex + 1 : selectedIndex !== -1 ? selectedIndex : 0);
+        break;
+      case 'ArrowUp':
+        event.preventDefault();
+        moveActiveOption(activeIndex !== -1 ? activeIndex - 1 : selectedIndex !== -1 ? selectedIndex : lastIndex);
+        break;
+      case 'Home':
+        event.preventDefault();
+        moveActiveOption(0);
+        break;
+      case 'End':
+        event.preventDefault();
+        moveActiveOption(lastIndex);
+        break;
+      case 'Enter':
+      case ' ':
+        event.preventDefault();
+        if (activeIndex !== -1) {
+          handleOptionClick(normalizedItems[activeIndex]);
+        } else {
+          setOpenState(false);
+        }
+        break;
+      case 'Escape':
+        // `preventDefault` tells an enclosing Modal that this Esc is already used.
+        event.preventDefault();
+        setOpenState(false);
+        break;
+      default:
+    }
   };
 
   const handleOptionClick = (item: SelectInputItem) => {
@@ -592,6 +673,30 @@ export function SelectInput({
     setFocused(false);
     setOpenState(false);
   };
+
+  // A press outside closes the menu even when the trigger never had the focus (Safari).
+  // Subscribes again on every render while open, so it always calls the current `setOpenState`.
+  useEffect(() => {
+    if (!isOpen || !interactive) {
+      return undefined;
+    }
+
+    const handlePointerDown = (event: PointerEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) {
+        setOpenState(false);
+      }
+    };
+
+    document.addEventListener('pointerdown', handlePointerDown);
+    return () => document.removeEventListener('pointerdown', handlePointerDown);
+  });
+
+  useLayoutEffect(() => {
+    if (isOpen && scrollToActiveRef.current) {
+      scrollToActiveRef.current = false;
+      activeOptionRef.current?.scrollIntoView({ block: 'nearest' });
+    }
+  }, [isOpen, activeOptionId]);
 
   useLayoutEffect(() => {
     if (isOpen) {
@@ -758,6 +863,11 @@ export function SelectInput({
     );
   };
 
+  // The visible label names the field. Without one, `label` or a generic name is announced.
+  const labelledBy = triggerAriaLabel === undefined && showLabel && label ? labelId : undefined;
+  const accessibleName = triggerAriaLabel ?? (labelledBy ? undefined : labelProp || 'Select input');
+  const activeOptionIndex = normalizedItems.findIndex((item) => item.id === activeOptionId);
+
   const triggerIconColor = componentDisabled ? textBase.quaternary : hasValue ? fieldContentColor : placeholderColor;
 
   return (
@@ -803,6 +913,7 @@ export function SelectInput({
           }}
         >
           <div
+            id={labelId}
             style={{
               display: 'flex',
               alignItems: 'flex-start',
@@ -831,7 +942,11 @@ export function SelectInput({
           <div
             id={menuId}
             role="listbox"
+            aria-label={accessibleName}
+            aria-labelledby={labelledBy}
             aria-multiselectable={type === 'multi-select' ? true : undefined}
+            // Keeps the focus on the trigger while the menu is pressed or scrolled.
+            onMouseDown={(event) => event.preventDefault()}
             style={{
               position: 'absolute',
               top: sizeStyle.dropdownTop,
@@ -866,9 +981,9 @@ export function SelectInput({
                 scrollbarWidth: 'none',
               }}
             >
-            {normalizedItems.map((item) => {
+            {normalizedItems.map((item, index) => {
               const selected = type === 'multi-select' ? selectedIds.includes(item.id) : item.id === selectedId;
-              const activeBackground = selected || hoveredOptionId === item.id ? colors.semantic.theme.background.button.tertiary : palette.base.transparent;
+              const activeBackground = selected || activeOptionId === item.id ? colors.semantic.theme.background.button.tertiary : palette.base.transparent;
 
               return (
                 <div
@@ -885,12 +1000,14 @@ export function SelectInput({
                   }}
                 >
                   <button
+                    ref={activeOptionId === item.id ? activeOptionRef : undefined}
+                    id={`${menuId}-option-${index}`}
                     type="button"
                     role="option"
+                    tabIndex={-1}
                     aria-selected={selected}
-                    onMouseDown={(event) => event.preventDefault()}
-                    onMouseEnter={() => setHoveredOptionId(item.id)}
-                    onMouseLeave={() => setHoveredOptionId(null)}
+                    onMouseEnter={() => setActiveOptionId(item.id)}
+                    onMouseLeave={() => setActiveOptionId(null)}
                     onClick={() => handleOptionClick(item)}
                     style={{
                       width: '100%',
@@ -1002,17 +1119,29 @@ export function SelectInput({
         ) : null}
 
         <button
+          ref={ref}
           type="button"
-          aria-label={triggerAriaLabel}
+          role="combobox"
+          aria-label={accessibleName}
+          aria-labelledby={labelledBy}
+          aria-describedby={showHelper && helperText ? helperId : undefined}
+          aria-invalid={target === 'destructive' ? true : undefined}
           aria-haspopup="listbox"
           aria-expanded={isOpen}
           aria-controls={isOpen ? menuId : undefined}
+          aria-activedescendant={isOpen && activeOptionIndex !== -1 ? `${menuId}-option-${activeOptionIndex}` : undefined}
           disabled={componentDisabled}
           onClick={handleTriggerClick}
+          onKeyDown={handleTriggerKeyDown}
+          onKeyUp={(event) => {
+            // Firefox clicks the button on Space key-up, which would undo the key-down above.
+            if (event.key === ' ') {
+              event.preventDefault();
+            }
+          }}
           onFocus={() => {
             if (interactive) {
               setFocused(true);
-              setOpenState(true);
             }
           }}
           onBlur={handleBlur}
@@ -1077,9 +1206,9 @@ export function SelectInput({
           }}
         >
           <InfoIcon color={helperColor} size="sm" />
-          <span style={{ color: helperColor, ...fieldTypography, whiteSpace: 'nowrap' }}>{helperText}</span>
+          <span id={helperId} style={{ color: helperColor, ...fieldTypography, whiteSpace: 'nowrap' }}>{helperText}</span>
         </div>
       ) : null}
     </div>
   );
-}
+});
