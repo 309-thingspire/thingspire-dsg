@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { forwardRef, useMemo, useState } from 'react';
 
 import { border, colors, radius, shadows, spacing, typography } from '../../style-tokens';
 
@@ -311,7 +311,7 @@ function getBorderRadius(shape: ButtonShape, roundedRadius: number): number {
   return roundedRadius;
 }
 
-export function Button({
+export const Button = /* @__PURE__ */ forwardRef<HTMLButtonElement, ButtonProps>(function Button({
   variant = 'primary',
   size = 'md',
   type = 'default',
@@ -330,7 +330,7 @@ export function Button({
   onFocus,
   onBlur,
   ...props
-}: ButtonProps) {
+}, ref) {
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
 
@@ -360,6 +360,7 @@ export function Button({
 
   return (
     <button
+      ref={ref}
       type={htmlType}
       disabled={disabled}
       onMouseEnter={(event) => {
@@ -452,6 +453,6 @@ export function Button({
       ) : null}
     </button>
   );
-}
+});
 
 export default Button;

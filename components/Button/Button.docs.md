@@ -153,7 +153,7 @@ Figma 기준: carbonscope-Library `Button` 컴포넌트 세트(`977:47549`).
   - 네이티브 button, `disabled` 속성, 키보드 focus 시각화, 장식 아이콘 `aria-hidden` 적용
 
 ## Accessibility Notes
-- 네이티브 `<button>` 요소 사용
+- 네이티브 `<button>` 요소 사용. `ref`는 이 요소를 가리킴
 - `disabled` 속성으로 비활성 상태 전달
 - 키보드 포커스 지원(`onFocus`, `onBlur` + focus visual)
 - 장식 아이콘은 `aria-hidden="true"`
