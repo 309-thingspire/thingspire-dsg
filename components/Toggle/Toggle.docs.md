@@ -64,6 +64,9 @@ Single Source of Truth:
 - Checked behavior
   - controlled: `checked` + `onCheckedChange`
   - uncontrolled: `defaultChecked`
+- Form
+  - `name`을 주면 켜진 동안 숨은 필드가 `value`(기본 `on`)를 폼과 함께 전송. 꺼져 있거나 `disabled`면 전송하지 않음
+  - `form`을 주면 그 `id`의 폼으로 전송
 - Transition logic
   - Figma 노드에서 전용 모션 토큰/트랜지션 정의가 없어 추가 transition 없음
 

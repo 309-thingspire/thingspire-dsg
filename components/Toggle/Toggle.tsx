@@ -95,6 +95,9 @@ export function Toggle({
   defaultChecked = false,
   disabled = false,
   state,
+  name,
+  value,
+  form,
   onCheckedChange,
   onClick,
   onFocus,
@@ -151,64 +154,75 @@ export function Toggle({
     onClick?.(event);
   };
 
+  // A `<button>` never sends a value with its form, so a switch that is on and has a `name` adds a hidden field.
+  // Like the native checkbox, nothing is sent while it is off or disabled.
+  const sendsValue = Boolean(name) && resolvedChecked && !isDisabled;
+
   return (
-    <button
-      {...rest}
-      type="button"
-      role="switch"
-      aria-checked={resolvedChecked}
-      aria-disabled={isDisabled || undefined}
-      disabled={isDisabled}
-      onClick={handleToggle}
-      onFocus={(event) => {
-        setFocused(true);
-        onFocus?.(event);
-      }}
-      onBlur={(event) => {
-        setFocused(false);
-        onBlur?.(event);
-      }}
-      onMouseEnter={(event) => {
-        setHovered(true);
-        onMouseEnter?.(event);
-      }}
-      onMouseLeave={(event) => {
-        setHovered(false);
-        onMouseLeave?.(event);
-      }}
-      style={{
-        width: config.trackWidth,
-        height: config.trackHeight,
-        display: 'inline-flex',
-        alignItems: 'center',
-        justifyContent: resolvedChecked ? 'flex-end' : 'flex-start',
-        gap: spacing.scale['0'],
-        paddingTop: config.insetPadding,
-        paddingBottom: config.insetPadding,
-        borderStyle: 'solid',
-        borderWidth: border.width['0'],
-        borderRadius: radius.scale.full,
-        backgroundColor: resolveTrackColor(resolvedChecked, visualState),
-        boxShadow: resolveTrackShadow(visualState),
-        cursor: isDisabled ? 'not-allowed' : 'pointer',
-        boxSizing: 'border-box',
-        ...knobPadding,
-        ...style,
-      }}
-    >
-      <span
-        aria-hidden="true"
-        style={{
-          width: config.knobSize,
-          height: config.knobSize,
-          borderRadius: radius.scale.full,
-          backgroundColor: resolveKnobColor(resolvedChecked, visualState),
-          boxShadow: resolveKnobShadow(visualState),
-          display: 'inline-block',
-          flexShrink: 0,
+    <>
+      <button
+        {...rest}
+        name={name}
+        value={value}
+        form={form}
+        type="button"
+        role="switch"
+        aria-checked={resolvedChecked}
+        aria-disabled={isDisabled || undefined}
+        disabled={isDisabled}
+        onClick={handleToggle}
+        onFocus={(event) => {
+          setFocused(true);
+          onFocus?.(event);
         }}
-      />
-    </button>
+        onBlur={(event) => {
+          setFocused(false);
+          onBlur?.(event);
+        }}
+        onMouseEnter={(event) => {
+          setHovered(true);
+          onMouseEnter?.(event);
+        }}
+        onMouseLeave={(event) => {
+          setHovered(false);
+          onMouseLeave?.(event);
+        }}
+        style={{
+          width: config.trackWidth,
+          height: config.trackHeight,
+          display: 'inline-flex',
+          alignItems: 'center',
+          justifyContent: resolvedChecked ? 'flex-end' : 'flex-start',
+          gap: spacing.scale['0'],
+          paddingTop: config.insetPadding,
+          paddingBottom: config.insetPadding,
+          borderStyle: 'solid',
+          borderWidth: border.width['0'],
+          borderRadius: radius.scale.full,
+          backgroundColor: resolveTrackColor(resolvedChecked, visualState),
+          boxShadow: resolveTrackShadow(visualState),
+          cursor: isDisabled ? 'not-allowed' : 'pointer',
+          boxSizing: 'border-box',
+          ...knobPadding,
+          ...style,
+        }}
+      >
+        <span
+          aria-hidden="true"
+          style={{
+            width: config.knobSize,
+            height: config.knobSize,
+            borderRadius: radius.scale.full,
+            backgroundColor: resolveKnobColor(resolvedChecked, visualState),
+            boxShadow: resolveKnobShadow(visualState),
+            display: 'inline-block',
+            flexShrink: 0,
+          }}
+        />
+      </button>
+
+      {sendsValue ? <input type="hidden" name={name} value={value ?? 'on'} form={form} /> : null}
+    </>
   );
 }
 
