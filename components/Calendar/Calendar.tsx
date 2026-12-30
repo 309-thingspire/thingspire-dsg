@@ -1,10 +1,12 @@
 import React, { useEffect, useId, useMemo, useState } from 'react';
 
 import { border, colors, radius, shadows, spacing, typography } from '../../style-tokens';
+import { isFocusVisible } from '../shared/focus-visible';
 import { IconArrowLeftSLine, IconArrowRightSLine } from '../icons';
 
 import type {
   CalendarDayState,
+  CalendarLabels,
   CalendarMonthChangePayload,
   CalendarProps,
   CalendarRangeDay,
@@ -26,7 +28,41 @@ type CalendarDayCell = {
   inCurrentMonth: boolean;
 };
 
-const WEEKDAY_LABELS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'] as const;
+const DAYS_IN_WEEK = 7;
+
+const ENGLISH_LABELS: CalendarLabels = {
+  previousMonth: 'Previous month',
+  nextMonth: 'Next month',
+  date: 'Date',
+  time: 'Time',
+  start: 'Start',
+  startTime: 'Start time',
+  end: 'End',
+  endTime: 'End time',
+  cancel: 'Cancel',
+  apply: 'Apply',
+  datePlaceholder: 'MM/DD/YYYY',
+  timePlaceholder: 'hh:mm AM',
+};
+
+const KOREAN_LABELS: CalendarLabels = {
+  previousMonth: '이전 달',
+  nextMonth: '다음 달',
+  date: '날짜',
+  time: '시간',
+  start: '시작일',
+  startTime: '시작 시간',
+  end: '종료일',
+  endTime: '종료 시간',
+  cancel: '취소',
+  apply: '적용',
+  datePlaceholder: 'YYYY-MM-DD',
+  timePlaceholder: 'hh:mm AM',
+};
+
+function isKorean(locale: string): boolean {
+  return /^ko\b/i.test(locale);
+}
 
 const CALENDAR_WIDTH = spacing.scale['288'] - spacing.scale['4'];
 const DATE_CELL_SIZE = spacing.scale['36'];
@@ -133,26 +169,29 @@ function formatMonthLabel(date: Date, locale: string): string {
   }).format(date);
 }
 
-function formatDateInput(date: Date): string {
+function formatDateInput(date: Date, locale: string): string {
   const month = String(date.getMonth() + 1).padStart(2, '0');
   const day = String(date.getDate()).padStart(2, '0');
   const year = String(date.getFullYear());
 
-  return `${month}/${day}/${year}`;
+  return isKorean(locale) ? `${year}-${month}-${day}` : `${month}/${day}/${year}`;
 }
 
-// Reads MM/DD/YYYY (one- or two-digit month and day; `/`, `.` or `-`).
+// Reads MM/DD/YYYY or YYYY-MM-DD (one- or two-digit month and day; `/`, `.` or `-`).
 // Returns null for anything that isn't a real calendar date (e.g. 02/30/2026).
 function parseDateInput(text: string): Date | null {
-  const match = /^\s*(\d{1,2})\s*[/.-]\s*(\d{1,2})\s*[/.-]\s*(\d{4})\s*$/.exec(text);
+  const separator = String.raw`\s*[/.-]\s*`;
+  const monthFirst = new RegExp(String.raw`^\s*(\d{1,2})${separator}(\d{1,2})${separator}(\d{4})\s*$`).exec(text);
+  const yearFirst = new RegExp(String.raw`^\s*(\d{4})${separator}(\d{1,2})${separator}(\d{1,2})\.?\s*$`).exec(text);
+  const parts = monthFirst ? [monthFirst[3], monthFirst[1], monthFirst[2]] : yearFirst?.slice(1);
 
-  if (!match) {
+  if (!parts) {
     return null;
   }
 
-  const month = Number(match[1]) - 1;
-  const day = Number(match[2]);
-  const year = Number(match[3]);
+  const year = Number(parts[0]);
+  const month = Number(parts[1]) - 1;
+  const day = Number(parts[2]);
   const date = new Date(year, month, day);
 
   return date.getFullYear() === year && date.getMonth() === month && date.getDate() === day ? date : null;
@@ -235,7 +274,7 @@ function buildMonthGrid(year: number, month: number): CalendarDayCell[][] {
     });
   }
 
-  while (entries.length % WEEKDAY_LABELS.length !== 0) {
+  while (entries.length % DAYS_IN_WEEK !== 0) {
     const offset = entries.length - (firstWeekday + monthLength) + 1;
     const date = new Date(year, month + 1, offset);
     entries.push({
@@ -246,8 +285,8 @@ function buildMonthGrid(year: number, month: number): CalendarDayCell[][] {
   }
 
   const weeks: CalendarDayCell[][] = [];
-  for (let start = 0; start < entries.length; start += WEEKDAY_LABELS.length) {
-    weeks.push(entries.slice(start, start + WEEKDAY_LABELS.length));
+  for (let start = 0; start < entries.length; start += DAYS_IN_WEEK) {
+    weeks.push(entries.slice(start, start + DAYS_IN_WEEK));
   }
 
   return weeks;
@@ -434,6 +473,7 @@ function FooterField({ label, showLabel, value, placeholder, inputMode, commit, 
             }}
           >
             <input
+              data-dsg-input=""
               id={inputId}
               type="text"
               inputMode={inputMode}
@@ -540,10 +580,9 @@ type CalendarFooterProps = {
   commitTime: (field: 'date' | 'start' | 'end', text: string) => boolean;
   onCancel?: () => void;
   onApply?: () => void;
+  locale: string;
+  labels: CalendarLabels;
 };
-
-const DATE_PLACEHOLDER = 'MM/DD/YYYY';
-const TIME_PLACEHOLDER = 'hh:mm AM';
 
 function CalendarFooter({
   type,
@@ -559,10 +598,12 @@ function CalendarFooter({
   commitTime,
   onCancel,
   onApply,
+  locale,
+  labels,
 }: CalendarFooterProps) {
-  const dateValue = selectedDate ? formatDateInput(selectedDate) : '';
-  const rangeStartValue = selectedRange.start ? formatDateInput(selectedRange.start) : '';
-  const rangeEndValue = selectedRange.end ? formatDateInput(selectedRange.end) : '';
+  const dateValue = selectedDate ? formatDateInput(selectedDate, locale) : '';
+  const rangeStartValue = selectedRange.start ? formatDateInput(selectedRange.start, locale) : '';
+  const rangeEndValue = selectedRange.end ? formatDateInput(selectedRange.end, locale) : '';
 
   const actions = (
     <div
@@ -573,8 +614,8 @@ function CalendarFooter({
         gap: spacing.scale['8'],
       }}
     >
-      <ActionButton label="Cancel" appearance="secondary" onClick={onCancel} />
-      <ActionButton label="Apply" appearance="primary" onClick={onApply} />
+      <ActionButton label={labels.cancel} appearance="secondary" onClick={onCancel} />
+      <ActionButton label={labels.apply} appearance="primary" onClick={onApply} />
     </div>
   );
 
@@ -598,20 +639,20 @@ function CalendarFooter({
           }}
         >
           <FooterField
-            label="Date"
+            label={labels.date}
             showLabel
             value={dateValue}
-            placeholder={DATE_PLACEHOLDER}
+            placeholder={labels.datePlaceholder}
             inputMode="numeric"
             commit={commitDate}
             commitWhileTyping
           />
           {showTimeSelection ? (
             <FooterField
-              label="Time"
+              label={labels.time}
               showLabel
               value={dateTime}
-              placeholder={TIME_PLACEHOLDER}
+              placeholder={labels.timePlaceholder}
               inputMode="text"
               commit={(text) => commitTime('date', text)}
             />
@@ -651,20 +692,20 @@ function CalendarFooter({
           }}
         >
           <FooterField
-            label="Start"
+            label={labels.start}
             showLabel
             value={rangeStartValue}
-            placeholder={DATE_PLACEHOLDER}
+            placeholder={labels.datePlaceholder}
             inputMode="numeric"
             commit={commitRangeStart}
             commitWhileTyping
           />
           {showTimeSelection ? (
             <FooterField
-              label="Start time"
+              label={labels.startTime}
               showLabel={false}
               value={rangeStartTime}
-              placeholder={TIME_PLACEHOLDER}
+              placeholder={labels.timePlaceholder}
               inputMode="text"
               commit={(text) => commitTime('start', text)}
             />
@@ -680,20 +721,20 @@ function CalendarFooter({
           }}
         >
           <FooterField
-            label="End"
+            label={labels.end}
             showLabel
             value={rangeEndValue}
-            placeholder={DATE_PLACEHOLDER}
+            placeholder={labels.datePlaceholder}
             inputMode="numeric"
             commit={commitRangeEnd}
             commitWhileTyping
           />
           {showTimeSelection ? (
             <FooterField
-              label="End time"
+              label={labels.endTime}
               showLabel={false}
               value={rangeEndTime}
-              placeholder={TIME_PLACEHOLDER}
+              placeholder={labels.timePlaceholder}
               inputMode="text"
               commit={(text) => commitTime('end', text)}
             />
@@ -718,6 +759,7 @@ export function Calendar({
   rangeStartTime,
   rangeEndTime,
   locale = 'en-US',
+  labels: labelOverrides,
   disabledDate,
   onSelectDate,
   onSelectRange,
@@ -830,6 +872,13 @@ export function Calendar({
   }, [rangePreview, resolvedRange, type]);
   const weeks = useMemo(() => buildMonthGrid(viewYear, viewMonth), [viewMonth, viewYear]);
   const monthLabel = useMemo(() => formatMonthLabel(new Date(viewYear, viewMonth, 1), locale), [locale, viewMonth, viewYear]);
+  const labels = { ...(isKorean(locale) ? KOREAN_LABELS : ENGLISH_LABELS), ...labelOverrides };
+  const dayNameFormat = useMemo(() => new Intl.DateTimeFormat(locale, { dateStyle: 'full' }), [locale]);
+  // 1 to 7 January 2023 run from Sunday to Saturday.
+  const weekdayLabels = useMemo(() => {
+    const format = new Intl.DateTimeFormat(locale, { weekday: 'narrow' });
+    return Array.from({ length: DAYS_IN_WEEK }, (_, index) => format.format(new Date(2023, 0, index + 1)));
+  }, [locale]);
 
   const handleMonthShift = (direction: 'prev' | 'next') => {
     const offset = direction === 'prev' ? -1 : 1;
@@ -1056,7 +1105,7 @@ export function Calendar({
         >
           <button
             type="button"
-            aria-label="Previous month"
+            aria-label={labels.previousMonth}
             onClick={() => handleMonthShift('prev')}
             style={{
               width: HEADER_ICON_SIZE,
@@ -1076,7 +1125,7 @@ export function Calendar({
           </button>
           <button
             type="button"
-            aria-label="Next month"
+            aria-label={labels.nextMonth}
             onClick={() => handleMonthShift('next')}
             style={{
               width: HEADER_ICON_SIZE,
@@ -1115,10 +1164,10 @@ export function Calendar({
           style={{
             width: '100%',
             display: 'grid',
-            gridTemplateColumns: `repeat(${WEEKDAY_LABELS.length}, minmax(0, 1fr))`,
+            gridTemplateColumns: `repeat(${DAYS_IN_WEEK}, minmax(0, 1fr))`,
           }}
         >
-          {WEEKDAY_LABELS.map((label, index) => (
+          {weekdayLabels.map((label, index) => (
             <div
               key={`${label}-${index}`}
               style={{
@@ -1161,7 +1210,7 @@ export function Calendar({
               style={{
                 width: '100%',
                 display: 'grid',
-                gridTemplateColumns: `repeat(${WEEKDAY_LABELS.length}, minmax(0, 1fr))`,
+                gridTemplateColumns: `repeat(${DAYS_IN_WEEK}, minmax(0, 1fr))`,
               }}
             >
               {week.map((day) => {
@@ -1329,13 +1378,20 @@ export function Calendar({
                     key={dateKey}
                     type="button"
                     disabled={isDisabled}
+                    aria-label={dayNameFormat.format(day.date)}
+                    aria-current={isCurrentDate ? 'date' : undefined}
+                    aria-pressed={state === 'active'}
                     onClick={() => handleDateClick(day.date, isDisabled)}
                     onMouseEnter={() => {
                       if (type === 'dateRange' && resolvedRange.start && !resolvedRange.end && !isDisabled) {
                         setHoverDate(day.date);
                       }
                     }}
-                    onFocus={() => setFocusedKey(dateKey)}
+                    onFocus={(event) => {
+                      if (isFocusVisible(event.target)) {
+                        setFocusedKey(dateKey);
+                      }
+                    }}
                     onBlur={() => setFocusedKey((previous) => (previous === dateKey ? null : previous))}
                     style={{
                       position: 'relative',
@@ -1420,6 +1476,8 @@ export function Calendar({
         commitTime={commitTypedTime}
         onCancel={onCancel}
         onApply={onApply}
+        locale={locale}
+        labels={labels}
       />
     </section>
   );

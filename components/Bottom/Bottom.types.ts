@@ -13,4 +13,6 @@ export interface BottomProps {
   user?: UserProps;
   className?: string;
   style?: CSSProperties;
+  /** Called with the item's `id`. Without it the rows cannot be clicked. */
+  onCellClick?: (itemId: string) => void;
 }

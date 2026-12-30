@@ -77,16 +77,6 @@ const TYPE_CONTAINER_WIDTH: Record<PaginationType, Record<PaginationSize, number
   },
 };
 
-const DEFAULT_NUMBER_ITEMS: PaginationNumberItem[] = [
-  { id: 'page-1', label: '1' },
-  { id: 'more-left', label: '...', kind: 'more', disabled: true },
-  { id: 'page-56', label: '56' },
-  { id: 'page-57', label: '57', active: true },
-  { id: 'page-58', label: '58' },
-  { id: 'more-right', label: '...', kind: 'more', disabled: true },
-  { id: 'page-100', label: '100' },
-];
-
 function toTypographyStyle(token: TypographyToken) {
   return {
     fontFamily: token.fontFamily,
@@ -332,9 +322,9 @@ export function Pagination({
   showDots = true,
   dotCount = spacing.scale['6'],
   activeDotIndex = spacing.scale['0'],
-  leftButtonLabel = 'Button',
-  rightButtonLabel = 'Button',
-  numberItems = DEFAULT_NUMBER_ITEMS,
+  leftButtonLabel = 'Previous',
+  rightButtonLabel = 'Next',
+  numberItems = [],
   prevAriaLabel = 'Previous page',
   nextAriaLabel = 'Next page',
   onPrevClick,
@@ -358,6 +348,7 @@ export function Pagination({
         className={className}
         style={{
           width,
+          maxWidth: '100%',
           display: 'inline-flex',
           alignItems: 'center',
           justifyContent: 'space-between',
@@ -400,6 +391,7 @@ export function Pagination({
         className={className}
         style={{
           width,
+          maxWidth: '100%',
           display: 'inline-flex',
           alignItems: 'center',
           gap: spacing.scale['16'],

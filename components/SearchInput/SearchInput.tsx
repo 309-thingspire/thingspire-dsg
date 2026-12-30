@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { forwardRef, useState } from 'react';
 
 import { colors, radius, spacing, typography } from '../../style-tokens';
 import { IconInformationLine, IconSearchLine } from '../icons';
@@ -60,6 +60,7 @@ function IconSlot({
         display: 'inline-flex',
         alignItems: 'center',
         justifyContent: 'center',
+        color: colors.semantic.theme.icon.base.primary,
         opacity: disabled ? 0.5 : 1,
         fontSize: size,
         lineHeight: 1,
@@ -70,25 +71,25 @@ function IconSlot({
   );
 }
 
-export function SearchInput({
+export const SearchInput = /* @__PURE__ */ forwardRef<HTMLInputElement, SearchInputProps>(function SearchInput({
   id,
   name,
   className,
   style,
   state,
   disabled = false,
-  placeholder = 'Placeholder',
+  placeholder,
   value,
   defaultValue = '',
-  badgeLabel = '⌘K',
+  badgeLabel,
   showLeadIcon = true,
-  showTailIcon = true,
   leadIcon,
   tailIcon,
+  showTailIcon = Boolean(tailIcon),
   inputAriaLabel = 'Search input',
   onValueChange,
   ...rest
-}: SearchInputProps) {
+}, ref) {
   const [uncontrolledValue, setUncontrolledValue] = useState(defaultValue);
 
   const resolvedValue = value ?? uncontrolledValue;
@@ -100,7 +101,7 @@ export function SearchInput({
       ? textBase.quaternary
       : resolvedState === 'filled'
       ? textBase.primary
-      : textBase.tertiary;
+      : textBase.secondary;
 
   const badgeColor = resolvedState === 'disabled' ? textBase.quaternary : textBase.secondary;
 
@@ -169,6 +170,8 @@ export function SearchInput({
             }}
           >
             <input
+              data-dsg-input=""
+              ref={ref}
               name={name}
               aria-label={inputAriaLabel}
               value={resolvedValue}
@@ -190,22 +193,12 @@ export function SearchInput({
           </div>
         </div>
 
-        <div
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            paddingInline: spacing.scale['4'],
-          }}
-        >
+        {badgeLabel ? (
           <div
             style={{
               display: 'inline-flex',
               alignItems: 'center',
-              justifyContent: 'center',
-              backgroundColor: colors.semantic.theme.background.surface.neutralSubtle,
-              borderRadius: radius.scale.sm,
-              paddingInline: spacing.primitive['3'],
-              paddingBlock: spacing.scale['2'],
+              paddingInline: spacing.scale['4'],
             }}
           >
             <div
@@ -213,22 +206,34 @@ export function SearchInput({
                 display: 'inline-flex',
                 alignItems: 'center',
                 justifyContent: 'center',
+                backgroundColor: colors.semantic.theme.background.surface.neutralSubtle,
+                borderRadius: radius.scale.sm,
                 paddingInline: spacing.primitive['3'],
-                paddingBlock: spacing.scale['0'],
+                paddingBlock: spacing.scale['2'],
               }}
             >
-              <span
+              <div
                 style={{
-                  color: badgeColor,
-                  ...toTypographyStyle(typography.scale.captionM.medium),
-                  whiteSpace: 'nowrap',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  paddingInline: spacing.primitive['3'],
+                  paddingBlock: spacing.scale['0'],
                 }}
               >
-                {badgeLabel}
-              </span>
+                <span
+                  style={{
+                    color: badgeColor,
+                    ...toTypographyStyle(typography.scale.captionM.medium),
+                    whiteSpace: 'nowrap',
+                  }}
+                >
+                  {badgeLabel}
+                </span>
+              </div>
             </div>
           </div>
-        </div>
+        ) : null}
 
         {showTailIcon ? (
           <>
@@ -242,4 +247,4 @@ export function SearchInput({
       </div>
     </div>
   );
-}
+});

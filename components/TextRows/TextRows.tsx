@@ -58,14 +58,6 @@ const contentStyle: React.CSSProperties = {
   whiteSpace: 'nowrap',
 };
 
-const DEFAULT_ROWS: TextRowsItem[] = [
-  { id: 'row-1', title: 'Title 01', content: 'Content 01' },
-  { id: 'row-2', title: 'Title 02', content: 'Content 02' },
-  { id: 'row-3', title: 'Title 03', content: 'Content 03' },
-  { id: 'row-4', title: 'Title 04', content: 'Content 04' },
-  { id: 'row-5', title: 'Title 05', content: 'Content 05' },
-];
-
 function Dot({ color }: { color: TextRowsDotColor }) {
   return (
     <span
@@ -107,8 +99,8 @@ function Divider() {
 }
 
 export function TextRows({
-  rows = DEFAULT_ROWS,
-  headline = 'Headline',
+  rows = [],
+  headline,
   showHeadline = true,
   showDot = true,
   showDivider = true,
@@ -121,6 +113,7 @@ export function TextRows({
       className={className}
       style={{
         width,
+        maxWidth: '100%',
         boxSizing: 'border-box',
         display: 'flex',
         flexDirection: 'column',

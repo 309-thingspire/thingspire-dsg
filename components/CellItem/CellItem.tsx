@@ -114,18 +114,24 @@ function CountBadge({ value, state }: { value: string; state: CellItemState }) {
   );
 }
 
+function stopWhenHandled(handler: unknown) {
+  return handler ? (event: React.MouseEvent) => event.stopPropagation() : undefined;
+}
+
 export function CellItem({
   type = 'default',
   state,
   forceState,
   active = false,
   target = 'default',
-  label = 'Label',
+  label,
   leadIcon,
-  showLeadIcon = true,
-  tailIcon1 = true,
-  tailIcon2 = true,
-  badge = true,
+  showLeadIcon = type === 'iconOnly' || Boolean(leadIcon),
+  tailIcon1 = false,
+  tailIcon2 = false,
+  tailIcon1AriaLabel = 'Add',
+  tailIcon2AriaLabel = 'More',
+  badge = false,
   showLine = false,
   disabled = false,
   className,
@@ -135,6 +141,7 @@ export function CellItem({
   onMouseLeave,
   onTailIcon1Click,
   onTailIcon2Click,
+  ariaExpanded,
 }: CellItemProps) {
   const [hovered, setHovered] = useState(false);
 
@@ -160,11 +167,13 @@ export function CellItem({
           paddingRight: spacing.scale['8'],
           paddingBlock: spacing.scale['2'],
           width: SIDEBAR_WIDTH,
+          maxWidth: '100%',
         }
       : {
           paddingInline: spacing.scale['8'],
           paddingBlock: spacing.scale['2'],
           width: SIDEBAR_WIDTH,
+          maxWidth: '100%',
         };
 
   const innerWidth: React.CSSProperties = isIconOnly ? {} : { width: '100%' };
@@ -178,7 +187,7 @@ export function CellItem({
       ? null
       : typeof tailIcon1 === 'object' && tailIcon1 !== null
         ? tailIcon1
-        : <TailIcon size="sm" interactive={Boolean(onTailIcon1Click)} onClick={onTailIcon1Click} />;
+        : <TailIcon size="sm" ariaLabel={tailIcon1AriaLabel} interactive={Boolean(onTailIcon1Click)} onClick={onTailIcon1Click} />;
 
   const tailIcon2Node =
     tailIcon2 === false
@@ -194,6 +203,7 @@ export function CellItem({
                 style={{ width: spacing.scale['16'], height: spacing.scale['16'], display: 'block' }}
               />
             }
+            ariaLabel={tailIcon2AriaLabel}
             interactive={Boolean(onTailIcon2Click)}
             onClick={onTailIcon2Click}
           />
@@ -233,7 +243,16 @@ export function CellItem({
       <div
         role={isInteractive ? 'button' : undefined}
         tabIndex={isInteractive ? 0 : undefined}
+        aria-label={isInteractive && isIconOnly ? label : undefined}
+        aria-expanded={isInteractive ? ariaExpanded : undefined}
         aria-disabled={resolvedState === 'disabled' || undefined}
+        onKeyDown={(event) => {
+          // Only the row itself: Enter on a tail icon belongs to that icon.
+          if (isInteractive && event.target === event.currentTarget && (event.key === 'Enter' || event.key === ' ')) {
+            event.preventDefault();
+            event.currentTarget.click();
+          }
+        }}
         onClick={(event) => {
           if (resolvedState === 'disabled') {
             return;
@@ -272,6 +291,7 @@ export function CellItem({
               flexShrink: 0,
               width: spacing.scale['20'],
               height: spacing.scale['20'],
+              color: leadIconColor,
             }}
           >
             {leadIconNode}
@@ -308,8 +328,9 @@ export function CellItem({
           </div>
         ) : null}
 
-        {showTailIcons && tailIcon1Node ? <span style={{ flexShrink: 0 }}>{tailIcon1Node}</span> : null}
-        {showTailIcons && tailIcon2Node ? <span style={{ flexShrink: 0 }}>{tailIcon2Node}</span> : null}
+        {/* A click on a tail icon is not a click on the row. */}
+        {showTailIcons && tailIcon1Node ? <span onClick={stopWhenHandled(onTailIcon1Click)} style={{ flexShrink: 0 }}>{tailIcon1Node}</span> : null}
+        {showTailIcons && tailIcon2Node ? <span onClick={stopWhenHandled(onTailIcon2Click)} style={{ flexShrink: 0 }}>{tailIcon2Node}</span> : null}
       </div>
 
       {isIndented && showLine ? (

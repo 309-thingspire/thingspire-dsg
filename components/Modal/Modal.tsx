@@ -46,7 +46,6 @@ type TypographyToken = {
 };
 
 const textBase = colors.semantic.theme.text.base;
-const textStatus = colors.semantic.theme.text.status;
 const iconBase = colors.semantic.theme.icon.base;
 const background = colors.semantic.theme.background;
 const borderTheme = colors.semantic.theme.border;
@@ -72,35 +71,13 @@ const SLOT_PLACEHOLDER_HEIGHT = spacing.scale['288'] - spacing.scale['8'];
 const UPDATE_IMAGE_HEIGHT = spacing.scale['320'] - spacing.scale['8'];
 // Above page chrome such as NavigationBar (z-index 50).
 const OVERLAY_Z_INDEX = 1000;
-const DEFAULT_DOT_COUNT = 6;
 
 // Figma sample content (node 2534:54220).
-const DEFAULT_HEADLINE = 'Medium length headline';
-const DEFAULT_DESCRIPTION = 'Design better and spend less time without restricting creative freedom.';
-const DEFAULT_BUTTON_ACTION: ModalAction = { label: 'Button' };
-const DEFAULT_PLANS: ModalPlanOption[] = [
-  { id: 'monthly', label: 'Monthly' },
-  { id: 'annual', label: 'Annual', badge: 'Save 25%' },
-];
-const DEFAULT_SELECTED_PLAN_ID = 'annual';
 const DEFAULT_CARD_FIELD: ModalField = { label: 'Card Details', placeholder: 'Card Number' };
-const DEFAULT_EMAIL_FIELD: ModalField = { label: 'Email Address', placeholder: 'hello@craftwork.design' };
+const DEFAULT_EMAIL_FIELD: ModalField = { label: 'Email Address', placeholder: 'name@example.com' };
 const DEFAULT_USERNAME_FIELD: ModalField = { placeholder: 'Email or username' };
 const DEFAULT_PASSWORD_FIELD: ModalField = { placeholder: 'Password' };
-const DEFAULT_INVITE_FIELD: ModalInviteField = { placeholder: 'Placeholder', buttonLabel: 'Button' };
-const DEFAULT_INVITED_FRIENDS: ModalInvitedFriend[] = [
-  { id: 'anna', name: 'Anna Green', email: 'anna@useblank.design', rewardLabel: '+ €10' },
-  { id: 'george', name: 'George Jones', email: 'george@useblank.design', rewardLabel: '+ €10' },
-  { id: 'dan', name: 'Dan Shepherd', email: 'dan@useblank.design', rewardLabel: '+ €10' },
-];
-const DEFAULT_SOCIAL_ACTIONS: ModalAction[] = [
-  { label: 'Google', leftIcon: <ActionIcon><IconGoogleFill /></ActionIcon> },
-  { label: 'Apple', leftIcon: <ActionIcon><IconAppleFill /></ActionIcon> },
-];
-const DEFAULT_SHARE_ACTIONS: ModalAction[] = [
-  { label: 'Copy link', leftIcon: <ActionIcon><IconLinkM /></ActionIcon> },
-  { label: 'Share link', rightIcon: <ActionIcon><IconTwitterFill /></ActionIcon> },
-];
+const DEFAULT_INVITE_FIELD: ModalInviteField = { placeholder: 'Email Address', buttonLabel: 'Invite' };
 
 const FOCUSABLE_SELECTOR = [
   'a[href]',
@@ -171,18 +148,8 @@ function textStyle(token: TypographyToken): CSSProperties {
 const ellipsis: CSSProperties = { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' };
 
 function resolveDescription(description: ReactNode | null | undefined): ReactNode | null {
-  if (description === undefined) return DEFAULT_DESCRIPTION;
-  if (description === null || description === false || description === '') return null;
+  if (description === undefined || description === null || description === false || description === '') return null;
   return description;
-}
-
-function resolveAction(action: ModalAction | null | undefined, fallback: ModalAction): ModalAction | null {
-  return action === undefined ? fallback : action;
-}
-
-function resolveActions(actions: ModalAction[] | null | undefined, fallback: ModalAction[]): ModalAction[] {
-  if (actions === undefined) return fallback;
-  return actions ?? [];
 }
 
 function clampIndex(index: number, count: number): number {
@@ -434,7 +401,7 @@ function FriendAvatar({ src, alt }: { src?: string; alt?: string }) {
         overflow: 'hidden',
         borderRadius: radius.scale.full,
         backgroundColor: background.badge.purple,
-        color: colors.semantic.theme.text.accent.purple,
+        color: colors.semantic.theme.text.accent.purpleInverted,
       }}
     >
       {src ? (
@@ -463,13 +430,13 @@ function InvitedFriendRow({ friend }: { friend: ModalInvitedFriend }) {
           <span style={{ ...textStyle(typography.scale.captionL.regular), ...ellipsis, color: textBase.primary }}>
             {friend.name}
           </span>
-          <span style={{ ...textStyle(typography.scale.captionL.regular), ...ellipsis, color: textBase.tertiary }}>
+          <span style={{ ...textStyle(typography.scale.captionL.regular), ...ellipsis, color: textBase.secondary }}>
             {friend.email}
           </span>
         </div>
       </div>
       {friend.rewardLabel ? (
-        <span style={{ ...textStyle(typography.scale.captionL.medium), color: textStatus.success, whiteSpace: 'nowrap' }}>
+        <span style={{ ...textStyle(typography.scale.captionL.medium), color: colors.semantic.theme.text.accent.green, whiteSpace: 'nowrap' }}>
           {friend.rewardLabel}
         </span>
       ) : null}
@@ -577,8 +544,8 @@ function ModalHeading({
 }
 
 function InfoBody({ primaryAction, secondaryAction }: InfoModalProps) {
-  const primary = resolveAction(primaryAction, DEFAULT_BUTTON_ACTION);
-  const secondary = resolveAction(secondaryAction, DEFAULT_BUTTON_ACTION);
+  const primary = primaryAction;
+  const secondary = secondaryAction;
 
   if (!primary && !secondary) return null;
 
@@ -591,7 +558,7 @@ function InfoBody({ primaryAction, secondaryAction }: InfoModalProps) {
 }
 
 function PaymentBody({
-  plans = DEFAULT_PLANS,
+  plans = [],
   selectedPlanId,
   defaultSelectedPlanId,
   onSelectedPlanIdChange,
@@ -599,8 +566,7 @@ function PaymentBody({
   emailField,
   primaryAction,
 }: PaymentModalProps) {
-  const primary = resolveAction(primaryAction, DEFAULT_BUTTON_ACTION);
-  const fallbackPlanId = plans === DEFAULT_PLANS ? DEFAULT_SELECTED_PLAN_ID : plans[0]?.id;
+  const primary = primaryAction;
 
   return (
     <form noValidate onSubmit={preventSubmit} style={formStyle}>
@@ -610,7 +576,7 @@ function PaymentBody({
           size="sm"
           items={plans}
           selectedId={selectedPlanId}
-          defaultSelectedId={defaultSelectedPlanId ?? fallbackPlanId}
+          defaultSelectedId={defaultSelectedPlanId}
           onSelectedIdChange={onSelectedPlanIdChange}
           style={{ width: '100%' }}
         />
@@ -636,9 +602,9 @@ function LoginBody({
 }: LoginModalProps) {
   const [passwordVisible, setPasswordVisible] = useState(false);
   const password = { ...DEFAULT_PASSWORD_FIELD, ...passwordField };
-  const primary = resolveAction(primaryAction, DEFAULT_BUTTON_ACTION);
+  const primary = primaryAction;
   const divider = dividerLabel === undefined ? 'Or authorize with' : dividerLabel;
-  const socials = resolveActions(socialActions, DEFAULT_SOCIAL_ACTIONS);
+  const socials = socialActions ?? [];
   const forgotPassword = forgotPasswordAction === undefined ? { label: 'Forgot password?' } : forgotPasswordAction;
   const signUp = signUpAction === undefined ? { label: 'Sign up' } : signUpAction;
 
@@ -696,12 +662,12 @@ function LoginBody({
 function InviteFriendBody({
   inviteField,
   invitedFriendsLabel,
-  invitedFriends = DEFAULT_INVITED_FRIENDS,
+  invitedFriends = [],
   shareActions,
 }: InviteFriendModalProps) {
   const field = { ...DEFAULT_INVITE_FIELD, ...inviteField };
   const label = invitedFriendsLabel === undefined ? `Invited friends [${invitedFriends.length}]` : invitedFriendsLabel;
-  const actions = resolveActions(shareActions, DEFAULT_SHARE_ACTIONS);
+  const actions = shareActions ?? [];
   const showLabel = label !== null && label !== false;
 
   return (
@@ -770,7 +736,7 @@ function InviteFriendBody({
 function UpdateBody({
   imageSlot,
   showPagination = true,
-  dotCount = DEFAULT_DOT_COUNT,
+  dotCount = 0,
   activeDotIndex,
   defaultActiveDotIndex = 0,
   onActiveDotIndexChange,
@@ -800,7 +766,7 @@ function UpdateBody({
       >
         {imageSlot}
       </div>
-      {showPagination ? (
+      {showPagination && dotCount > 1 ? (
         <Pagination
           type="arrows"
           size="sm"
@@ -937,7 +903,7 @@ export function Modal(props: ModalProps) {
 
   const type = props.type ?? 'info';
   const hasHeading = props.type !== 'slot';
-  const headline = props.type !== 'slot' ? props.headline ?? DEFAULT_HEADLINE : null;
+  const headline = props.type !== 'slot' ? props.headline : null;
   const description = props.type !== 'slot' ? resolveDescription(props.description) : null;
 
   const labelledBy = ariaLabelledBy ?? (hasHeading && !ariaLabel ? headlineId : undefined);

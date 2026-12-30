@@ -8,6 +8,10 @@ export type CheckboxLabelType = 'default' | 'checked' | 'indeterminate';
 
 export interface CheckboxLabelProps {
   id?: string;
+  /** Sends the value with the surrounding form while selected. */
+  name?: string;
+  /** Value sent with `name`. Defaults to `on`. */
+  value?: string;
   className?: string;
   style?: CSSProperties;
   size?: CheckboxLabelSize;

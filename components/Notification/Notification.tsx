@@ -102,23 +102,23 @@ function resolveLiveRole(status: NotificationStatus): 'alert' | 'status' {
 export function Notification({
   size = 'md',
   status = 'info',
-  title = 'Title',
-  description = 'Description',
+  title,
+  description,
   floating = true,
   truncateTitle,
   showLeadIcon = true,
-  showTailIcon = true,
   showActions = true,
   leadIcon,
   tailIcon,
   primaryAction,
   secondaryAction,
-  primaryActionLabel = 'Button',
-  secondaryActionLabel = 'Button',
+  primaryActionLabel,
+  secondaryActionLabel,
   dismissAriaLabel = 'Dismiss notification',
   onPrimaryActionClick,
   onSecondaryActionClick,
   onDismiss,
+  showTailIcon = Boolean(tailIcon || onDismiss),
   className,
   style,
   ...props
@@ -128,7 +128,9 @@ export function Notification({
 
   const truncate = truncateTitle ?? sizeConfig.truncateTitle;
   const shouldRenderDescription = size === 'md' && hasContent(description);
-  const shouldRenderActions = size === 'md' && showActions;
+  const hasPrimaryAction = hasContent(primaryAction ?? primaryActionLabel);
+  const hasSecondaryAction = hasContent(secondaryAction ?? secondaryActionLabel);
+  const shouldRenderActions = size === 'md' && showActions && (hasPrimaryAction || hasSecondaryAction);
   // sm has no action row in Figma. A custom action node passed to sm sits at the end of the line
   // (e.g. a shortcut button on a one-line notice); the placeholder buttons are never drawn there.
   const shouldRenderInlineActions =
@@ -239,7 +241,7 @@ export function Notification({
               gap: spacing.scale['8'],
             }}
           >
-            {primaryAction ?? (
+            {hasPrimaryAction ? primaryAction ?? (
               <Button
                 variant="primary"
                 size="xs"
@@ -248,9 +250,9 @@ export function Notification({
               >
                 {primaryActionLabel}
               </Button>
-            )}
+            ) : null}
 
-            {secondaryAction ?? (
+            {hasSecondaryAction ? secondaryAction ?? (
               <Button
                 variant="secondary"
                 size="xs"
@@ -259,7 +261,7 @@ export function Notification({
               >
                 {secondaryActionLabel}
               </Button>
-            )}
+            ) : null}
           </div>
         ) : null}
       </div>

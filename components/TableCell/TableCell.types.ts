@@ -77,4 +77,19 @@ export interface TableCellProps {
   progressValue?: number;
   progressLabel?: string;
   chartPoints?: number[];
+
+  /** `leadPrimary`: the button at the end of the cell. Shown when this or `tailIcon` is set. */
+  onTailButtonClick?: () => void;
+  /** `button` */
+  onButtonClick?: () => void;
+  /** `buttonGroup` */
+  onButtonGroupPrimaryClick?: () => void;
+  onButtonGroupSecondaryClick?: () => void;
+  /** Names of the icon buttons, read by screen readers. */
+  tailButtonAriaLabel?: string;
+  buttonAriaLabel?: string;
+  buttonGroupPrimaryAriaLabel?: string;
+  buttonGroupSecondaryAriaLabel?: string;
+  /** Name of the checkbox or radio in the cell, e.g. the name of the row it selects. */
+  controlAriaLabel?: string;
 }

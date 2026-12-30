@@ -90,11 +90,13 @@ export function TableHeader({
   style,
   direction = 'left',
   disabled = false,
-  title = 'Header',
-  showCheckbox = true,
+  title,
   checkboxChecked = false,
   showSortIcon = false,
   onCheckboxCheckedChange,
+  showCheckbox = Boolean(onCheckboxCheckedChange),
+  checkboxAriaLabel = 'Table header checkbox',
+  sortAriaLabel = 'Sort column',
   onSortClick,
 }: TableHeaderProps) {
   return (
@@ -131,7 +133,7 @@ export function TableHeader({
             checked={checkboxChecked}
             disabled={disabled}
             onCheckedChange={onCheckboxCheckedChange}
-            ariaLabel="Table header checkbox"
+            ariaLabel={checkboxAriaLabel}
           />
         </span>
       ) : null}
@@ -166,7 +168,7 @@ export function TableHeader({
               color: textBase.secondary,
               cursor: disabled || !onSortClick ? 'default' : 'pointer',
             }}
-            aria-label="Sort column"
+            aria-label={sortAriaLabel}
           >
             <SortIcon size={spacing.scale['16']} color={textBase.secondary} />
           </button>

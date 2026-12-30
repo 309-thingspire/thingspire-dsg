@@ -1,6 +1,7 @@
-import React, { forwardRef, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import React, { forwardRef, useCallback, useEffect, useId, useRef, useState } from 'react';
 
 import { border, colors, radius, shadows, spacing, typography } from '../../style-tokens';
+import { placeMenu, useIsomorphicLayoutEffect, useTopLayer } from '../shared/use-top-layer';
 
 import type {
   SelectInputItem,
@@ -15,15 +16,7 @@ const textBase = colors.semantic.theme.text.base;
 const textStatus = colors.semantic.theme.text.status;
 const bgCheckbox = colors.semantic.theme.background.checkbox;
 
-const DEFAULT_ITEMS: SelectInputItem[] = [
-  { id: 'option-1', label: 'Anna Green', supportText: '@anna_green', avatarLabel: 'AG' },
-  { id: 'option-2', label: 'Baha Sattarov', supportText: '@baha', avatarLabel: 'BS' },
-  { id: 'option-3', label: 'George Jones', supportText: '@support', avatarLabel: 'GJ' },
-  { id: 'option-4', label: 'Noah Smith', supportText: '@noah', avatarLabel: 'NS' },
-  { id: 'option-5', label: 'James Mark', supportText: '@james.m', avatarLabel: 'JM' },
-  { id: 'option-6', label: 'Oliver Taylor', supportText: '@otaylor', badgeLabel: 'Remote', avatarLabel: 'OT' },
-  { id: 'option-7', label: 'Sarah Walker', supportText: '@sarah', avatarLabel: 'SW' },
-];
+const NO_ITEMS: SelectInputItem[] = [];
 
 type SizeStyle = {
   fieldPaddingY: number;
@@ -339,7 +332,7 @@ function Avatar({
         height: spacing.scale['20'],
         borderRadius: radius.scale.full,
         backgroundColor: getAvatarBackground(optionId),
-        color: textBase.primary,
+        color: textBase.staticDark,
         display: 'inline-flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -423,18 +416,19 @@ export const SelectInput = /* @__PURE__ */ forwardRef<HTMLButtonElement, SelectI
   disabled = false,
   open,
   defaultOpen = false,
-  label: labelProp,
-  optionalLabel = '(optional)',
-  helperText = 'Helper text',
+  label,
+  optionalLabel,
+  helperText,
   placeholder = 'Select...',
   showLabel = true,
   showHelper = true,
   showShortcutBadge = true,
-  shortcutLabel = '⌘K',
-  showLeadIcon = true,
-  showTailIcon = true,
+  emptyText = 'No options',
+  shortcutLabel,
   leadIcon,
   tailIcon,
+  showLeadIcon = Boolean(leadIcon),
+  showTailIcon = Boolean(tailIcon),
   items,
   selectedId: controlledSelectedId,
   defaultSelectedId,
@@ -448,7 +442,6 @@ export const SelectInput = /* @__PURE__ */ forwardRef<HTMLButtonElement, SelectI
   onMouseLeave,
   ...rest
 }, ref) {
-  const label = labelProp ?? 'Label';
 
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
@@ -462,6 +455,8 @@ export const SelectInput = /* @__PURE__ */ forwardRef<HTMLButtonElement, SelectI
   const labelId = `${menuId}-label`;
   const helperId = `${menuId}-helper`;
   const rootRef = useRef<HTMLDivElement>(null);
+  const fieldRef = useRef<HTMLDivElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
   const menuScrollRef = useRef<HTMLDivElement>(null);
   const activeOptionRef = useRef<HTMLButtonElement>(null);
   // Only arrow-key moves scroll the menu; scrolling to a hovered row would move it under the pointer.
@@ -483,13 +478,7 @@ export const SelectInput = /* @__PURE__ */ forwardRef<HTMLButtonElement, SelectI
     );
   }, []);
 
-  const normalizedItems = useMemo(() => {
-    if (!items || items.length === 0) {
-      return DEFAULT_ITEMS;
-    }
-
-    return items;
-  }, [items]);
+  const normalizedItems = items ?? NO_ITEMS;
 
   const sizeStyle = SIZE_STYLES[size];
 
@@ -520,14 +509,14 @@ export const SelectInput = /* @__PURE__ */ forwardRef<HTMLButtonElement, SelectI
       ? textStatus.destructive
       : textBase.primary;
 
-  const placeholderColor = componentDisabled ? textBase.quaternary : textBase.tertiary;
-  const supportTextColor = componentDisabled ? textBase.quaternary : textBase.tertiary;
+  const placeholderColor = componentDisabled ? textBase.quaternary : textBase.secondary;
+  const supportTextColor = componentDisabled ? textBase.quaternary : textBase.secondary;
   const helperColor =
     componentDisabled
       ? textBase.quaternary
       : target === 'destructive'
       ? textStatus.destructive
-      : textBase.tertiary;
+      : textBase.secondary;
 
   // Per Figma carbonscope: form-field controls render flat, no elevation
   // shadow. Focus ring still applies elsewhere via the focused state.
@@ -580,6 +569,10 @@ export const SelectInput = /* @__PURE__ */ forwardRef<HTMLButtonElement, SelectI
 
   const moveActiveOption = (index: number) => {
     const lastIndex = normalizedItems.length - 1;
+    if (lastIndex === -1) {
+      return;
+    }
+
     scrollToActiveRef.current = true;
     setActiveOptionId(normalizedItems[Math.min(Math.max(index, 0), lastIndex)].id);
   };
@@ -692,18 +685,24 @@ export const SelectInput = /* @__PURE__ */ forwardRef<HTMLButtonElement, SelectI
     return () => document.removeEventListener('pointerdown', handlePointerDown);
   });
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     if (isOpen && scrollToActiveRef.current) {
       scrollToActiveRef.current = false;
       activeOptionRef.current?.scrollIntoView({ block: 'nearest' });
     }
   }, [isOpen, activeOptionId]);
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     if (isOpen) {
       syncMenuScroll();
     }
   }, [isOpen, normalizedItems, syncMenuScroll]);
+
+  useTopLayer(isOpen && interactive, fieldRef, menuRef, (anchor, menu) => ({
+    ...placeMenu(anchor, menu, { offset: sizeStyle.dropdownTop }),
+    left: anchor.left,
+    width: anchor.width,
+  }));
 
   const menuScrollable = menuScroll.scroll > menuScroll.client + 1;
   const scrollTrack = Math.max(menuScroll.client - SCROLL_TRACK_INSET * 2, 0);
@@ -772,17 +771,17 @@ export const SelectInput = /* @__PURE__ */ forwardRef<HTMLButtonElement, SelectI
                 backgroundColor: getChipBackground(item.id),
                 paddingInline: spacing.primitive['3'],
                 paddingBlock: spacing.scale['2'],
-                flexShrink: 0,
+                minWidth: 0,
               }}
             >
               <span
                 style={{
                   ...captionMMediumTypography,
                   color: getChipTextColor(item.id),
-                  whiteSpace: 'nowrap',
+                  ...ELLIPSIS,
                 }}
               >
-                {item.label.split(' ')[0]}
+                {item.label}
               </span>
             </div>
           ))}
@@ -795,7 +794,7 @@ export const SelectInput = /* @__PURE__ */ forwardRef<HTMLButtonElement, SelectI
                 whiteSpace: 'nowrap',
               }}
             >
-              +{remainingChipCount} more
+              +{remainingChipCount}
             </span>
           ) : null}
         </div>
@@ -866,7 +865,7 @@ export const SelectInput = /* @__PURE__ */ forwardRef<HTMLButtonElement, SelectI
 
   // The visible label names the field. Without one, `label` or a generic name is announced.
   const labelledBy = triggerAriaLabel === undefined && showLabel && label ? labelId : undefined;
-  const accessibleName = triggerAriaLabel ?? (labelledBy ? undefined : labelProp || 'Select input');
+  const accessibleName = triggerAriaLabel ?? (labelledBy ? undefined : label || 'Select input');
   const activeOptionIndex = normalizedItems.findIndex((item) => item.id === activeOptionId);
 
   // A `<button>` never sends a value with its form, so a `name` adds one hidden field per selected item.
@@ -932,12 +931,13 @@ export const SelectInput = /* @__PURE__ */ forwardRef<HTMLButtonElement, SelectI
             }}
           >
             <span style={{ color: textBase.primary, ...mediumTypography }}>{label}</span>
-            <span style={{ color: textBase.tertiary, ...mediumTypography }}>{optionalLabel}</span>
+            {optionalLabel ? <span style={{ color: textBase.secondary, ...mediumTypography }}>{optionalLabel}</span> : null}
           </div>
         </div>
       ) : null}
 
       <div
+        ref={fieldRef}
         style={{
           width: '100%',
           position: 'relative',
@@ -948,6 +948,7 @@ export const SelectInput = /* @__PURE__ */ forwardRef<HTMLButtonElement, SelectI
       >
         {isOpen ? (
           <div
+            ref={menuRef}
             id={menuId}
             role="listbox"
             aria-label={accessibleName}
@@ -969,6 +970,9 @@ export const SelectInput = /* @__PURE__ */ forwardRef<HTMLButtonElement, SelectI
               borderRadius: sizeStyle.fieldRadius,
               boxShadow: shadows.elevation.lg.css,
               overflow: 'hidden',
+              margin: spacing.scale['0'],
+              padding: spacing.scale['0'],
+              color: 'inherit',
             }}
           >
             <div
@@ -989,6 +993,20 @@ export const SelectInput = /* @__PURE__ */ forwardRef<HTMLButtonElement, SelectI
                 scrollbarWidth: 'none',
               }}
             >
+            {normalizedItems.length === 0 ? (
+              <span
+                role="presentation"
+                style={{
+                  ...fieldTypography,
+                  color: textBase.secondary,
+                  paddingInline: spacing.scale['12'],
+                  paddingBlock: spacing.scale['8'],
+                }}
+              >
+                {emptyText}
+              </span>
+            ) : null}
+
             {normalizedItems.map((item, index) => {
               const selected = type === 'multi-select' ? selectedIds.includes(item.id) : item.id === selectedId;
               const activeBackground = selected || activeOptionId === item.id ? colors.semantic.theme.background.button.tertiary : palette.base.transparent;
@@ -1041,7 +1059,9 @@ export const SelectInput = /* @__PURE__ */ forwardRef<HTMLButtonElement, SelectI
                       </span>
                     ) : null}
 
-                    <Avatar optionId={item.id} label={item.avatarLabel ?? item.label} src={item.avatarSrc} />
+                    {item.avatarLabel || item.avatarSrc ? (
+                      <Avatar optionId={item.id} label={item.avatarLabel ?? item.label} src={item.avatarSrc} />
+                    ) : null}
 
                     <span
                       style={{
@@ -1060,7 +1080,7 @@ export const SelectInput = /* @__PURE__ */ forwardRef<HTMLButtonElement, SelectI
                       <span style={{ ...fieldTypography, ...ELLIPSIS, flex: '0 1 auto', color: textBase.primary }}>
                         {item.label}
                         {item.supportText ? (
-                          <span style={{ ...captionMTypography, color: textBase.tertiary, marginLeft: spacing.scale['4'] }}>
+                          <span style={{ ...captionMTypography, color: textBase.secondary, marginLeft: spacing.scale['4'] }}>
                             {item.supportText}
                           </span>
                         ) : null}
@@ -1182,7 +1202,7 @@ export const SelectInput = /* @__PURE__ */ forwardRef<HTMLButtonElement, SelectI
             {type === 'avatar' ? (
               <Avatar
                 optionId={selectedItem?.id ?? 'option-1'}
-                label={selectedItem?.avatarLabel ?? 'AV'}
+                label={selectedItem?.avatarLabel ?? selectedItem?.label.slice(0, 1) ?? ''}
                 src={selectedItem?.avatarSrc}
                 dimmed={componentDisabled}
               />
@@ -1196,13 +1216,13 @@ export const SelectInput = /* @__PURE__ */ forwardRef<HTMLButtonElement, SelectI
 
             {renderTextContent()}
 
-            {showShortcutBadge ? <ShortcutBadge label={shortcutLabel} disabled={componentDisabled} /> : null}
+            {showShortcutBadge && shortcutLabel ? <ShortcutBadge label={shortcutLabel} disabled={componentDisabled} /> : null}
             {showTailIcon ? (tailIcon ? <>{tailIcon}</> : <InfoIcon color={triggerIconColor} />) : null}
           </div>
         </button>
       </div>
 
-      {showHelper ? (
+      {showHelper && helperText ? (
         <div
           style={{
             width: '100%',
@@ -1214,7 +1234,7 @@ export const SelectInput = /* @__PURE__ */ forwardRef<HTMLButtonElement, SelectI
           }}
         >
           <InfoIcon color={helperColor} size="sm" />
-          <span id={helperId} style={{ color: helperColor, ...fieldTypography, whiteSpace: 'nowrap' }}>{helperText}</span>
+          <span id={helperId} style={{ color: helperColor, ...fieldTypography }}>{helperText}</span>
         </div>
       ) : null}
 

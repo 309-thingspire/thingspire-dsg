@@ -59,7 +59,7 @@ const GAP: Record<TextContainerSize, number> = {
 
 const HEADLINE_COLOR = colors.semantic.theme.text.base.primary;
 const DESCRIPTION_COLOR = colors.semantic.theme.text.base.secondary;
-const CAPTION_COLOR = colors.semantic.theme.text.base.tertiary;
+const CAPTION_COLOR = colors.semantic.theme.text.base.secondary;
 
 function applyTypography(token: TypographyToken): React.CSSProperties {
   return {
@@ -89,9 +89,9 @@ function getAlignmentStyles(align: TextContainerAlign): React.CSSProperties {
 export function TextContainer({
   size = 'lg',
   align = 'left',
-  headline = 'Medium length headline',
-  description = 'Design better and spend less time without restricting creative freedom.',
-  caption = 'Caption',
+  headline,
+  description,
+  caption,
   showDescription = true,
   showCaption = true,
   width = spacing.scale['400'],
@@ -108,6 +108,7 @@ export function TextContainer({
       className={className}
       style={{
         width,
+        maxWidth: '100%',
         boxSizing: 'border-box',
         display: 'flex',
         flexDirection: 'column',
@@ -116,9 +117,11 @@ export function TextContainer({
         ...style,
       }}
     >
-      <p style={{ ...headlineStyle, color: HEADLINE_COLOR, width: '100%' }}>
-        {headline}
-      </p>
+      {headline ? (
+        <p style={{ ...headlineStyle, color: HEADLINE_COLOR, width: '100%' }}>
+          {headline}
+        </p>
+      ) : null}
       {showDescription && description ? (
         <p style={{ ...descriptionStyle, color: DESCRIPTION_COLOR, width: '100%' }}>
           {description}

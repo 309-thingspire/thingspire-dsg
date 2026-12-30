@@ -20,4 +20,5 @@ export interface CheckboxProps {
   onCheckedChange?: (checked: boolean) => void;
   onClick?: () => void;
   ariaLabel?: string;
+  ariaDescribedBy?: string;
 }

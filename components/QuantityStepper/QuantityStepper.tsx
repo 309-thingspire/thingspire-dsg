@@ -1,6 +1,7 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { forwardRef, useImperativeHandle, useMemo, useRef, useState } from 'react';
 
 import { border, colors, radius, shadows, spacing, typography } from '../../style-tokens';
+import { isFocusVisible } from '../shared/focus-visible';
 
 import type { QuantityStepperProps, QuantityStepperShape, QuantityStepperSize, QuantityStepperState } from './QuantityStepper.types';
 
@@ -172,13 +173,13 @@ function StepActionButton({
   );
 }
 
-export function QuantityStepper({
+export const QuantityStepper = /* @__PURE__ */ forwardRef<HTMLDivElement, QuantityStepperProps>(function QuantityStepper({
   size = 'lg',
   shape = 'rounded',
   state,
   value,
-  defaultValue = spacing.scale['2'],
   min = spacing.scale['0'],
+  defaultValue = min,
   max = spacing.primitive['999'],
   step = spacing.scale['1'],
   disabled = false,
@@ -195,8 +196,9 @@ export function QuantityStepper({
   onBlur,
   onKeyDown,
   ...props
-}: QuantityStepperProps) {
+}, ref) {
   const rootRef = useRef<HTMLDivElement | null>(null);
+  useImperativeHandle(ref, () => rootRef.current as HTMLDivElement, []);
   const sizeConfig = SIZE_CONFIG[size];
   const isControlled = typeof value === 'number';
   const [internalValue, setInternalValue] = useState(defaultValue);
@@ -253,6 +255,7 @@ export function QuantityStepper({
       ref={rootRef}
       className={className}
       role="spinbutton"
+      aria-label="Quantity"
       aria-valuenow={currentValue}
       aria-valuemin={min}
       aria-valuemax={max}
@@ -272,7 +275,7 @@ export function QuantityStepper({
       }}
       onFocus={(event) => {
         if (!state && !disabled) {
-          setFocused(true);
+          setFocused(isFocusVisible(event.target));
         }
         onFocus?.(event);
       }}
@@ -348,5 +351,5 @@ export function QuantityStepper({
       />
     </div>
   );
-}
+});
 

@@ -43,6 +43,8 @@ export interface SelectInputProps extends Omit<HTMLAttributes<HTMLDivElement>, '
   leadIcon?: ReactNode;
   tailIcon?: ReactNode;
   items?: SelectInputItem[];
+  /** Shown in the open menu when `items` is empty. */
+  emptyText?: string;
   selectedId?: string;
   defaultSelectedId?: string;
   selectedIds?: string[];

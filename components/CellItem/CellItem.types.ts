@@ -29,4 +29,8 @@ export interface CellItemProps {
   onMouseLeave?: (event: MouseEvent<HTMLElement>) => void;
   onTailIcon1Click?: MouseEventHandler<HTMLButtonElement>;
   onTailIcon2Click?: MouseEventHandler<HTMLButtonElement>;
+  tailIcon1AriaLabel?: string;
+  tailIcon2AriaLabel?: string;
+  /** For a row that opens and closes a group below it. */
+  ariaExpanded?: boolean;
 }

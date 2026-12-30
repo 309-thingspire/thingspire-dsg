@@ -40,27 +40,27 @@ const ICON_PX = spacing.scale['20'];
 const DEFAULT_TAIL_ICONS = [
   {
     icon: <IconBellLine aria-hidden style={{ width: ICON_PX, height: ICON_PX, display: 'block' }} />,
-    ariaLabel: 'notifications',
+    ariaLabel: 'Notifications',
   },
   {
     icon: <IconMoreLine aria-hidden style={{ width: ICON_PX, height: ICON_PX, display: 'block' }} />,
-    ariaLabel: 'more',
+    ariaLabel: 'More',
   },
 ];
 
 export function User({
-  name = 'James',
-  handle = '@james',
+  name,
+  handle,
   avatarSrc,
   avatarFallback,
   showAvatar = true,
   showCaption = true,
   showLabel = true,
-  proBadge = true,
+  proBadge = false,
   proBadgeLabel = 'Pro',
   tailIcons,
-  showTailIcon1 = true,
-  showTailIcon2 = true,
+  showTailIcon1 = false,
+  showTailIcon2 = false,
   className,
   style,
   onMouseEnter,
@@ -88,6 +88,7 @@ export function User({
       }}
       style={{
         width: SIDEBAR_WIDTH,
+        maxWidth: '100%',
         boxSizing: 'border-box',
         display: 'flex',
         alignItems: 'center',
@@ -198,7 +199,7 @@ export function User({
               ) : null}
             </div>
           ) : null}
-          {showCaption ? (
+          {showCaption && handle ? (
             <span
               style={{
                 fontFamily: captionTypography.fontFamily,
@@ -221,6 +222,7 @@ export function User({
           key={`tail-${index}`}
           size="lg"
           icon={entry.icon}
+          ariaLabel={entry.ariaLabel}
           interactive={Boolean(entry.onClick)}
           onClick={entry.onClick}
         />

@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { forwardRef, useState } from 'react';
 
 import { border, colors, radius, shadows, spacing } from '../../style-tokens';
+import { isFocusVisible } from '../shared/focus-visible';
 
 import type { RadioProps, RadioSize, RadioVisualState } from './Radio.types';
 
@@ -49,7 +50,7 @@ function resolveVisualState(
   return 'default';
 }
 
-export function Radio({
+export const Radio = /* @__PURE__ */ forwardRef<HTMLButtonElement, RadioProps>(function Radio({
   id,
   name,
   value,
@@ -62,7 +63,8 @@ export function Radio({
   onCheckedChange,
   onClick,
   ariaLabel,
-}: RadioProps) {
+  ariaDescribedBy,
+}, ref) {
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
 
@@ -146,6 +148,7 @@ export function Radio({
   return (
     <>
       <button
+        ref={ref}
         id={id}
         name={name}
         value={value}
@@ -153,11 +156,12 @@ export function Radio({
         role="radio"
         aria-checked={checked}
         aria-label={ariaLabel}
+        aria-describedby={ariaDescribedBy}
         disabled={isDisabled}
         onClick={handleSelect}
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
-        onFocus={() => setFocused(true)}
+        onFocus={(event) => setFocused(isFocusVisible(event.target))}
         onBlur={() => setFocused(false)}
         className={className}
         style={{
@@ -195,4 +199,4 @@ export function Radio({
       {sendsValue ? <input type="hidden" name={name} value={value ?? 'on'} /> : null}
     </>
   );
-}
+});

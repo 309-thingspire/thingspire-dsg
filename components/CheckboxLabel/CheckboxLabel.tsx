@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { forwardRef, useId, useState } from 'react';
 
 import { colors, spacing, typography } from '../../style-tokens';
+import { isFocusVisible } from '../shared/focus-visible';
 
 import { Checkbox } from '../Checkbox/Checkbox';
 import type { CheckboxType, CheckboxVisualState } from '../Checkbox/Checkbox.types';
@@ -91,21 +92,24 @@ function getNextType(type: CheckboxLabelType): CheckboxLabelType {
   return 'checked';
 }
 
-export function CheckboxLabel({
+export const CheckboxLabel = /* @__PURE__ */ forwardRef<HTMLButtonElement, CheckboxLabelProps>(function CheckboxLabel({
   id,
+  name,
+  value,
   className,
   style,
   size = 'sm',
   type = 'default',
   state,
-  label = 'Checkbox label',
-  caption = 'Caption',
+  label,
+  caption,
   showCaption = true,
   disabled = false,
   onTypeChange,
-}: CheckboxLabelProps) {
+}, ref) {
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
+  const captionId = useId();
 
   const config = SIZE_CONFIG[size];
   const visualState = resolveVisualState(state, disabled, hovered, focused);
@@ -119,28 +123,15 @@ export function CheckboxLabel({
     onTypeChange?.(getNextType(type));
   };
 
+  // The Checkbox is the only control. `<label>` passes a click on the text on to it, so there is one tab stop
+  // and one call per click.
   return (
-    <div
+    <label
       id={id}
-      role="checkbox"
-      aria-checked={type === 'indeterminate' ? 'mixed' : type === 'checked'}
-      aria-disabled={isDisabled || undefined}
-      tabIndex={isDisabled ? -1 : 0}
-      onClick={handleToggle}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      onFocus={() => setFocused(true)}
+      onFocus={(event) => setFocused(isFocusVisible(event.target))}
       onBlur={() => setFocused(false)}
-      onKeyDown={(event) => {
-        if (isDisabled) {
-          return;
-        }
-
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault();
-          handleToggle();
-        }
-      }}
       className={className}
       style={{
         display: 'inline-flex',
@@ -162,15 +153,17 @@ export function CheckboxLabel({
         }}
       >
         <Checkbox
+          ref={ref}
+          name={name}
+          value={value}
           size={size}
           type={toCheckboxType(type)}
           checked={toCheckboxChecked(type)}
           state={visualState}
           disabled={isDisabled}
-          onCheckedChange={() => {
-            handleToggle();
-          }}
+          onCheckedChange={handleToggle}
           ariaLabel={label}
+          ariaDescribedBy={showCaption && caption ? captionId : undefined}
         />
       </span>
 
@@ -193,8 +186,9 @@ export function CheckboxLabel({
           {label}
         </span>
 
-        {showCaption ? (
+        {showCaption && caption ? (
           <span
+            id={captionId}
             style={{
               color: textBase.secondary,
               ...toTypographyStyle(config.captionTypography),
@@ -204,6 +198,6 @@ export function CheckboxLabel({
           </span>
         ) : null}
       </span>
-    </div>
+    </label>
   );
-}
+});

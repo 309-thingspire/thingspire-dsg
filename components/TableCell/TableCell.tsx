@@ -19,24 +19,7 @@ import type {
 const palette = colors.primitive.palette;
 const textBase = colors.semantic.theme.text.base;
 
-const DEFAULT_LEAD_TITLE = 'Title';
-const DEFAULT_LEAD_CAPTION = 'Caption';
-const DEFAULT_BADGE_LABEL = 'Badge';
 
-const DEFAULT_BADGES: TableCellBadgeItem[] = [
-  { label: 'Badge', tone: 'blue' },
-  { label: 'Badge', tone: 'green' },
-  { label: '+2', tone: 'gray' },
-];
-
-const DEFAULT_AVATARS: TableCellAvatarItem[] = [
-  { id: 'avatar-1', label: 'A', tone: 'purple' },
-  { id: 'avatar-2', label: 'B', tone: 'orange' },
-  { id: 'avatar-3', label: 'C', tone: 'blue' },
-  { id: 'avatar-4', label: 'D', tone: 'gray' },
-];
-
-const DEFAULT_CHART_POINTS: number[] = [14, 14, 24, 46, 40, 56, 82];
 const HUNDRED = spacing.scale['40'] + spacing.scale['40'] + spacing.scale['20'];
 
 type SizeConfig = {
@@ -428,6 +411,7 @@ function IconButton({
   disabled,
   onClick,
   icon,
+  ariaLabel,
   gap,
 }: {
   padding: number;
@@ -435,11 +419,13 @@ function IconButton({
   disabled: boolean;
   onClick?: () => void;
   icon: React.ReactNode;
+  ariaLabel: string;
   gap: number;
 }) {
   return (
     <button
       type="button"
+      aria-label={ariaLabel}
       disabled={disabled}
       onClick={!disabled ? onClick : undefined}
       style={{
@@ -516,8 +502,11 @@ function AvatarItem({
 }
 
 function renderChart(points: number[]) {
-  const normalized = points.length >= 2 ? points : DEFAULT_CHART_POINTS;
-  const clamped = normalized.map((point) => Math.max(spacing.scale['0'], Math.min(HUNDRED, point)));
+  if (points.length < 2) {
+    return null;
+  }
+
+  const clamped = points.map((point) => Math.max(spacing.scale['0'], Math.min(HUNDRED, point)));
   const step = 100 / (clamped.length - 1);
 
   const linePoints = clamped
@@ -549,7 +538,7 @@ function renderTextBlock({
   stretched,
 }: {
   title: string;
-  caption: string;
+  caption?: string;
   showCaption: boolean;
   direction: TableCellDirection;
   stretched: boolean;
@@ -603,13 +592,11 @@ export function TableCell({
   direction = 'left',
   disabled = false,
 
-  title = DEFAULT_LEAD_TITLE,
-  caption = DEFAULT_LEAD_CAPTION,
+  title = '',
+  caption,
   showCaption,
 
   showLeadIcon = false,
-  showTailButton = true,
-  showAvatar = true,
   leadIcon,
   tailIcon,
 
@@ -624,17 +611,28 @@ export function TableCell({
   buttonGroupPrimaryIcon,
   buttonGroupSecondaryIcon,
 
-  badgeLabel = DEFAULT_BADGE_LABEL,
+  badgeLabel,
   badges,
 
-  avatarLabel = 'A',
+  avatarLabel,
   avatarSrc,
+  showAvatar = Boolean(avatarLabel || avatarSrc),
   avatars,
-  avatarOverflowLabel = '+5',
+  avatarOverflowLabel,
 
   progressValue = spacing.scale['48'] + spacing.scale['2'],
   progressLabel,
   chartPoints,
+  onTailButtonClick,
+  onButtonClick,
+  onButtonGroupPrimaryClick,
+  onButtonGroupSecondaryClick,
+  showTailButton = Boolean(tailIcon || onTailButtonClick),
+  tailButtonAriaLabel = 'More',
+  buttonAriaLabel = 'More',
+  buttonGroupPrimaryAriaLabel = 'Refresh',
+  buttonGroupSecondaryAriaLabel = 'Delete',
+  controlAriaLabel,
 }: TableCellProps) {
   const config = SIZE_CONFIG[size];
   const rowHeight = config.rowHeight;
@@ -644,6 +642,10 @@ export function TableCell({
   const resolvedProgress = Math.max(spacing.scale['0'], Math.min(HUNDRED, progressValue));
 
   const resolvedShowCaption = (() => {
+    if (!caption) {
+      return false;
+    }
+
     if (typeof showCaption === 'boolean') {
       return showCaption;
     }
@@ -672,9 +674,9 @@ export function TableCell({
                 padding: config.leadIconPadding,
                 borderStyle: 'solid',
                 borderWidth: config.leadIconContainerBorderWidth,
-                borderColor: config.leadIconHasContainer ? palette.gray['2a'] : palette.base.transparent,
+                borderColor: config.leadIconHasContainer ? colors.semantic.theme.background.button.tertiaryHover : palette.base.transparent,
                 borderRadius: config.leadIconHasContainer ? radius.scale.full : radius.scale['0'],
-                backgroundColor: palette.base.white,
+                backgroundColor: colors.semantic.theme.background.surface.default,
                 flexShrink: spacing.scale['0'],
               }}
             >
@@ -693,7 +695,7 @@ export function TableCell({
             }}
           >
             {showAvatar ? (
-              <AvatarItem size={config.leadAvatarSize} label={avatarLabel} imageSrc={avatarSrc} tone="gray" />
+              <AvatarItem size={config.leadAvatarSize} label={avatarLabel ?? ''} imageSrc={avatarSrc} tone="gray" />
             ) : null}
 
             <div
@@ -736,7 +738,8 @@ export function TableCell({
               padding={config.iconButtonPadding}
               radiusValue={config.iconButtonRadius}
               disabled={disabled}
-              onClick={undefined}
+              onClick={onTailButtonClick}
+              ariaLabel={tailButtonAriaLabel}
               icon={tailIcon ?? <VerticalDotsIcon size={config.iconSize} color={textBase.secondary} />}
               gap={config.iconButtonGap}
             />
@@ -761,7 +764,8 @@ export function TableCell({
           padding={config.iconButtonPadding}
           radiusValue={config.iconButtonRadius}
           disabled={disabled}
-          onClick={undefined}
+          onClick={onButtonClick}
+          ariaLabel={buttonAriaLabel}
           icon={buttonIcon ?? <VerticalDotsIcon size={config.iconSize} color={textBase.secondary} />}
           gap={config.iconButtonGap}
         />
@@ -813,7 +817,7 @@ export function TableCell({
             checked={checked}
             disabled={disabled}
             onCheckedChange={onCheckedChange}
-            ariaLabel="Table cell checkbox"
+            ariaLabel={controlAriaLabel ?? 'Table cell checkbox'}
           />
         </span>
       );
@@ -836,7 +840,7 @@ export function TableCell({
             checked={radioChecked}
             disabled={disabled}
             onCheckedChange={onRadioCheckedChange}
-            ariaLabel="Table cell radio"
+            ariaLabel={controlAriaLabel ?? 'Table cell radio'}
           />
         </span>
       );
@@ -849,7 +853,8 @@ export function TableCell({
             padding={config.iconButtonPadding}
             radiusValue={config.iconButtonRadius}
             disabled={disabled}
-            onClick={undefined}
+            onClick={onButtonGroupPrimaryClick}
+            ariaLabel={buttonGroupPrimaryAriaLabel}
             icon={buttonGroupPrimaryIcon ?? <RefreshIcon size={config.iconSize} color={textBase.secondary} />}
             gap={config.iconButtonGap}
           />
@@ -857,7 +862,8 @@ export function TableCell({
             padding={config.iconButtonPadding}
             radiusValue={config.iconButtonRadius}
             disabled={disabled}
-            onClick={undefined}
+            onClick={onButtonGroupSecondaryClick}
+            ariaLabel={buttonGroupSecondaryAriaLabel}
             icon={buttonGroupSecondaryIcon ?? <TrashIcon size={config.iconSize} color={textBase.secondary} />}
             gap={config.iconButtonGap}
           />
@@ -931,7 +937,7 @@ export function TableCell({
     }
 
     if (type === 'badgeGroup') {
-      const items = badges && badges.length > 0 ? badges : DEFAULT_BADGES;
+      const items = badges ?? [];
 
       return (
         <>
@@ -964,7 +970,7 @@ export function TableCell({
       return (
         <AvatarItem
           size={config.avatarSize}
-          label={avatarLabel}
+          label={avatarLabel ?? ''}
           tone="gray"
           imageSrc={avatarSrc}
         />
@@ -972,7 +978,7 @@ export function TableCell({
     }
 
     if (type === 'avatarGroup') {
-      const items = avatars && avatars.length > 0 ? avatars : DEFAULT_AVATARS;
+      const items = avatars ?? [];
 
       return (
         <div
@@ -993,7 +999,7 @@ export function TableCell({
                 borderRadius: radius.scale.full,
                 borderStyle: 'solid',
                 borderWidth: border.width['2'],
-                borderColor: palette.base.white,
+                borderColor: colors.semantic.theme.background.surface.default,
                 marginRight: -config.avatarGroupOverlap,
                 overflow: 'hidden',
                 display: 'inline-flex',
@@ -1018,7 +1024,7 @@ export function TableCell({
               borderRadius: radius.scale.full,
               borderStyle: 'solid',
               borderWidth: border.width['2'],
-              borderColor: palette.base.white,
+              borderColor: colors.semantic.theme.background.surface.default,
               marginRight: -config.avatarGroupOverlap,
               display: 'inline-flex',
               alignItems: 'center',
@@ -1053,7 +1059,7 @@ export function TableCell({
             style={{
               height: spacing.scale['8'],
               borderRadius: radius.scale.full,
-              backgroundColor: palette.gray['2'],
+              backgroundColor: colors.semantic.theme.background.surface.neutralSubtle,
               overflow: 'hidden',
               minWidth: spacing.scale['0'],
               flex: '1 0 0',
@@ -1089,7 +1095,7 @@ export function TableCell({
 
     return (
       <div style={{ width: '100%', height: '100%', minWidth: spacing.scale['0'], minHeight: spacing.scale['0'] }}>
-        {renderChart(chartPoints ?? DEFAULT_CHART_POINTS)}
+        {renderChart(chartPoints ?? [])}
       </div>
     );
   })();

@@ -3,6 +3,7 @@
 import React, { useState, type ReactNode } from 'react';
 
 import { border, colors, radius, spacing, typography } from '../../style-tokens';
+import { handleTabListKeyDown } from '../shared/tab-keys';
 import { IconMoreLine, IconSearchLine } from '../icons';
 
 import type {
@@ -37,7 +38,7 @@ const captionTextStyle: React.CSSProperties = {
   fontWeight: captionMRegular.fontWeight,
   lineHeight: `${captionMRegular.lineHeight}px`,
   letterSpacing: `${captionMRegular.letterSpacing}px`,
-  color: colors.semantic.theme.text.base.tertiary,
+  color: colors.semantic.theme.text.base.secondary,
   margin: 0,
   flex: '1 0 0',
   minWidth: 0,
@@ -49,7 +50,7 @@ const placeholderTextStyle: React.CSSProperties = {
   fontWeight: captionLRegular.fontWeight,
   lineHeight: `${captionLRegular.lineHeight}px`,
   letterSpacing: `${captionLRegular.letterSpacing}px`,
-  color: colors.semantic.theme.text.base.tertiary,
+  color: colors.semantic.theme.text.base.secondary,
   margin: 0,
   flex: '1 0 0',
   minWidth: 0,
@@ -92,12 +93,6 @@ const segmentedTextStyle: React.CSSProperties = {
   textAlign: 'center',
 };
 
-const DEFAULT_TAGS = ['Best sellers', 'Pro access', 'UI Kits', 'Framer'];
-const DEFAULT_SEGMENTED_TABS: AdditionalContentSegmentedTab[] = [
-  { id: 'tab-1', label: 'Label' },
-  { id: 'tab-2', label: 'Label', badge: '12' },
-];
-
 function getContainerPadding(type: AdditionalContentProps['type']): React.CSSProperties {
   if (type === 'divider') {
     return { paddingInline: spacing.scale['0'], paddingBlock: spacing.scale['4'] };
@@ -131,7 +126,7 @@ function Tag({ children }: { children: ReactNode }) {
 }
 
 function Segmented({
-  tabs = DEFAULT_SEGMENTED_TABS,
+  tabs = [],
   activeId,
   defaultActiveId,
   onChange,
@@ -143,7 +138,7 @@ function Segmented({
 }) {
   const isControlled = typeof activeId === 'string';
   const [internalActive, setInternalActive] = useState(
-    () => defaultActiveId ?? tabs[1]?.id ?? tabs[0]?.id ?? '',
+    () => defaultActiveId ?? tabs[0]?.id ?? '',
   );
   const active = isControlled ? activeId! : internalActive;
 
@@ -155,6 +150,7 @@ function Segmented({
   return (
     <div
       role="tablist"
+      onKeyDown={handleTabListKeyDown}
       style={{
         flex: '1 0 0',
         minWidth: 0,
@@ -176,6 +172,7 @@ function Segmented({
             type="button"
             role="tab"
             aria-selected={isActive}
+            tabIndex={isActive ? 0 : -1}
             onClick={() => handleClick(id)}
             style={{
               flex: '1 0 0',
@@ -194,7 +191,6 @@ function Segmented({
               boxShadow: 'none',
               cursor: 'pointer',
               appearance: 'none',
-              outline: 'none',
             }}
           >
             <span
@@ -245,7 +241,7 @@ export function AdditionalContent({
   activeSegmentId,
   defaultActiveSegmentId,
   onSegmentChange,
-  buttonLabel = 'Button',
+  buttonLabel,
   doubleButtonIcon,
   onButtonClick,
   onDoubleButtonIconClick,
@@ -257,6 +253,7 @@ export function AdditionalContent({
 
   const baseStyle: React.CSSProperties = {
     width,
+    maxWidth: '100%',
     boxSizing: 'border-box',
     display: 'flex',
     alignItems: 'center',
@@ -283,7 +280,7 @@ export function AdditionalContent({
   if (type === 'label') {
     return (
       <div className={className} style={baseStyle}>
-        <p style={labelTextStyle}>{text ?? 'Label'}</p>
+        <p style={labelTextStyle}>{text}</p>
       </div>
     );
   }
@@ -292,7 +289,7 @@ export function AdditionalContent({
     return (
       <div className={className} style={{ ...baseStyle, alignItems: 'flex-start', gap: spacing.scale['4'] }}>
         <p style={captionTextStyle}>
-          {text ?? 'A caption is a brief description accompanying an illustration'}
+          {text}
         </p>
       </div>
     );
@@ -320,7 +317,6 @@ export function AdditionalContent({
             boxShadow: 'none',
             cursor: 'pointer',
             appearance: 'none',
-            outline: 'none',
             ...buttonTextStyle,
           }}
         >
@@ -349,7 +345,6 @@ export function AdditionalContent({
             color: colors.semantic.theme.text.base.primary,
             cursor: 'pointer',
             appearance: 'none',
-            outline: 'none',
             ...buttonTextStyle,
           }}
         >
@@ -370,7 +365,6 @@ export function AdditionalContent({
             borderStyle: 'none',
             cursor: 'pointer',
             appearance: 'none',
-            outline: 'none',
             color: colors.semantic.theme.text.base.secondary,
           }}
         >
@@ -403,7 +397,7 @@ export function AdditionalContent({
               display: 'inline-flex',
               alignItems: 'center',
               flexShrink: 0,
-              color: colors.semantic.theme.text.base.tertiary,
+              color: colors.semantic.theme.text.base.secondary,
             }}
           >
             <IconSearchLine
@@ -412,7 +406,9 @@ export function AdditionalContent({
             />
           </span>
           <input
+            data-dsg-input=""
             type="text"
+            aria-label={placeholder}
             value={searchValue}
             placeholder={placeholder}
             onChange={onSearchChange ? (event) => onSearchChange(event.target.value) : undefined}
@@ -424,7 +420,7 @@ export function AdditionalContent({
   }
 
   if (type === 'tags') {
-    const items = tags ?? DEFAULT_TAGS;
+    const items = tags ?? [];
     return (
       <div className={className} style={{ ...baseStyle, alignItems: 'flex-start' }}>
         <div

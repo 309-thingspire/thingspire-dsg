@@ -1,6 +1,7 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { forwardRef, useEffect, useMemo, useState } from 'react';
 
 import { border, colors, radius, shadows, spacing } from '../../style-tokens';
+import { isFocusVisible } from '../shared/focus-visible';
 
 import type { ToggleProps, ToggleSize, ToggleVisualState } from './Toggle.types';
 
@@ -89,7 +90,7 @@ function resolveKnobShadow(_visualState: ToggleVisualState): string {
   return 'none';
 }
 
-export function Toggle({
+export const Toggle = /* @__PURE__ */ forwardRef<HTMLButtonElement, ToggleProps>(function Toggle({
   size = 'md',
   checked,
   defaultChecked = false,
@@ -106,7 +107,7 @@ export function Toggle({
   onMouseLeave,
   style,
   ...rest
-}: ToggleProps) {
+}, ref) {
   const isControlled = checked !== undefined;
   const [internalChecked, setInternalChecked] = useState(defaultChecked);
   const [hovered, setHovered] = useState(false);
@@ -162,6 +163,7 @@ export function Toggle({
     <>
       <button
         {...rest}
+        ref={ref}
         name={name}
         value={value}
         form={form}
@@ -172,7 +174,7 @@ export function Toggle({
         disabled={isDisabled}
         onClick={handleToggle}
         onFocus={(event) => {
-          setFocused(true);
+          setFocused(isFocusVisible(event.target));
           onFocus?.(event);
         }}
         onBlur={(event) => {
@@ -224,6 +226,6 @@ export function Toggle({
       {sendsValue ? <input type="hidden" name={name} value={value ?? 'on'} form={form} /> : null}
     </>
   );
-}
+});
 
 export default Toggle;

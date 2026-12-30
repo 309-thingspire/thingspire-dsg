@@ -10,21 +10,14 @@ import type { BottomProps } from './Bottom.types';
 
 const SIDEBAR_WIDTH = spacing.primitive['256'] + spacing.scale['24'];
 
-const DEFAULT_CELLS = {
-  heading: 'Teamspaces',
-  items: Array.from({ length: 3 }, (_, index) => ({
-    id: `bottom-item-${index + 1}`,
-    label: 'Label',
-  })),
-};
-
 export function Bottom({
-  showCard = true,
-  showCells = true,
-  showUser = true,
   card,
-  cells = DEFAULT_CELLS,
+  cells,
   user,
+  showCard = Boolean(card),
+  showCells = true,
+  showUser = Boolean(user),
+  onCellClick,
   className,
   style,
 }: BottomProps) {
@@ -33,6 +26,7 @@ export function Bottom({
       className={className}
       style={{
         width: SIDEBAR_WIDTH,
+        maxWidth: '100%',
         boxSizing: 'border-box',
         display: 'flex',
         flexDirection: 'column',
@@ -43,7 +37,7 @@ export function Bottom({
     >
       {showCard ? <InfoCard type="lg" {...card} /> : null}
 
-      {showCells ? (
+      {showCells && cells ? (
         <div
           style={{
             width: '100%',
@@ -52,7 +46,7 @@ export function Bottom({
             alignItems: 'flex-start',
           }}
         >
-          <Additional type="caption" text={cells.heading} />
+          {cells.heading ? <Additional type="caption" text={cells.heading} /> : null}
           {cells.items.map((item, index) => (
             <CellItem
               key={item.id ?? `${cells.heading}-${index}`}
@@ -65,6 +59,7 @@ export function Bottom({
               badge={false}
               tailIcon1={false}
               tailIcon2={false}
+              onClick={onCellClick ? () => onCellClick(item.id ?? `${cells.heading}-${index}`) : undefined}
             />
           ))}
         </div>

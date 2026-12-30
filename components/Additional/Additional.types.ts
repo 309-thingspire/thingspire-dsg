@@ -8,6 +8,7 @@ export interface AdditionalProps {
   text?: string;
   tailIcon?: boolean;
   tailIconNode?: ReactNode;
+  tailIconAriaLabel?: string;
   buttons?: [string, string];
   className?: string;
   style?: CSSProperties;

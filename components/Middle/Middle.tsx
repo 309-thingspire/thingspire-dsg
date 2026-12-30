@@ -8,23 +8,13 @@ import type { MiddleProps } from './Middle.types';
 
 const SIDEBAR_WIDTH = spacing.primitive['256'] + spacing.scale['24'];
 
-const DEFAULT_BLOCKS = [
-  {
-    id: 'block-1',
-    heading: 'Teamspaces',
-    items: Array.from({ length: 5 }, (_, index) => ({
-      id: `block-1-item-${index + 1}`,
-      label: 'Label',
-    })),
-  },
-];
-
-export function Middle({ blocks = DEFAULT_BLOCKS, className, style, onItemClick }: MiddleProps) {
+export function Middle({ blocks = [], className, style, onItemClick }: MiddleProps) {
   return (
     <div
       className={className}
       style={{
         width: SIDEBAR_WIDTH,
+        maxWidth: '100%',
         boxSizing: 'border-box',
         display: 'flex',
         flexDirection: 'column',
@@ -45,7 +35,7 @@ export function Middle({ blocks = DEFAULT_BLOCKS, className, style, onItemClick 
               alignItems: 'flex-start',
             }}
           >
-            <Additional type="caption" text={block.heading} />
+            {block.heading ? <Additional type="caption" text={block.heading} /> : null}
             {block.items.map((item, itemIndex) => {
               const itemId = item.id ?? `${blockId}-item-${itemIndex}`;
               return (

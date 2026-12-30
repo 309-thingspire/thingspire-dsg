@@ -1,6 +1,7 @@
 import React, { forwardRef, useState } from 'react';
 
 import { border, colors, radius, shadows, spacing } from '../../style-tokens';
+import { isFocusVisible } from '../shared/focus-visible';
 
 import type { CheckboxProps, CheckboxSize, CheckboxType, CheckboxVisualState } from './Checkbox.types';
 
@@ -109,7 +110,7 @@ function resolveChecked(type: CheckboxType, checked: boolean): boolean {
   return checked;
 }
 
-function resolveIcon(type: CheckboxType, checked: boolean): 'check' | 'minus' | null {
+function resolveIcon(type: CheckboxType, checked: boolean): CheckboxIcon {
   if (type === 'indeterminate') {
     return 'minus';
   }
@@ -117,30 +118,11 @@ function resolveIcon(type: CheckboxType, checked: boolean): 'check' | 'minus' | 
   return checked ? 'check' : null;
 }
 
-export const Checkbox = /* @__PURE__ */ forwardRef<HTMLButtonElement, CheckboxProps>(function Checkbox({
-  id,
-  name,
-  value,
-  className,
-  style,
-  size = 'sm',
-  type = 'default',
-  checked = false,
-  state,
-  disabled = false,
-  onCheckedChange,
-  onClick,
-  ariaLabel,
-}, ref) {
-  const [hovered, setHovered] = useState(false);
-  const [focused, setFocused] = useState(false);
+type CheckboxIcon = 'check' | 'minus' | null;
 
-  const controlledChecked = resolveChecked(type, checked);
-  const visualState = resolveVisualState(state, disabled, hovered, focused);
+function getBoxStyle(size: CheckboxSize, icon: CheckboxIcon, visualState: CheckboxVisualState): React.CSSProperties {
+  const { boxSize } = SIZE_CONFIG[size];
   const isDisabled = visualState === 'disabled';
-  const icon = resolveIcon(type, controlledChecked);
-
-  const config = SIZE_CONFIG[size];
 
   const backgroundColor = (() => {
     if (isDisabled) {
@@ -182,6 +164,89 @@ export const Checkbox = /* @__PURE__ */ forwardRef<HTMLButtonElement, CheckboxPr
     return 'none';
   })();
 
+  return {
+    width: boxSize,
+    height: boxSize,
+    display: 'grid',
+    placeItems: 'center',
+    padding: spacing.scale['0'],
+    margin: spacing.scale['0'],
+    borderStyle: 'solid',
+    borderWidth: icon || isDisabled ? border.width['0'] : border.width['1'],
+    borderColor,
+    borderRadius: radius.scale.xs,
+    backgroundColor,
+    boxShadow,
+    cursor: isDisabled ? 'not-allowed' : 'pointer',
+    boxSizing: 'border-box',
+  };
+}
+
+function BoxIcon({ size, icon, disabled }: { size: CheckboxSize; icon: CheckboxIcon; disabled: boolean }) {
+  if (!icon) {
+    return null;
+  }
+
+  const config = SIZE_CONFIG[size];
+
+  return (
+    <span
+      aria-hidden="true"
+      style={{
+        display: 'inline-flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        width: spacing.scale['8'],
+        height: icon === 'check' ? config.iconCheckHeight : config.iconMinusHeight,
+        // Ink mark on the lime checked fill; white on the gray disabled fill.
+        color: disabled ? textBase.staticWhite : colors.semantic.theme.text.button.primary,
+        overflow: 'visible',
+      }}
+    >
+      {icon === 'check' ? <CheckGlyph /> : <MinusGlyph />}
+    </span>
+  );
+}
+
+/** Only the drawing of a checkbox, for a row that is itself the control, like an option of a menu. */
+export function CheckboxMark({
+  size = 'sm',
+  checked = false,
+  state = 'default',
+}: Pick<CheckboxProps, 'size' | 'checked' | 'state'>) {
+  const icon = resolveIcon('default', checked);
+
+  return (
+    <span aria-hidden="true" style={{ ...getBoxStyle(size, icon, state), cursor: 'inherit' }}>
+      <BoxIcon size={size} icon={icon} disabled={state === 'disabled'} />
+    </span>
+  );
+}
+
+export const Checkbox = /* @__PURE__ */ forwardRef<HTMLButtonElement, CheckboxProps>(function Checkbox({
+  id,
+  name,
+  value,
+  className,
+  style,
+  size = 'sm',
+  type = 'default',
+  checked = false,
+  state,
+  disabled = false,
+  onCheckedChange,
+  onClick,
+  ariaLabel,
+  ariaDescribedBy,
+}, ref) {
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+
+  const controlledChecked = resolveChecked(type, checked);
+  const visualState = resolveVisualState(state, disabled, hovered, focused);
+  const isDisabled = visualState === 'disabled';
+  const icon = resolveIcon(type, controlledChecked);
+
   const handleToggle = () => {
     if (isDisabled) {
       return;
@@ -212,48 +277,17 @@ export const Checkbox = /* @__PURE__ */ forwardRef<HTMLButtonElement, CheckboxPr
         role="checkbox"
         aria-checked={type === 'indeterminate' ? 'mixed' : controlledChecked}
         aria-label={ariaLabel}
+        aria-describedby={ariaDescribedBy}
         disabled={isDisabled}
         onClick={handleToggle}
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
-        onFocus={() => setFocused(true)}
+        onFocus={(event) => setFocused(isFocusVisible(event.target))}
         onBlur={() => setFocused(false)}
         className={className}
-        style={{
-          width: config.boxSize,
-          height: config.boxSize,
-          display: 'grid',
-          placeItems: 'center',
-          padding: spacing.scale['0'],
-          margin: spacing.scale['0'],
-          borderStyle: 'solid',
-          borderWidth: icon || isDisabled ? border.width['0'] : border.width['1'],
-          borderColor,
-          borderRadius: radius.scale.xs,
-          backgroundColor,
-          boxShadow,
-          cursor: isDisabled ? 'not-allowed' : 'pointer',
-          boxSizing: 'border-box',
-          ...style,
-        }}
+        style={{ ...getBoxStyle(size, icon, visualState), ...style }}
       >
-        {icon ? (
-          <span
-            aria-hidden="true"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              width: spacing.scale['8'],
-              height: icon === 'check' ? config.iconCheckHeight : config.iconMinusHeight,
-              // Ink mark on the lime checked fill; white on the gray disabled fill.
-              color: isDisabled ? textBase.staticWhite : colors.semantic.theme.text.button.primary,
-              overflow: 'visible',
-            }}
-          >
-            {icon === 'check' ? <CheckGlyph /> : <MinusGlyph />}
-          </span>
-        ) : null}
+        <BoxIcon size={size} icon={icon} disabled={isDisabled} />
       </button>
 
       {sendsValue ? <input type="hidden" name={name} value={value ?? 'on'} /> : null}

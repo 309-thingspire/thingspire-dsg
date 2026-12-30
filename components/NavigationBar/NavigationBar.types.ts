@@ -32,6 +32,10 @@ export interface NavigationBarProps extends Omit<HTMLAttributes<HTMLElement>, 'o
   activeBottomLinkId?: string;
   searchPlaceholder?: string;
   searchShortcutLabel?: string;
+  searchValue?: string;
+  onSearchChange?: (value: string) => void;
+  /** Enter in the search field. */
+  onSearchSubmit?: (value: string) => void;
   ctaLabel?: string;
   helpLabel?: string;
   avatarSrc?: string;

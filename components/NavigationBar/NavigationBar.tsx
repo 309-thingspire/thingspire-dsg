@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 
 import { border, colors, radius, shadows, spacing, typography } from '../../style-tokens';
+import { placeMenu, useTopLayer } from '../shared/use-top-layer';
 import { IconArrowDownSLine, IconCheckLine, IconGlobalLine, IconMenuLine } from '../icons';
 import { AvatarFallbackSvg, ProAccessSvg, ThingspireWordmark } from './NavigationBar.assets';
 
@@ -38,39 +39,6 @@ const LOGO_VECTOR_HEIGHT = 21.204;
 const ICON_SIZE = spacing.scale['16'];
 const SEARCH_MAX_WIDTH = spacing.primitive['360'];
 
-const DEFAULT_MAIN_LINKS: NavigationBarLinkItem[] = [
-  { id: 'library', label: 'Library' },
-  { id: 'studio', label: 'Studio' },
-  { id: 'pronunciation-dictionary', label: 'Pronunciation Dictionary' },
-  { id: 'voice', label: 'Voice' },
-];
-
-const TYPE06_DEFAULT_LINKS: NavigationBarLinkItem[] = [
-  { id: 'explore', label: 'Explore' },
-  { id: 'pro-access', label: 'Pro Access', accent: true },
-];
-
-const TYPE07_DEFAULT_LINKS: NavigationBarLinkItem[] = [
-  { id: 'library', label: 'Library' },
-  { id: 'studio', label: 'Studio' },
-  { id: 'pronunciation-dictionary', label: 'Pronunciation Dictionary' },
-  { id: 'voice-cloning', label: 'Voice Cloning', hasChevron: true },
-];
-
-const TYPE02_DEFAULT_LANGUAGE_ITEMS: NavigationBarLanguageItem[] = [
-  { id: 'ko', label: '한국어' },
-  { id: 'en', label: 'English' },
-  { id: 'ja', label: '日本語' },
-  { id: 'zh', label: '中文' },
-];
-
-const TYPE08_DEFAULT_BOTTOM_LINKS: NavigationBarLinkItem[] = [
-  { id: 'library', label: 'Library' },
-  { id: 'studio', label: 'Studio', badgeText: '12' },
-  { id: 'pronunciation-dictionary', label: 'Pronunciation Dictionary' },
-  { id: 'voice-cloning', label: 'Voice Cloning', badgeText: '08' },
-];
-
 function toTypographyStyle(token: TypographyToken): CSSProperties {
   return {
     fontFamily: token.fontFamily,
@@ -83,34 +51,10 @@ function toTypographyStyle(token: TypographyToken): CSSProperties {
 
 function withFocusRing(baseShadow: string, interactionState: NavigationBarInteractionState, disabled: boolean): string {
   if (interactionState === 'focus' && !disabled) {
-    return `${baseShadow}, ${shadows.focusRing.light.css}`;
+    return baseShadow === 'none' ? shadows.focusRing.light.css : `${baseShadow}, ${shadows.focusRing.light.css}`;
   }
 
   return baseShadow;
-}
-
-function getMainLinks(type: NavigationBarType, links: NavigationBarLinkItem[] | undefined): NavigationBarLinkItem[] {
-  if (links && links.length > 0) {
-    return links;
-  }
-
-  if (type === '06') {
-    return TYPE06_DEFAULT_LINKS;
-  }
-
-  if (type === '07') {
-    return TYPE07_DEFAULT_LINKS;
-  }
-
-  return DEFAULT_MAIN_LINKS;
-}
-
-function getBottomLinks(bottomLinks: NavigationBarLinkItem[] | undefined): NavigationBarLinkItem[] {
-  if (bottomLinks && bottomLinks.length > 0) {
-    return bottomLinks;
-  }
-
-  return TYPE08_DEFAULT_BOTTOM_LINKS;
 }
 
 function IconImage({ children, size = ICON_SIZE }: { children: ReactNode; size?: number }) {
@@ -168,15 +112,21 @@ function SearchField({
   shortcutLabel,
   interactionState,
   disabled,
+  value,
+  onValueChange,
+  onSubmit,
 }: {
   placeholder: string;
-  shortcutLabel: string;
+  shortcutLabel?: string;
   interactionState: NavigationBarInteractionState;
   disabled: boolean;
+  value?: string;
+  onValueChange?: (value: string) => void;
+  onSubmit?: (value: string) => void;
 }) {
+  const [focused, setFocused] = useState(false);
   const fieldBorderColor = disabled ? colors.semantic.theme.background.surface.neutralSubtle : colors.semantic.theme.border.action.normal;
   const fieldBackground = disabled ? colors.semantic.theme.background.surface.neutral : colors.semantic.theme.background.surface.default;
-  const placeholderColor = disabled ? textBase.quaternary : textBase.tertiary;
   const shortcutColor = disabled ? textBase.quaternary : textBase.secondary;
 
   return (
@@ -185,7 +135,8 @@ function SearchField({
         width: '100%',
         maxWidth: SEARCH_MAX_WIDTH,
         minWidth: spacing.scale['144'],
-        boxShadow: interactionState === 'focus' && !disabled ? shadows.focusRing.light.css : 'none',
+        borderRadius: radius.scale.lg,
+        boxShadow: (focused || interactionState === 'focus') && !disabled ? shadows.focusRing.light.css : 'none',
       }}
     >
       <div
@@ -204,34 +155,55 @@ function SearchField({
           boxSizing: 'border-box',
         }}
       >
-        <span
+        <input
+          data-dsg-input=""
+          type="search"
+          aria-label={placeholder}
+          placeholder={placeholder}
+          disabled={disabled}
+          value={value}
+          onChange={(event) => onValueChange?.(event.target.value)}
+          onKeyDown={(event) => {
+            if (event.key === 'Enter' && !event.nativeEvent.isComposing) {
+              onSubmit?.(event.currentTarget.value);
+            }
+          }}
+          onFocus={() => setFocused(true)}
+          onBlur={() => setFocused(false)}
           style={{
             flex: '1 0 0',
+            width: '100%',
             minWidth: spacing.scale['0'],
-            color: placeholderColor,
+            margin: spacing.scale['0'],
+            padding: spacing.scale['0'],
+            border: 'none',
+            outline: 'none',
+            appearance: 'none',
+            background: 'transparent',
+            color: disabled ? textBase.quaternary : textBase.primary,
             ...toTypographyStyle(typography.scale.captionL.regular),
           }}
-        >
-          {placeholder}
-        </span>
+        />
 
-        <span
-          aria-hidden="true"
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            borderRadius: radius.scale.sm,
-            backgroundColor: disabled ? colors.semantic.theme.background.button.tertiaryHover : colors.semantic.theme.background.surface.neutralSubtle,
-            paddingInline: spacing.scale['8'],
-            paddingBlock: spacing.scale['2'],
-            color: shortcutColor,
-            ...toTypographyStyle(typography.scale.captionL.medium),
-            whiteSpace: 'nowrap',
-          }}
-        >
-          {shortcutLabel}
-        </span>
+        {shortcutLabel ? (
+          <span
+            aria-hidden="true"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              borderRadius: radius.scale.sm,
+              backgroundColor: disabled ? colors.semantic.theme.background.button.tertiaryHover : colors.semantic.theme.background.surface.neutralSubtle,
+              paddingInline: spacing.scale['8'],
+              paddingBlock: spacing.scale['2'],
+              color: shortcutColor,
+              ...toTypographyStyle(typography.scale.captionL.medium),
+              whiteSpace: 'nowrap',
+            }}
+          >
+            {shortcutLabel}
+          </span>
+        ) : null}
       </div>
     </div>
   );
@@ -437,7 +409,10 @@ interface NavigationBarType02Props {
   languageMenuOpen?: boolean;
   defaultLanguageMenuOpen: boolean;
   searchPlaceholder: string;
-  searchShortcutLabel: string;
+  searchShortcutLabel?: string;
+  searchValue?: string;
+  onSearchChange?: (value: string) => void;
+  onSearchSubmit?: (value: string) => void;
   onMenuClick?: () => void;
   onLanguageClick?: () => void;
   onLanguageMenuOpenChange?: (open: boolean) => void;
@@ -461,13 +436,16 @@ function NavigationBarType02({
   defaultLanguageMenuOpen,
   searchPlaceholder,
   searchShortcutLabel,
+  searchValue,
+  onSearchChange,
+  onSearchSubmit,
   onMenuClick,
   onLanguageClick,
   onLanguageMenuOpenChange,
   onLanguageChange,
   rest,
 }: NavigationBarType02Props) {
-  const resolvedItems = languageItems && languageItems.length > 0 ? languageItems : TYPE02_DEFAULT_LANGUAGE_ITEMS;
+  const resolvedItems = languageItems ?? [];
 
   const isSelectionControlled = typeof selectedLanguageId === 'string';
   const [internalSelectedId, setInternalSelectedId] = useState<string>(
@@ -484,6 +462,12 @@ function NavigationBarType02({
   const isOpen = isOpenControlled ? languageMenuOpen : internalOpen;
 
   const wrapperRef = useRef<HTMLDivElement | null>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const menuRef = useRef<HTMLUListElement | null>(null);
+
+  useTopLayer(isOpen, triggerRef, menuRef, (anchor, menu) =>
+    placeMenu(anchor, menu, { offset: anchor.height + spacing.scale['6'], align: 'right' }),
+  );
 
   const updateOpen = (next: boolean) => {
     if (!isOpenControlled) {
@@ -509,6 +493,7 @@ function NavigationBarType02({
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         updateOpen(false);
+        triggerRef.current?.focus();
       }
     };
 
@@ -541,8 +526,6 @@ function NavigationBarType02({
   const ghostBorderColor = palette.base.transparent;
   const languageTextColor = componentDisabled ? textBase.quaternary : textBase.secondary;
   const iconButtonColor = componentDisabled ? textBase.quaternary : textBase.secondary;
-  const placeholderText = searchPlaceholder === 'Search...' ? 'Placeholder' : searchPlaceholder;
-  const shortcutText = searchShortcutLabel === '/' ? '' : searchShortcutLabel;
   const triggerBackground = isOpen && !componentDisabled ? colors.semantic.theme.background.button.tertiary : palette.base.transparent;
 
   return (
@@ -595,7 +578,6 @@ function NavigationBarType02({
               color: iconButtonColor,
               cursor: componentDisabled ? 'default' : 'pointer',
               appearance: 'none',
-              outline: 'none',
               marginRight: spacing.scale['4'],
             }}
           >
@@ -619,17 +601,29 @@ function NavigationBarType02({
       >
         <div style={{ width: spacing.primitive['256'] + spacing.scale['24'] }}>
           <SearchField
-            placeholder={placeholderText}
-            shortcutLabel={shortcutText}
+            placeholder={searchPlaceholder}
+            shortcutLabel={searchShortcutLabel}
+            value={searchValue}
+            onValueChange={onSearchChange}
+            onSubmit={onSearchSubmit}
             interactionState={interactionState}
             disabled={componentDisabled}
           />
         </div>
 
-        <div ref={wrapperRef} style={{ position: 'relative' }}>
+        <div
+          ref={wrapperRef}
+          onBlur={(event) => {
+            // Tab past the last language.
+            if (isOpen && event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+              updateOpen(false);
+            }
+          }}
+          style={{ position: 'relative' }}
+        >
           <button
             type="button"
-            aria-haspopup="listbox"
+            ref={triggerRef}
             aria-expanded={isOpen}
             aria-disabled={componentDisabled || undefined}
             disabled={componentDisabled}
@@ -649,9 +643,7 @@ function NavigationBarType02({
               color: languageTextColor,
               cursor: componentDisabled ? 'default' : 'pointer',
               appearance: 'none',
-              outline: 'none',
               boxShadow: interactionState === 'focus' && !componentDisabled ? shadows.focusRing.light.css : 'none',
-              transition: 'background-color 120ms ease',
             }}
           >
             <IconGlobalLine
@@ -681,7 +673,7 @@ function NavigationBarType02({
 
           {isOpen ? (
             <ul
-              role="listbox"
+              ref={menuRef}
               aria-label="Language"
               style={{
                 position: 'absolute',
@@ -703,11 +695,10 @@ function NavigationBarType02({
               {resolvedItems.map((item) => {
                 const isActive = item.id === activeSelectedId;
                 return (
-                  <li key={item.id} role="presentation" style={{ margin: 0 }}>
+                  <li key={item.id} style={{ margin: 0 }}>
                     <button
                       type="button"
-                      role="option"
-                      aria-selected={isActive}
+                      aria-current={isActive ? 'true' : undefined}
                       onClick={() => handleItemClick(item.id)}
                       style={{
                         width: '100%',
@@ -724,7 +715,6 @@ function NavigationBarType02({
                         color: textBase.primary,
                         cursor: 'pointer',
                         appearance: 'none',
-                        outline: 'none',
                         textAlign: 'left',
                         ...toTypographyStyle(typography.scale.captionL.medium),
                       }}
@@ -781,9 +771,12 @@ export function NavigationBar({
   bottomLinks,
   activeBottomLinkId,
   searchPlaceholder = 'Search...',
-  searchShortcutLabel = '/',
-  ctaLabel = 'Try for free',
-  helpLabel = 'Help',
+  searchShortcutLabel,
+  searchValue,
+  onSearchChange,
+  onSearchSubmit,
+  ctaLabel,
+  helpLabel,
   avatarSrc,
   showMenuButton = true,
   languageLabel,
@@ -802,13 +795,14 @@ export function NavigationBar({
   ...props
 }: NavigationBarProps) {
   const componentDisabled = interactionState === 'disabled';
-  const resolvedMainLinks = getMainLinks(type, links);
-  const resolvedBottomLinks = getBottomLinks(bottomLinks);
+  const resolvedMainLinks = links ?? [];
+  const resolvedBottomLinks = bottomLinks ?? [];
   const resolvedActiveBottomLinkId =
-    activeBottomLinkId ?? resolvedBottomLinks[spacing.scale['1']]?.id ?? resolvedBottomLinks[spacing.scale['0']]?.id ?? '';
+    activeBottomLinkId ?? resolvedBottomLinks[0]?.id ?? '';
 
   const commonRootStyle: CSSProperties = {
     width,
+    maxWidth: '100%',
     boxSizing: 'border-box',
   };
 
@@ -830,6 +824,9 @@ export function NavigationBar({
         defaultLanguageMenuOpen={defaultLanguageMenuOpen}
         searchPlaceholder={searchPlaceholder}
         searchShortcutLabel={searchShortcutLabel}
+        searchValue={searchValue}
+        onSearchChange={onSearchChange}
+        onSearchSubmit={onSearchSubmit}
         onMenuClick={onMenuClick}
         onLanguageClick={onLanguageClick}
         onLanguageMenuOpenChange={onLanguageMenuOpenChange}
@@ -905,40 +902,42 @@ export function NavigationBar({
               justifyContent: 'flex-end',
             }}
           >
-            <button
-              type="button"
-              disabled={componentDisabled}
-              onClick={!componentDisabled ? onCtaClick : undefined}
-              aria-disabled={componentDisabled || undefined}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                borderStyle: 'solid',
-                borderWidth: border.width['0'],
-                borderRadius: radius.scale.lg,
-                backgroundColor: ctaBackground,
-                color: ctaTextColor,
-                paddingInline: spacing.scale['10'],
-                paddingBlock: spacing.scale['6'],
-                boxShadow: withFocusRing('none', interactionState, componentDisabled),
-                cursor: componentDisabled ? 'default' : 'pointer',
-              }}
-            >
-              <span
+            {ctaLabel ? (
+              <button
+                type="button"
+                disabled={componentDisabled}
+                onClick={!componentDisabled ? onCtaClick : undefined}
+                aria-disabled={componentDisabled || undefined}
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  paddingInline: spacing.scale['4'],
-                  paddingBlock: spacing.scale['0'],
-                  whiteSpace: 'nowrap',
-                  ...toTypographyStyle(typography.scale.captionL.medium),
+                  borderStyle: 'solid',
+                  borderWidth: border.width['0'],
+                  borderRadius: radius.scale.lg,
+                  backgroundColor: ctaBackground,
+                  color: ctaTextColor,
+                  paddingInline: spacing.scale['10'],
+                  paddingBlock: spacing.scale['6'],
+                  boxShadow: withFocusRing('none', interactionState, componentDisabled),
+                  cursor: componentDisabled ? 'default' : 'pointer',
                 }}
               >
-                {ctaLabel}
-              </span>
-            </button>
+                <span
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    paddingInline: spacing.scale['4'],
+                    paddingBlock: spacing.scale['0'],
+                    whiteSpace: 'nowrap',
+                    ...toTypographyStyle(typography.scale.captionL.medium),
+                  }}
+                >
+                  {ctaLabel}
+                </span>
+              </button>
+            ) : null}
           </div>
         </div>
       </header>
@@ -990,6 +989,9 @@ export function NavigationBar({
             <SearchField
               placeholder={searchPlaceholder}
               shortcutLabel={searchShortcutLabel}
+              value={searchValue}
+              onValueChange={onSearchChange}
+              onSubmit={onSearchSubmit}
               interactionState={interactionState}
               disabled={componentDisabled}
             />
@@ -1068,39 +1070,41 @@ export function NavigationBar({
             </div>
           </div>
 
-          <button
-            type="button"
-            disabled={componentDisabled}
-            onClick={!componentDisabled ? () => onBottomLinkClick?.('help') : undefined}
-            aria-disabled={componentDisabled || undefined}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: spacing.scale['6'],
-              borderStyle: 'solid',
-              borderWidth: border.width['0'],
-              backgroundColor: palette.base.transparent,
-              paddingInline: spacing.scale['0'],
-              paddingBlock: spacing.scale['0'],
-              color: helpTextColor,
-              cursor: componentDisabled ? 'default' : 'pointer',
-            }}
-          >
-            <span
+          {helpLabel ? (
+            <button
+              type="button"
+              disabled={componentDisabled}
+              onClick={!componentDisabled ? () => onBottomLinkClick?.('help') : undefined}
+              aria-disabled={componentDisabled || undefined}
               style={{
-                whiteSpace: 'nowrap',
-                textAlign: 'center',
-                ...toTypographyStyle(typography.scale.captionL.medium),
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: spacing.scale['6'],
+                borderStyle: 'solid',
+                borderWidth: border.width['0'],
+                backgroundColor: palette.base.transparent,
+                paddingInline: spacing.scale['0'],
+                paddingBlock: spacing.scale['0'],
+                color: helpTextColor,
+                cursor: componentDisabled ? 'default' : 'pointer',
               }}
             >
-              {helpLabel}
-            </span>
-            <IconArrowDownSLine
-              aria-hidden
-              style={{ width: ICON_SIZE, height: ICON_SIZE, display: 'block' }}
-            />
-          </button>
+              <span
+                style={{
+                  whiteSpace: 'nowrap',
+                  textAlign: 'center',
+                  ...toTypographyStyle(typography.scale.captionL.medium),
+                }}
+              >
+                {helpLabel}
+              </span>
+              <IconArrowDownSLine
+                aria-hidden
+                style={{ width: ICON_SIZE, height: ICON_SIZE, display: 'block' }}
+              />
+            </button>
+          ) : null}
         </div>
       </header>
     );
@@ -1201,6 +1205,9 @@ export function NavigationBar({
           <SearchField
             placeholder={searchPlaceholder}
             shortcutLabel={searchShortcutLabel}
+            value={searchValue}
+            onValueChange={onSearchChange}
+            onSubmit={onSearchSubmit}
             interactionState={interactionState}
             disabled={componentDisabled}
           />

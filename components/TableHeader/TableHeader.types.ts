@@ -16,4 +16,6 @@ export interface TableHeaderProps {
 
   onCheckboxCheckedChange?: (checked: boolean) => void;
   onSortClick?: () => void;
+  checkboxAriaLabel?: string;
+  sortAriaLabel?: string;
 }

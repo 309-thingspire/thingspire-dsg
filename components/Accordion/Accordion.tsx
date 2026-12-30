@@ -1,6 +1,7 @@
 import React, { useId, useMemo, useState } from 'react';
 
 import { border, colors, radius, shadows, spacing, typography } from '../../style-tokens';
+import { isFocusVisible } from '../shared/focus-visible';
 
 import type { AccordionProps, AccordionSize, AccordionVisualState } from './Accordion.types';
 
@@ -87,7 +88,7 @@ function resolveVisualStyle(expanded: boolean, interactionState: InteractionStat
       boxShadow: 'none',
       titleColor: textTokens.secondary,
       descriptionColor: textTokens.secondary,
-      iconColor: iconTokens.staticDarkSecondary,
+      iconColor: iconTokens.secondary,
     };
   }
 
@@ -98,7 +99,7 @@ function resolveVisualStyle(expanded: boolean, interactionState: InteractionStat
       boxShadow: shadows.focusRing.light.css,
       titleColor: textTokens.primary,
       descriptionColor: textTokens.secondary,
-      iconColor: iconTokens.staticDark,
+      iconColor: iconTokens.primary,
     };
   }
 
@@ -109,7 +110,7 @@ function resolveVisualStyle(expanded: boolean, interactionState: InteractionStat
       boxShadow: 'none',
       titleColor: textTokens.primary,
       descriptionColor: textTokens.secondary,
-      iconColor: iconTokens.staticDark,
+      iconColor: iconTokens.primary,
     };
   }
 
@@ -119,7 +120,7 @@ function resolveVisualStyle(expanded: boolean, interactionState: InteractionStat
     boxShadow: 'none',
     titleColor: textTokens.primary,
     descriptionColor: textTokens.secondary,
-    iconColor: iconTokens.staticDark,
+    iconColor: iconTokens.primary,
   };
 }
 
@@ -255,7 +256,7 @@ export function Accordion({
         onClick={onToggle}
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
-        onFocus={() => setFocused(true)}
+        onFocus={(event) => setFocused(isFocusVisible(event.target))}
         onBlur={() => setFocused(false)}
         style={{
           display: 'flex',

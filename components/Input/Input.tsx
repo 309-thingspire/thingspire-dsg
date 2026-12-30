@@ -182,6 +182,7 @@ function IconSlot({
         display: 'inline-flex',
         alignItems: 'center',
         justifyContent: 'center',
+        color: colors.semantic.theme.icon.base.primary,
         opacity: disabled ? 0.5 : 1,
         fontSize: size,
         lineHeight: 1,
@@ -201,27 +202,27 @@ export const Input = /* @__PURE__ */ forwardRef<HTMLInputElement, InputProps>(fu
   target = 'default',
   state,
   disabled = false,
-  label: labelProp,
-  optionalLabel = '(optional)',
-  helperText = 'Helper text',
-  placeholder = 'Placeholder',
+  label,
+  optionalLabel,
+  helperText,
+  placeholder,
   value,
   defaultValue = '',
-  externalLabel = 'Company',
+  externalLabel,
   buttonLabel = 'Button',
-  leadDropdownLabel = 'UK',
-  tailDropdownLabel = 'EUR',
-  badgeLabel = '⌘K',
+  leadDropdownLabel,
+  tailDropdownLabel,
+  badgeLabel,
   showLabel = true,
   showHelper = true,
-  showFlag = true,
+  showFlag = false,
   showLeadDropdown = true,
-  showLeadIcon = true,
   showBadge = true,
-  showTailIcon = true,
   showTailDropdown = true,
   leadIcon,
   tailIcon,
+  showLeadIcon = Boolean(leadIcon),
+  showTailIcon = Boolean(tailIcon),
   inputAriaLabel,
   htmlType,
   name,
@@ -247,8 +248,6 @@ export const Input = /* @__PURE__ */ forwardRef<HTMLInputElement, InputProps>(fu
   onMouseLeave,
   ...rest
 }, ref) {
-  const label = labelProp ?? 'Label';
-
   const fieldId = useId();
   const inputId = `${fieldId}-input`;
   const helperId = `${fieldId}-helper`;
@@ -276,10 +275,9 @@ export const Input = /* @__PURE__ */ forwardRef<HTMLInputElement, InputProps>(fu
       ? textBase.quaternary
       : target === 'destructive'
       ? textStatus.destructive
-      : textBase.tertiary;
+      : textBase.secondary;
 
   const bodyTextColor = componentDisabled ? textBase.quaternary : textBase.primary;
-  const tertiaryTextColor = componentDisabled ? textBase.quaternary : textBase.tertiary;
   const secondaryTextColor = componentDisabled ? textBase.quaternary : textBase.secondary;
 
   // Per Figma carbonscope: form fields render flat, no elevation shadow.
@@ -344,7 +342,7 @@ export const Input = /* @__PURE__ */ forwardRef<HTMLInputElement, InputProps>(fu
       onMouseLeave={handleMouseLeave}
       {...rest}
     >
-      {showLabel ? (
+      {hasVisibleLabel ? (
         <div
           style={{
             width: '100%',
@@ -374,14 +372,16 @@ export const Input = /* @__PURE__ */ forwardRef<HTMLInputElement, InputProps>(fu
             >
               {label}
             </span>
-            <span
-              style={{
-                color: textBase.tertiary,
-                ...mediumTypography,
-              }}
-            >
-              {optionalLabel}
-            </span>
+            {optionalLabel ? (
+              <span
+                style={{
+                  color: textBase.secondary,
+                  ...mediumTypography,
+                }}
+              >
+                {optionalLabel}
+              </span>
+            ) : null}
           </label>
         </div>
       ) : null}
@@ -466,7 +466,7 @@ export const Input = /* @__PURE__ */ forwardRef<HTMLInputElement, InputProps>(fu
           >
             {type !== 'external' && showFlag ? <FlagIcon disabled={componentDisabled} /> : null}
 
-            {type !== 'external' && showLeadDropdown ? (
+            {type !== 'external' && showLeadDropdown && leadDropdownLabel ? (
               <div
                 style={{
                   display: 'inline-flex',
@@ -514,6 +514,7 @@ export const Input = /* @__PURE__ */ forwardRef<HTMLInputElement, InputProps>(fu
                 }}
               >
                 <input
+                  data-dsg-input=""
                   ref={ref}
                   id={inputId}
                   type={htmlType}
@@ -530,11 +531,11 @@ export const Input = /* @__PURE__ */ forwardRef<HTMLInputElement, InputProps>(fu
                   min={min}
                   max={max}
                   step={step}
-                  aria-label={ariaLabel ?? (hasVisibleLabel || ariaLabelledBy ? undefined : labelProp || 'Input field')}
+                  aria-label={ariaLabel ?? (hasVisibleLabel || ariaLabelledBy ? undefined : label || 'Input field')}
                   aria-labelledby={ariaLabelledBy}
                   aria-describedby={describedBy || undefined}
                   aria-invalid={ariaInvalid}
-                  value={hasFilledValue ? (resolvedValue || 'Filled text') : resolvedValue}
+                  value={resolvedValue}
                   placeholder={placeholder}
                   disabled={componentDisabled}
                   onChange={handleInputChange}
@@ -546,7 +547,7 @@ export const Input = /* @__PURE__ */ forwardRef<HTMLInputElement, InputProps>(fu
                     border: 'none',
                     outline: 'none',
                     backgroundColor: 'transparent',
-                    color: hasFilledValue ? bodyTextColor : tertiaryTextColor,
+                    color: hasFilledValue ? bodyTextColor : secondaryTextColor,
                     padding: spacing.scale['0'],
                     margin: spacing.scale['0'],
                     ...fieldTypography,
@@ -555,7 +556,7 @@ export const Input = /* @__PURE__ */ forwardRef<HTMLInputElement, InputProps>(fu
               </div>
             </div>
 
-            {showBadge ? (
+            {showBadge && badgeLabel ? (
               <div
                 style={{
                   display: 'inline-flex',
@@ -600,7 +601,7 @@ export const Input = /* @__PURE__ */ forwardRef<HTMLInputElement, InputProps>(fu
 
             {showTailIcon ? <>{tailIcon ?? <IconSlot size={spacing.scale['20']} disabled={componentDisabled}><IconInformationLine /></IconSlot>}</> : null}
 
-            {showTailDropdown ? (
+            {showTailDropdown && tailDropdownLabel ? (
               <div
                 style={{
                   display: 'inline-flex',
@@ -662,7 +663,7 @@ export const Input = /* @__PURE__ */ forwardRef<HTMLInputElement, InputProps>(fu
         ) : null}
       </div>
 
-      {showHelper ? (
+      {showHelper && helperText ? (
         <div
           style={{
             width: '100%',
@@ -679,7 +680,6 @@ export const Input = /* @__PURE__ */ forwardRef<HTMLInputElement, InputProps>(fu
             style={{
               color: helperColor,
               ...fieldTypography,
-              whiteSpace: 'nowrap',
             }}
           >
             {helperText}

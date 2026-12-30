@@ -158,7 +158,7 @@ const COLOR_CONFIG: Record<
       disabled: primitiveColors.base.white,
     },
     text: {
-      default: primitiveColors.red['8'],
+      default: primitiveColors.red['9'],
       disabled: primitiveColors.red['5a'],
     },
   },
@@ -178,7 +178,7 @@ const COLOR_CONFIG: Record<
       disabled: primitiveColors.base.white,
     },
     text: {
-      default: primitiveColors.red['8'],
+      default: primitiveColors.red['9'],
       disabled: primitiveColors.red['5a'],
     },
   },
@@ -231,7 +231,7 @@ export function Badge({
   leadingIcon,
   trailingIcon,
   style,
-  children = 'Badge',
+  children,
   ...props
 }: BadgeProps) {
   const sizeConfig = SIZE_CONFIG[size];

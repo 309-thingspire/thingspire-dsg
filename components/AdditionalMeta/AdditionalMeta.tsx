@@ -3,6 +3,7 @@
 import React, { useState, type ReactNode } from 'react';
 
 import { border, colors, radius, spacing, typography } from '../../style-tokens';
+import { handleTabListKeyDown } from '../shared/tab-keys';
 import {
   IconArrowLeftLine,
   IconArrowRightLine,
@@ -130,21 +131,10 @@ const ratingTextStyle: React.CSSProperties = {
   whiteSpace: 'nowrap',
 };
 
-const DEFAULT_BADGES: AdditionalMetaBadge[] = [
-  { id: 'badge-1', label: 'Badge', tone: 'green' },
-  { id: 'badge-2', label: 'Badge', tone: 'orange' },
-  { id: 'badge-3', label: 'Badge', tone: 'blue' },
-];
-
-const DEFAULT_TABS: AdditionalMetaTab[] = [
-  { id: 'tab-1', label: 'Label' },
-  { id: 'tab-2', label: 'Label', badge: '12' },
-];
-
 function ButtonGroup({
   isVertical,
-  primaryLabel = 'Button',
-  secondaryLabel = 'Button',
+  primaryLabel,
+  secondaryLabel,
   onPrimaryClick,
   onSecondaryClick,
 }: {
@@ -164,56 +154,58 @@ function ButtonGroup({
 
   return (
     <div style={containerStyle}>
-      <button
-        type="button"
-        onClick={onPrimaryClick}
-        style={{
-          width: isVertical ? '100%' : 'fit-content',
-          display: 'inline-flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          gap: spacing.scale['2'],
-          paddingInline: spacing.scale['10'],
-          paddingBlock: spacing.scale['6'],
-          backgroundColor: colors.semantic.theme.background.button.primary,
-          borderRadius: radius.scale.lg,
-          borderStyle: 'none',
-          color: colors.semantic.theme.text.button.primary,
-          boxShadow: 'none',
-          cursor: 'pointer',
-          appearance: 'none',
-          outline: 'none',
-          ...buttonTextStyle,
-        }}
-      >
-        {primaryLabel}
-      </button>
-      <button
-        type="button"
-        onClick={onSecondaryClick}
-        style={{
-          width: isVertical ? '100%' : 'fit-content',
-          display: 'inline-flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          gap: spacing.scale['2'],
-          paddingInline: spacing.scale['10'],
-          paddingBlock: spacing.scale['6'],
-          backgroundColor: colors.semantic.theme.background.surface.default,
-          borderStyle: 'solid',
-          borderWidth: border.width['1'],
-          borderColor: colors.semantic.theme.border.action.normal,
-          borderRadius: radius.scale.lg,
-          color: colors.semantic.theme.text.base.primary,
-          boxShadow: 'none',
-          cursor: 'pointer',
-          appearance: 'none',
-          outline: 'none',
-          ...buttonTextStyle,
-        }}
-      >
-        {secondaryLabel}
-      </button>
+      {primaryLabel ? (
+        <button
+          type="button"
+          onClick={onPrimaryClick}
+          style={{
+            width: isVertical ? '100%' : 'fit-content',
+            display: 'inline-flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: spacing.scale['2'],
+            paddingInline: spacing.scale['10'],
+            paddingBlock: spacing.scale['6'],
+            backgroundColor: colors.semantic.theme.background.button.primary,
+            borderRadius: radius.scale.lg,
+            borderStyle: 'none',
+            color: colors.semantic.theme.text.button.primary,
+            boxShadow: 'none',
+            cursor: 'pointer',
+            appearance: 'none',
+            ...buttonTextStyle,
+          }}
+        >
+          {primaryLabel}
+        </button>
+      ) : null}
+      {secondaryLabel ? (
+        <button
+          type="button"
+          onClick={onSecondaryClick}
+          style={{
+            width: isVertical ? '100%' : 'fit-content',
+            display: 'inline-flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: spacing.scale['2'],
+            paddingInline: spacing.scale['10'],
+            paddingBlock: spacing.scale['6'],
+            backgroundColor: colors.semantic.theme.background.surface.default,
+            borderStyle: 'solid',
+            borderWidth: border.width['1'],
+            borderColor: colors.semantic.theme.border.action.normal,
+            borderRadius: radius.scale.lg,
+            color: colors.semantic.theme.text.base.primary,
+            boxShadow: 'none',
+            cursor: 'pointer',
+            appearance: 'none',
+            ...buttonTextStyle,
+          }}
+        >
+          {secondaryLabel}
+        </button>
+      ) : null}
     </div>
   );
 }
@@ -241,7 +233,7 @@ function BadgePill({ badge }: { badge: AdditionalMetaBadge }) {
 }
 
 function TabMenu({
-  tabs = DEFAULT_TABS,
+  tabs = [],
   activeId,
   defaultActiveId,
   onChange,
@@ -253,7 +245,7 @@ function TabMenu({
 }) {
   const isControlled = typeof activeId === 'string';
   const [internalActive, setInternalActive] = useState(
-    () => defaultActiveId ?? tabs[1]?.id ?? tabs[0]?.id ?? '',
+    () => defaultActiveId ?? tabs[0]?.id ?? '',
   );
   const active = isControlled ? activeId! : internalActive;
 
@@ -265,6 +257,7 @@ function TabMenu({
   return (
     <div
       role="tablist"
+      onKeyDown={handleTabListKeyDown}
       style={{
         width: '100%',
         display: 'flex',
@@ -285,6 +278,7 @@ function TabMenu({
             type="button"
             role="tab"
             aria-selected={isActive}
+            tabIndex={isActive ? 0 : -1}
             onClick={() => handleClick(id)}
             style={{
               flex: '1 0 0',
@@ -303,7 +297,6 @@ function TabMenu({
               boxShadow: 'none',
               cursor: 'pointer',
               appearance: 'none',
-              outline: 'none',
             }}
           >
             <span
@@ -391,7 +384,6 @@ function PaginationRow({
           borderStyle: 'none',
           cursor: 'pointer',
           appearance: 'none',
-          outline: 'none',
           color: colors.semantic.theme.text.base.secondary,
         }}
       >
@@ -424,7 +416,6 @@ function PaginationRow({
           borderStyle: 'none',
           cursor: 'pointer',
           appearance: 'none',
-          outline: 'none',
           color: colors.semantic.theme.text.base.secondary,
         }}
       >
@@ -445,7 +436,7 @@ export function AdditionalMeta({
   onSecondaryClick,
   badges,
   text,
-  placeholder = 'Placeholder',
+  placeholder,
   inputValue,
   onInputChange,
   tabs,
@@ -467,6 +458,7 @@ export function AdditionalMeta({
 }: AdditionalMetaProps) {
   const baseStyle: React.CSSProperties = {
     width,
+    maxWidth: '100%',
     boxSizing: 'border-box',
     display: 'flex',
     alignItems: 'flex-start',
@@ -488,7 +480,7 @@ export function AdditionalMeta({
   }
 
   if (type === 'badgeContainer') {
-    const items = badges ?? DEFAULT_BADGES;
+    const items = badges ?? [];
     return (
       <div
         className={className}
@@ -509,7 +501,7 @@ export function AdditionalMeta({
     return (
       <div className={className} style={baseStyle}>
         <p style={textStyle}>
-          {text ?? 'Design better and spend less time without restricting creative freedom.'}
+          {text}
         </p>
       </div>
     );
@@ -558,7 +550,9 @@ export function AdditionalMeta({
           }}
         >
           <input
+            data-dsg-input=""
             type="text"
+            aria-label={placeholder}
             value={inputValue}
             placeholder={placeholder}
             onChange={onInputChange ? (event) => onInputChange(event.target.value) : undefined}
@@ -665,7 +659,7 @@ export function AdditionalMeta({
             color: colors.semantic.theme.text.base.primary,
           }}
         />
-        <span style={ratingTextStyle}>{ratingValue ?? '4.8'}</span>
+        {ratingValue !== undefined ? <span style={ratingTextStyle}>{ratingValue}</span> : null}
       </div>
     );
   }

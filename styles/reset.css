@@ -32,3 +32,21 @@
 :where(input, select, textarea) {
   font-family: inherit;
 }
+
+/* Inline styles cannot reach a placeholder. The browser's own grey is too faint on a dark surface. */
+:where([data-dsg-input])::placeholder {
+  color: var(--t-text-base-secondary);
+  opacity: 1;
+}
+
+:where([data-dsg-input]:disabled)::placeholder {
+  color: var(--t-text-base-quaternary);
+}
+
+/* Moving parts of the components stand still for people who ask their system for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  [data-dsg-motion] {
+    animation: none !important;
+    transition: none !important;
+  }
+}

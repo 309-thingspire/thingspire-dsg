@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { forwardRef, useState } from 'react';
 import type { ButtonHTMLAttributes } from 'react';
 
 import { border, colors, radius, shadows, spacing, typography } from '../../style-tokens';
+import { isFocusVisible } from '../shared/focus-visible';
 import { Badge } from '../Badge/Badge';
 import { IconArrowRightLine, IconScan2Line } from '../icons';
 
@@ -120,23 +121,23 @@ function resolveIconColor(target: LinkButtonTarget, state: InteractionState): st
   return theme.icon.base.secondary;
 }
 
-export function LinkButton({
+export const LinkButton = /* @__PURE__ */ forwardRef<HTMLAnchorElement | HTMLButtonElement, LinkButtonProps>(function LinkButton({
   target = 'default',
   size = 'md',
   forceState,
   disabled = false,
   leadIcon,
   tailIcon,
-  showLeadIcon = true,
-  showTailIcon = true,
+  showLeadIcon = Boolean(leadIcon),
+  showTailIcon = Boolean(tailIcon),
   badge,
   showBadge = true,
-  badgeLabel = '16',
+  badgeLabel,
   inline = true,
   underline = false,
   htmlType = 'button',
   style,
-  children = 'Button',
+  children,
   onMouseEnter,
   onMouseLeave,
   onFocus,
@@ -145,7 +146,7 @@ export function LinkButton({
   href,
   tabIndex,
   ...props
-}: LinkButtonProps) {
+}, ref) {
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
 
@@ -271,7 +272,7 @@ export function LinkButton({
     },
     onFocus: (event: React.FocusEvent<HTMLElement>) => {
       if (!visualDisabled) {
-        setFocused(true);
+        setFocused(isFocusVisible(event.target));
       }
 
       onFocus?.(event as React.FocusEvent<HTMLAnchorElement>);
@@ -290,6 +291,7 @@ export function LinkButton({
   if (href === undefined) {
     return (
       <button
+        ref={ref as React.Ref<HTMLButtonElement>}
         {...(props as unknown as ButtonHTMLAttributes<HTMLButtonElement>)}
         {...dataAttributes}
         type={htmlType}
@@ -308,6 +310,7 @@ export function LinkButton({
 
   return (
     <a
+      ref={ref as React.Ref<HTMLAnchorElement>}
       {...props}
       {...dataAttributes}
       href={visualDisabled ? undefined : href}
@@ -328,6 +331,6 @@ export function LinkButton({
       {content}
     </a>
   );
-}
+});
 
 export default LinkButton;

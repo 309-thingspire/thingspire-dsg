@@ -70,10 +70,10 @@ function Badge({ label }: { label: string }) {
 export function TaskCard({
   state,
   interactive = true,
-  headline = 'Create a new job post',
-  description = 'Design better and spend less time without restricting creative freedom.',
-  caption = 'CFW-481',
-  tags = ['Design', 'Hiring'],
+  headline,
+  description,
+  caption,
+  tags = [],
   onClick,
   className,
   style,
@@ -122,6 +122,7 @@ export function TaskCard({
       }}
       style={{
         width: spacing.scale['400'],
+        maxWidth: '100%',
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'flex-start',
@@ -148,53 +149,61 @@ export function TaskCard({
           gap: spacing.scale['4'],
         }}
       >
-        <h3
-          style={{
-            margin: spacing.scale['0'],
-            width: '100%',
-            color: textTokens.primary,
-            ...getTypographyStyle(typography.scale.bodyS.medium),
-          }}
-        >
-          {headline}
-        </h3>
+        {headline ? (
+          <h3
+            style={{
+              margin: spacing.scale['0'],
+              width: '100%',
+              color: textTokens.primary,
+              ...getTypographyStyle(typography.scale.bodyS.medium),
+            }}
+          >
+            {headline}
+          </h3>
+        ) : null}
 
-        <p
-          style={{
-            margin: spacing.scale['0'],
-            width: '100%',
-            color: textTokens.secondary,
-            ...getTypographyStyle(typography.scale.captionL.regular),
-          }}
-        >
-          {description}
-        </p>
+        {description ? (
+          <p
+            style={{
+              margin: spacing.scale['0'],
+              width: '100%',
+              color: textTokens.secondary,
+              ...getTypographyStyle(typography.scale.captionL.regular),
+            }}
+          >
+            {description}
+          </p>
+        ) : null}
 
-        <p
-          style={{
-            margin: spacing.scale['0'],
-            width: '100%',
-            color: textTokens.tertiary,
-            ...getTypographyStyle(typography.scale.captionM.medium),
-          }}
-        >
-          {caption}
-        </p>
+        {caption ? (
+          <p
+            style={{
+              margin: spacing.scale['0'],
+              width: '100%',
+              color: textTokens.secondary,
+              ...getTypographyStyle(typography.scale.captionM.medium),
+            }}
+          >
+            {caption}
+          </p>
+        ) : null}
       </div>
 
-      <div
-        style={{
-          width: '100%',
-          display: 'flex',
-          flexWrap: 'wrap',
-          alignItems: 'flex-start',
-          gap: spacing.scale['8'],
-        }}
-      >
-        {tags.map((tag) => (
-          <Badge key={tag} label={tag} />
-        ))}
-      </div>
+      {tags.length > 0 ? (
+        <div
+          style={{
+            width: '100%',
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'flex-start',
+            gap: spacing.scale['8'],
+          }}
+        >
+          {tags.map((tag) => (
+            <Badge key={tag} label={tag} />
+          ))}
+        </div>
+      ) : null}
     </article>
   );
 }
