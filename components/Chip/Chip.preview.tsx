@@ -296,6 +296,7 @@ export default function ChipPreviewPage() {
                                   shape={shapeItem}
                                   selected={selectedItem}
                                   forceState={stateItem}
+                                  showLeadingIcon={showLeadingIcon}
                                   avatarInitial={avatarInitial}
                                 >
                                   {`${toTitle(stateItem)}`}

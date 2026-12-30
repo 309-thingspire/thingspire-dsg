@@ -55,8 +55,8 @@ export default function ButtonGroupPreviewPage() {
     <main
       style={{
         minHeight: '100vh',
-        backgroundColor: colors.primitive.palette.base.white,
-        color: colors.semantic.theme.text.base.staticDark,
+        backgroundColor: colors.semantic.theme.background.surface.default,
+        color: colors.semantic.theme.text.base.primary,
         padding: spacing.scale['24'],
         fontFamily: typography.scale.bodyM.medium.fontFamily,
       }}
@@ -85,7 +85,7 @@ export default function ButtonGroupPreviewPage() {
           <p
             style={{
               margin: 0,
-              color: colors.semantic.theme.text.base.staticDarkSecondary,
+              color: colors.semantic.theme.text.base.secondary,
               fontSize: typography.scale.bodyS.regular.fontSize,
               fontWeight: typography.scale.bodyS.regular.fontWeight,
               lineHeight: `${typography.scale.bodyS.regular.lineHeight}px`,
@@ -104,7 +104,7 @@ export default function ButtonGroupPreviewPage() {
           }}
         >
           <label style={{ display: 'grid', gap: spacing.scale['4'] }}>
-            <span style={{ color: colors.semantic.theme.text.base.staticDarkSecondary }}>Size</span>
+            <span style={{ color: colors.semantic.theme.text.base.secondary }}>Size</span>
             <select
               value={size}
               onChange={(event) => setSize(event.target.value as ButtonGroupSize)}
@@ -112,9 +112,9 @@ export default function ButtonGroupPreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: spacing.scale['1'],
-                borderColor: colors.primitive.palette.gray['3'],
-                backgroundColor: colors.primitive.palette.base.white,
-                color: colors.semantic.theme.text.base.staticDark,
+                borderColor: colors.semantic.theme.border.base.neutral,
+                backgroundColor: colors.semantic.theme.background.surface.default,
+                color: colors.semantic.theme.text.base.primary,
                 paddingInline: spacing.scale['12'],
                 borderRadius: spacing.scale['8'],
               }}
@@ -128,7 +128,7 @@ export default function ButtonGroupPreviewPage() {
           </label>
 
           <label style={{ display: 'grid', gap: spacing.scale['4'] }}>
-            <span style={{ color: colors.semantic.theme.text.base.staticDarkSecondary }}>Shape</span>
+            <span style={{ color: colors.semantic.theme.text.base.secondary }}>Shape</span>
             <select
               value={shape}
               onChange={(event) => setShape(event.target.value as ButtonGroupShape)}
@@ -136,9 +136,9 @@ export default function ButtonGroupPreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: spacing.scale['1'],
-                borderColor: colors.primitive.palette.gray['3'],
-                backgroundColor: colors.primitive.palette.base.white,
-                color: colors.semantic.theme.text.base.staticDark,
+                borderColor: colors.semantic.theme.border.base.neutral,
+                backgroundColor: colors.semantic.theme.background.surface.default,
+                color: colors.semantic.theme.text.base.primary,
                 paddingInline: spacing.scale['12'],
                 borderRadius: spacing.scale['8'],
               }}
@@ -152,7 +152,7 @@ export default function ButtonGroupPreviewPage() {
           </label>
 
           <label style={{ display: 'grid', gap: spacing.scale['4'] }}>
-            <span style={{ color: colors.semantic.theme.text.base.staticDarkSecondary }}>Type</span>
+            <span style={{ color: colors.semantic.theme.text.base.secondary }}>Type</span>
             <select
               value={type}
               onChange={(event) => setType(event.target.value as ButtonGroupItemType)}
@@ -160,9 +160,9 @@ export default function ButtonGroupPreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: spacing.scale['1'],
-                borderColor: colors.primitive.palette.gray['3'],
-                backgroundColor: colors.primitive.palette.base.white,
-                color: colors.semantic.theme.text.base.staticDark,
+                borderColor: colors.semantic.theme.border.base.neutral,
+                backgroundColor: colors.semantic.theme.background.surface.default,
+                color: colors.semantic.theme.text.base.primary,
                 paddingInline: spacing.scale['12'],
                 borderRadius: spacing.scale['8'],
               }}
@@ -176,7 +176,7 @@ export default function ButtonGroupPreviewPage() {
           </label>
 
           <label style={{ display: 'grid', gap: spacing.scale['4'] }}>
-            <span style={{ color: colors.semantic.theme.text.base.staticDarkSecondary }}>State</span>
+            <span style={{ color: colors.semantic.theme.text.base.secondary }}>State</span>
             <select
               value={state}
               onChange={(event) => setState(event.target.value as 'default' | ButtonGroupItemState)}
@@ -184,9 +184,9 @@ export default function ButtonGroupPreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: spacing.scale['1'],
-                borderColor: colors.primitive.palette.gray['3'],
-                backgroundColor: colors.primitive.palette.base.white,
-                color: colors.semantic.theme.text.base.staticDark,
+                borderColor: colors.semantic.theme.border.base.neutral,
+                backgroundColor: colors.semantic.theme.background.surface.default,
+                color: colors.semantic.theme.text.base.primary,
                 paddingInline: spacing.scale['12'],
                 borderRadius: spacing.scale['8'],
               }}
@@ -200,7 +200,7 @@ export default function ButtonGroupPreviewPage() {
           </label>
 
           <label style={{ display: 'grid', gap: spacing.scale['4'] }}>
-            <span style={{ color: colors.semantic.theme.text.base.staticDarkSecondary }}>Active Index</span>
+            <span style={{ color: colors.semantic.theme.text.base.secondary }}>Active Index</span>
             <select
               value={activeIndex}
               onChange={(event) => setActiveIndex(Number(event.target.value))}
@@ -208,9 +208,9 @@ export default function ButtonGroupPreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: spacing.scale['1'],
-                borderColor: colors.primitive.palette.gray['3'],
-                backgroundColor: colors.primitive.palette.base.white,
-                color: colors.semantic.theme.text.base.staticDark,
+                borderColor: colors.semantic.theme.border.base.neutral,
+                backgroundColor: colors.semantic.theme.background.surface.default,
+                color: colors.semantic.theme.text.base.primary,
                 paddingInline: spacing.scale['12'],
                 borderRadius: spacing.scale['8'],
               }}
@@ -228,14 +228,14 @@ export default function ButtonGroupPreviewPage() {
               minHeight: spacing.scale['40'],
               borderStyle: 'solid',
               borderWidth: spacing.scale['1'],
-              borderColor: colors.primitive.palette.gray['3'],
+              borderColor: colors.semantic.theme.border.base.neutral,
               borderRadius: spacing.scale['8'],
               paddingInline: spacing.scale['12'],
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: spacing.scale['8'],
-              backgroundColor: colors.primitive.palette.base.white,
+              backgroundColor: colors.semantic.theme.background.surface.default,
             }}
           >
             <span>Disabled</span>
@@ -247,14 +247,14 @@ export default function ButtonGroupPreviewPage() {
               minHeight: spacing.scale['40'],
               borderStyle: 'solid',
               borderWidth: spacing.scale['1'],
-              borderColor: colors.primitive.palette.gray['3'],
+              borderColor: colors.semantic.theme.border.base.neutral,
               borderRadius: spacing.scale['8'],
               paddingInline: spacing.scale['12'],
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: spacing.scale['8'],
-              backgroundColor: colors.primitive.palette.base.white,
+              backgroundColor: colors.semantic.theme.background.surface.default,
             }}
           >
             <span>Badge</span>
@@ -271,14 +271,14 @@ export default function ButtonGroupPreviewPage() {
               minHeight: spacing.scale['40'],
               borderStyle: 'solid',
               borderWidth: spacing.scale['1'],
-              borderColor: colors.primitive.palette.gray['3'],
+              borderColor: colors.semantic.theme.border.base.neutral,
               borderRadius: spacing.scale['8'],
               paddingInline: spacing.scale['12'],
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: spacing.scale['8'],
-              backgroundColor: colors.primitive.palette.base.white,
+              backgroundColor: colors.semantic.theme.background.surface.default,
             }}
           >
             <span>Leading Icon</span>
@@ -295,14 +295,14 @@ export default function ButtonGroupPreviewPage() {
               minHeight: spacing.scale['40'],
               borderStyle: 'solid',
               borderWidth: spacing.scale['1'],
-              borderColor: colors.primitive.palette.gray['3'],
+              borderColor: colors.semantic.theme.border.base.neutral,
               borderRadius: spacing.scale['8'],
               paddingInline: spacing.scale['12'],
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: spacing.scale['8'],
-              backgroundColor: colors.primitive.palette.base.white,
+              backgroundColor: colors.semantic.theme.background.surface.default,
             }}
           >
             <span>Trailing Icon</span>
@@ -319,12 +319,12 @@ export default function ButtonGroupPreviewPage() {
           style={{
             borderStyle: 'solid',
             borderWidth: spacing.scale['1'],
-            borderColor: colors.primitive.palette.gray['3'],
+            borderColor: colors.semantic.theme.border.base.neutral,
             borderRadius: spacing.scale['12'],
             padding: spacing.scale['24'],
             display: 'grid',
             gap: spacing.scale['16'],
-            backgroundColor: colors.primitive.palette.gray['1'],
+            backgroundColor: colors.semantic.theme.background.surface.neutral,
           }}
         >
           <h2
@@ -350,12 +350,12 @@ export default function ButtonGroupPreviewPage() {
           style={{
             borderStyle: 'solid',
             borderWidth: spacing.scale['1'],
-            borderColor: colors.primitive.palette.gray['3'],
+            borderColor: colors.semantic.theme.border.base.neutral,
             borderRadius: spacing.scale['12'],
             padding: spacing.scale['24'],
             display: 'grid',
             gap: spacing.scale['16'],
-            backgroundColor: colors.primitive.palette.gray['1'],
+            backgroundColor: colors.semantic.theme.background.surface.neutral,
           }}
         >
           <h2
@@ -379,7 +379,7 @@ export default function ButtonGroupPreviewPage() {
               >
                 <span
                   style={{
-                    color: colors.semantic.theme.text.base.staticDarkSecondary,
+                    color: colors.semantic.theme.text.base.secondary,
                     fontSize: typography.scale.captionM.medium.fontSize,
                     fontWeight: typography.scale.captionM.medium.fontWeight,
                     lineHeight: `${typography.scale.captionM.medium.lineHeight}px`,

@@ -11,6 +11,13 @@ import type {
   ProgressBarTarget,
 } from './ProgressBar.types';
 
+// Content for the showcase; the component itself shows nothing it was not given.
+const SAMPLE = {
+  label: 'Label',
+  optionalLabel: '(optional)',
+  helperText: 'Helper text',
+};
+
 const DIRECTIONS: ProgressBarDirection[] = ['vertical', 'horizontal'];
 const TARGETS: ProgressBarTarget[] = ['default', 'destructive'];
 const SIZES: ProgressBarSize[] = ['sm', 'md', 'lg'];
@@ -52,8 +59,8 @@ export default function ProgressBarPreviewPage() {
     <main
       style={{
         minHeight: spacing.scale['844'],
-        backgroundColor: colors.primitive.palette.base.white,
-        color: colors.semantic.theme.text.base.staticDark,
+        backgroundColor: colors.semantic.theme.background.surface.default,
+        color: colors.semantic.theme.text.base.primary,
         padding: spacing.scale['24'],
         fontFamily: typography.scale.bodyM.medium.fontFamily,
       }}
@@ -82,7 +89,7 @@ export default function ProgressBarPreviewPage() {
           <p
             style={{
               margin: spacing.scale['0'],
-              color: colors.semantic.theme.text.base.staticDarkSecondary,
+              color: colors.semantic.theme.text.base.secondary,
               fontFamily: typography.scale.bodyS.regular.fontFamily,
               fontSize: typography.scale.bodyS.regular.fontSize,
               fontWeight: typography.scale.bodyS.regular.fontWeight,
@@ -98,9 +105,9 @@ export default function ProgressBarPreviewPage() {
           style={{
             borderStyle: 'solid',
             borderWidth: border.width['1'],
-            borderColor: colors.primitive.palette.gray['3'],
+            borderColor: colors.semantic.theme.border.base.neutral,
             borderRadius: radius.scale.xl,
-            backgroundColor: colors.primitive.palette.gray['1'],
+            backgroundColor: colors.semantic.theme.background.surface.neutral,
             padding: spacing.scale['16'],
             display: 'grid',
             gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${spacing.scale['224']}px), 1fr))`,
@@ -116,7 +123,7 @@ export default function ProgressBarPreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: border.width['1'],
-                borderColor: colors.primitive.palette.gray['3'],
+                borderColor: colors.semantic.theme.border.base.neutral,
                 borderRadius: radius.scale.md,
                 paddingInline: spacing.scale['12'],
               }}
@@ -138,7 +145,7 @@ export default function ProgressBarPreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: border.width['1'],
-                borderColor: colors.primitive.palette.gray['3'],
+                borderColor: colors.semantic.theme.border.base.neutral,
                 borderRadius: radius.scale.md,
                 paddingInline: spacing.scale['12'],
               }}
@@ -160,7 +167,7 @@ export default function ProgressBarPreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: border.width['1'],
-                borderColor: colors.primitive.palette.gray['3'],
+                borderColor: colors.semantic.theme.border.base.neutral,
                 borderRadius: radius.scale.md,
                 paddingInline: spacing.scale['12'],
               }}
@@ -183,7 +190,7 @@ export default function ProgressBarPreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: border.width['1'],
-                borderColor: colors.primitive.palette.gray['3'],
+                borderColor: colors.semantic.theme.border.base.neutral,
                 borderRadius: radius.scale.md,
                 paddingInline: spacing.scale['12'],
                 backgroundColor: target === 'destructive' ? colors.primitive.palette.gray['2'] : colors.primitive.palette.base.white,
@@ -206,7 +213,7 @@ export default function ProgressBarPreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: border.width['1'],
-                borderColor: colors.primitive.palette.gray['3'],
+                borderColor: colors.semantic.theme.border.base.neutral,
                 borderRadius: radius.scale.md,
                 paddingInline: spacing.scale['12'],
               }}
@@ -231,28 +238,28 @@ export default function ProgressBarPreviewPage() {
             />
           </label>
 
-          {[
+          {([
             ['Label', showLabel, setShowLabel],
             ['Optional', showOptionalLabel, setShowOptionalLabel],
             ['State Text', showProgressState, setShowProgressState],
             ['Tail Icon', showTailIcon, setShowTailIcon],
             ['Helper', showHelper, setShowHelper],
             ['Shimmering', shimmering, setShimmering],
-          ].map(([labelText, checked, setChecked]) => (
+          ] as Array<[string, boolean, React.Dispatch<React.SetStateAction<boolean>>]>).map(([labelText, checked, setChecked]) => (
             <label
               key={labelText}
               style={{
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: border.width['1'],
-                borderColor: colors.primitive.palette.gray['3'],
+                borderColor: colors.semantic.theme.border.base.neutral,
                 borderRadius: radius.scale.md,
                 paddingInline: spacing.scale['12'],
                 display: 'inline-flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
                 gap: spacing.scale['8'],
-                backgroundColor: colors.primitive.palette.base.white,
+                backgroundColor: colors.semantic.theme.background.surface.default,
               }}
             >
               <span>{labelText}</span>
@@ -265,9 +272,9 @@ export default function ProgressBarPreviewPage() {
           style={{
             borderStyle: 'solid',
             borderWidth: border.width['1'],
-            borderColor: colors.primitive.palette.gray['3'],
+            borderColor: colors.semantic.theme.border.base.neutral,
             borderRadius: radius.scale.xl,
-            backgroundColor: colors.primitive.palette.gray['1'],
+            backgroundColor: colors.semantic.theme.background.surface.neutral,
             padding: spacing.scale['24'],
             display: 'grid',
             gap: spacing.scale['16'],
@@ -290,6 +297,7 @@ export default function ProgressBarPreviewPage() {
           {/* data-preview-fit zooms the 400px bar down in narrow panels; stretch caps the figure at the cell. */}
           <figure data-preview-fit style={{ margin: spacing.scale['0'], justifySelf: 'stretch' }}>
             <ProgressBar
+              {...SAMPLE}
               direction={direction}
               target={target}
               size={size}
@@ -310,9 +318,9 @@ export default function ProgressBarPreviewPage() {
           style={{
             borderStyle: 'solid',
             borderWidth: border.width['1'],
-            borderColor: colors.primitive.palette.gray['3'],
+            borderColor: colors.semantic.theme.border.base.neutral,
             borderRadius: radius.scale.xl,
-            backgroundColor: colors.primitive.palette.gray['1'],
+            backgroundColor: colors.semantic.theme.background.surface.neutral,
             padding: spacing.scale['16'],
             display: 'grid',
             gap: spacing.scale['12'],
@@ -335,7 +343,7 @@ export default function ProgressBarPreviewPage() {
             <div key={dir} style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['8'] }}>
               <span
                 style={{
-                  color: colors.semantic.theme.text.base.staticDarkSecondary,
+                  color: colors.semantic.theme.text.base.secondary,
                   ...{
                     fontFamily: typography.scale.captionL.medium.fontFamily,
                     fontSize: typography.scale.captionL.medium.fontSize,
@@ -351,6 +359,7 @@ export default function ProgressBarPreviewPage() {
               {TARGETS.map((tar) => (
                 <figure key={`${dir}-${tar}`} data-preview-fit style={{ margin: spacing.scale['0'] }}>
                   <ProgressBar
+                    {...SAMPLE}
                     direction={dir}
                     target={tar}
                     size="md"

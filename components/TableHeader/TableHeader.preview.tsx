@@ -42,8 +42,8 @@ export default function TableHeaderPreviewPage() {
     <main
       style={{
         minHeight: spacing.scale['844'],
-        backgroundColor: palette.base.white,
-        color: textBase.staticDark,
+        backgroundColor: colors.semantic.theme.background.surface.default,
+        color: textBase.primary,
         padding: spacing.scale['24'],
         fontFamily: typography.scale.bodyM.medium.fontFamily,
       }}
@@ -68,7 +68,7 @@ export default function TableHeaderPreviewPage() {
           <p
             style={{
               margin: spacing.scale['0'],
-              color: textBase.staticDarkSecondary,
+              color: textBase.secondary,
               ...toTypography(typography.scale.bodyS.regular),
             }}
           >
@@ -80,9 +80,9 @@ export default function TableHeaderPreviewPage() {
           style={{
             borderStyle: 'solid',
             borderWidth: border.width['1'],
-            borderColor: palette.gray['3'],
+            borderColor: colors.semantic.theme.border.base.neutral,
             borderRadius: radius.scale.xl,
-            backgroundColor: palette.gray['1'],
+            backgroundColor: colors.semantic.theme.background.surface.neutral,
             padding: spacing.scale['16'],
             display: 'grid',
             gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${spacing.scale['224']}px), 1fr))`,
@@ -98,11 +98,11 @@ export default function TableHeaderPreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: border.width['1'],
-                borderColor: palette.gray['3'],
+                borderColor: colors.semantic.theme.border.base.neutral,
                 borderRadius: radius.scale.md,
                 paddingInline: spacing.scale['12'],
-                backgroundColor: palette.base.white,
-                color: textBase.staticDark,
+                backgroundColor: colors.semantic.theme.background.surface.default,
+                color: textBase.primary,
               }}
             >
               {DIRECTIONS.map((item) => (
@@ -123,11 +123,11 @@ export default function TableHeaderPreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: border.width['1'],
-                borderColor: palette.gray['3'],
+                borderColor: colors.semantic.theme.border.base.neutral,
                 borderRadius: radius.scale.md,
                 paddingInline: spacing.scale['12'],
-                backgroundColor: palette.base.white,
-                color: textBase.staticDark,
+                backgroundColor: colors.semantic.theme.background.surface.default,
+                color: textBase.primary,
               }}
             />
           </label>
@@ -137,14 +137,14 @@ export default function TableHeaderPreviewPage() {
               minHeight: spacing.scale['40'],
               borderStyle: 'solid',
               borderWidth: border.width['1'],
-              borderColor: palette.gray['3'],
+              borderColor: colors.semantic.theme.border.base.neutral,
               borderRadius: radius.scale.md,
               paddingInline: spacing.scale['12'],
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: spacing.scale['8'],
-              backgroundColor: palette.base.white,
+              backgroundColor: colors.semantic.theme.background.surface.default,
             }}
           >
             <span>Disabled</span>
@@ -160,14 +160,14 @@ export default function TableHeaderPreviewPage() {
               minHeight: spacing.scale['40'],
               borderStyle: 'solid',
               borderWidth: border.width['1'],
-              borderColor: palette.gray['3'],
+              borderColor: colors.semantic.theme.border.base.neutral,
               borderRadius: radius.scale.md,
               paddingInline: spacing.scale['12'],
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: spacing.scale['8'],
-              backgroundColor: palette.base.white,
+              backgroundColor: colors.semantic.theme.background.surface.default,
             }}
           >
             <span>Show Checkbox</span>
@@ -183,7 +183,7 @@ export default function TableHeaderPreviewPage() {
               minHeight: spacing.scale['40'],
               borderStyle: 'solid',
               borderWidth: border.width['1'],
-              borderColor: palette.gray['3'],
+              borderColor: colors.semantic.theme.border.base.neutral,
               borderRadius: radius.scale.md,
               paddingInline: spacing.scale['12'],
               display: 'inline-flex',
@@ -207,14 +207,14 @@ export default function TableHeaderPreviewPage() {
               minHeight: spacing.scale['40'],
               borderStyle: 'solid',
               borderWidth: border.width['1'],
-              borderColor: palette.gray['3'],
+              borderColor: colors.semantic.theme.border.base.neutral,
               borderRadius: radius.scale.md,
               paddingInline: spacing.scale['12'],
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: spacing.scale['8'],
-              backgroundColor: palette.base.white,
+              backgroundColor: colors.semantic.theme.background.surface.default,
             }}
           >
             <span>Show Sort Icon</span>
@@ -230,9 +230,9 @@ export default function TableHeaderPreviewPage() {
           style={{
             borderStyle: 'solid',
             borderWidth: border.width['1'],
-            borderColor: palette.gray['3'],
+            borderColor: colors.semantic.theme.border.base.neutral,
             borderRadius: radius.scale.xl,
-            backgroundColor: palette.gray['1'],
+            backgroundColor: colors.semantic.theme.background.surface.neutral,
             padding: spacing.scale['24'],
             display: 'grid',
             gap: spacing.scale['16'],
@@ -268,9 +268,9 @@ export default function TableHeaderPreviewPage() {
           style={{
             borderStyle: 'solid',
             borderWidth: border.width['1'],
-            borderColor: palette.gray['3'],
+            borderColor: colors.semantic.theme.border.base.neutral,
             borderRadius: radius.scale.xl,
-            backgroundColor: palette.gray['1'],
+            backgroundColor: colors.semantic.theme.background.surface.neutral,
             padding: spacing.scale['24'],
             display: 'grid',
             gap: spacing.scale['16'],
@@ -288,7 +288,7 @@ export default function TableHeaderPreviewPage() {
           <div style={{ display: 'grid', gap: spacing.scale['12'] }}>
             {DIRECTIONS.map((item) => (
               <div key={item} style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['4'] }}>
-                <span style={{ ...toTypography(typography.scale.captionM.medium), color: textBase.staticDarkSecondary }}>
+                <span style={{ ...toTypography(typography.scale.captionM.medium), color: textBase.secondary }}>
                   {toTitle(item)}
                 </span>
                 <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>

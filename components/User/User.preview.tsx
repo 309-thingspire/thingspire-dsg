@@ -4,6 +4,14 @@ import { colors, spacing, typography } from '../../style-tokens';
 
 import { User } from './User';
 
+// Content for the showcase; the component itself shows nothing it was not given.
+const SAMPLE = {
+  name: 'James',
+  handle: '@james',
+  showTailIcon1: true,
+  showTailIcon2: true,
+};
+
 export default function UserPreviewPage() {
   const [proBadge, setProBadge] = useState(true);
   const [showCaption, setShowCaption] = useState(true);
@@ -13,7 +21,7 @@ export default function UserPreviewPage() {
     <main
       style={{
         minHeight: '100vh',
-        backgroundColor: colors.primitive.palette.base.white,
+        backgroundColor: colors.semantic.theme.background.surface.default,
         padding: spacing.scale['24'],
         fontFamily: typography.scale.bodyM.medium.fontFamily,
       }}
@@ -38,7 +46,7 @@ export default function UserPreviewPage() {
           >
             User Preview
           </h1>
-          <p style={{ margin: 0, color: colors.primitive.palette.gray['9a'] }}>
+          <p style={{ margin: 0, color: colors.semantic.theme.text.base.secondary }}>
             사이드바 사용자 행. avatar / Pro badge / handle / 우측 액션 아이콘 토글.
           </p>
         </header>
@@ -51,15 +59,15 @@ export default function UserPreviewPage() {
 
         <section
           style={{
-            border: `1px solid ${colors.primitive.palette.gray['2']}`,
+            border: `1px solid ${colors.semantic.theme.background.surface.neutralSubtle}`,
             borderRadius: spacing.scale['12'],
             padding: spacing.scale['24'],
-            backgroundColor: colors.primitive.palette.base.white,
+            backgroundColor: colors.semantic.theme.background.surface.default,
           }}
         >
           {/* data-preview-fit: the docs site zooms the 280px instance down when the panel is narrower. */}
           <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
-            <User proBadge={proBadge} showCaption={showCaption} showAvatar={showAvatar} />
+            <User {...SAMPLE} proBadge={proBadge} showCaption={showCaption} showAvatar={showAvatar} />
           </figure>
         </section>
       </section>

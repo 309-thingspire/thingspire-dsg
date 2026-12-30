@@ -5,10 +5,15 @@ import { border, colors, radius, spacing, typography } from '../../style-tokens'
 import { RadioLabel } from './RadioLabel';
 import type { RadioLabelSize, RadioLabelVisualState } from './RadioLabel.types';
 
+// Content for the showcase; the component itself shows nothing it was not given.
+const SAMPLE = {
+  label: 'Radio label',
+  caption: 'Caption',
+};
+
 const SIZES: RadioLabelSize[] = ['sm', 'md'];
 const STATES: Array<'auto' | RadioLabelVisualState> = ['auto', 'default', 'hover', 'focus', 'disabled'];
 
-const palette = colors.primitive.palette;
 const textBase = colors.semantic.theme.text.base;
 
 function toTitle(value: string): string {
@@ -25,8 +30,8 @@ export default function RadioLabelPreviewPage() {
     <main
       style={{
         minHeight: spacing.scale['844'],
-        backgroundColor: palette.base.white,
-        color: textBase.staticDark,
+        backgroundColor: colors.semantic.theme.background.surface.default,
+        color: textBase.primary,
         padding: spacing.scale['24'],
         fontFamily: typography.scale.bodyM.medium.fontFamily,
       }}
@@ -55,7 +60,7 @@ export default function RadioLabelPreviewPage() {
           <p
             style={{
               margin: spacing.scale['0'],
-              color: textBase.staticDarkSecondary,
+              color: textBase.secondary,
               fontFamily: typography.scale.bodyS.regular.fontFamily,
               fontSize: typography.scale.bodyS.regular.fontSize,
               fontWeight: typography.scale.bodyS.regular.fontWeight,
@@ -71,9 +76,9 @@ export default function RadioLabelPreviewPage() {
           style={{
             borderStyle: 'solid',
             borderWidth: border.width['1'],
-            borderColor: palette.gray['3'],
+            borderColor: colors.semantic.theme.border.base.neutral,
             borderRadius: radius.scale.xl,
-            backgroundColor: palette.gray['1'],
+            backgroundColor: colors.semantic.theme.background.surface.neutral,
             padding: spacing.scale['16'],
             display: 'grid',
             gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${spacing.scale['224']}px), 1fr))`,
@@ -89,11 +94,11 @@ export default function RadioLabelPreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: border.width['1'],
-                borderColor: palette.gray['3'],
+                borderColor: colors.semantic.theme.border.base.neutral,
                 borderRadius: radius.scale.md,
                 paddingInline: spacing.scale['12'],
-                backgroundColor: palette.base.white,
-                color: textBase.staticDark,
+                backgroundColor: colors.semantic.theme.background.surface.default,
+                color: textBase.primary,
               }}
             >
               {SIZES.map((item) => (
@@ -113,11 +118,11 @@ export default function RadioLabelPreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: border.width['1'],
-                borderColor: palette.gray['3'],
+                borderColor: colors.semantic.theme.border.base.neutral,
                 borderRadius: radius.scale.md,
                 paddingInline: spacing.scale['12'],
-                backgroundColor: palette.base.white,
-                color: textBase.staticDark,
+                backgroundColor: colors.semantic.theme.background.surface.default,
+                color: textBase.primary,
               }}
             >
               {STATES.map((item) => (
@@ -133,14 +138,14 @@ export default function RadioLabelPreviewPage() {
               minHeight: spacing.scale['40'],
               borderStyle: 'solid',
               borderWidth: border.width['1'],
-              borderColor: palette.gray['3'],
+              borderColor: colors.semantic.theme.border.base.neutral,
               borderRadius: radius.scale.md,
               paddingInline: spacing.scale['12'],
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: spacing.scale['8'],
-              backgroundColor: palette.base.white,
+              backgroundColor: colors.semantic.theme.background.surface.default,
             }}
           >
             <span>Active</span>
@@ -156,14 +161,14 @@ export default function RadioLabelPreviewPage() {
               minHeight: spacing.scale['40'],
               borderStyle: 'solid',
               borderWidth: border.width['1'],
-              borderColor: palette.gray['3'],
+              borderColor: colors.semantic.theme.border.base.neutral,
               borderRadius: radius.scale.md,
               paddingInline: spacing.scale['12'],
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: spacing.scale['8'],
-              backgroundColor: palette.base.white,
+              backgroundColor: colors.semantic.theme.background.surface.default,
             }}
           >
             <span>Caption</span>
@@ -179,9 +184,9 @@ export default function RadioLabelPreviewPage() {
           style={{
             borderStyle: 'solid',
             borderWidth: border.width['1'],
-            borderColor: palette.gray['3'],
+            borderColor: colors.semantic.theme.border.base.neutral,
             borderRadius: radius.scale.xl,
-            backgroundColor: palette.gray['1'],
+            backgroundColor: colors.semantic.theme.background.surface.neutral,
             padding: spacing.scale['24'],
             display: 'grid',
             gap: spacing.scale['16'],
@@ -201,6 +206,7 @@ export default function RadioLabelPreviewPage() {
           </h2>
 
           <RadioLabel
+            {...SAMPLE}
             size={size}
             checked={checked}
             state={state === 'auto' ? undefined : state}
@@ -215,9 +221,9 @@ export default function RadioLabelPreviewPage() {
           style={{
             borderStyle: 'solid',
             borderWidth: border.width['1'],
-            borderColor: palette.gray['3'],
+            borderColor: colors.semantic.theme.border.base.neutral,
             borderRadius: radius.scale.xl,
-            backgroundColor: palette.gray['1'],
+            backgroundColor: colors.semantic.theme.background.surface.neutral,
             padding: spacing.scale['24'],
             display: 'grid',
             gap: spacing.scale['16'],
@@ -271,9 +277,9 @@ export default function RadioLabelPreviewPage() {
                         padding: spacing.scale['12'],
                         borderStyle: 'solid',
                         borderWidth: border.width['1'],
-                        borderColor: palette.gray['3'],
+                        borderColor: colors.semantic.theme.border.base.neutral,
                         borderRadius: radius.scale.md,
-                        backgroundColor: palette.base.white,
+                        backgroundColor: colors.semantic.theme.background.surface.default,
                       }}
                     >
                       <span
@@ -283,12 +289,13 @@ export default function RadioLabelPreviewPage() {
                           fontWeight: typography.scale.captionM.regular.fontWeight,
                           lineHeight: `${typography.scale.captionM.regular.lineHeight}px`,
                           letterSpacing: `${typography.scale.captionM.regular.letterSpacing}px`,
-                          color: textBase.staticDarkSecondary,
+                          color: textBase.secondary,
                         }}
                       >
                         Inactive / {toTitle(stateItem)}
                       </span>
                       <RadioLabel
+                        {...SAMPLE}
                         size={sizeItem}
                         checked={false}
                         state={stateItem}
@@ -307,9 +314,9 @@ export default function RadioLabelPreviewPage() {
                         padding: spacing.scale['12'],
                         borderStyle: 'solid',
                         borderWidth: border.width['1'],
-                        borderColor: palette.gray['3'],
+                        borderColor: colors.semantic.theme.border.base.neutral,
                         borderRadius: radius.scale.md,
-                        backgroundColor: palette.base.white,
+                        backgroundColor: colors.semantic.theme.background.surface.default,
                       }}
                     >
                       <span
@@ -319,12 +326,13 @@ export default function RadioLabelPreviewPage() {
                           fontWeight: typography.scale.captionM.regular.fontWeight,
                           lineHeight: `${typography.scale.captionM.regular.lineHeight}px`,
                           letterSpacing: `${typography.scale.captionM.regular.letterSpacing}px`,
-                          color: textBase.staticDarkSecondary,
+                          color: textBase.secondary,
                         }}
                       >
                         Active / {toTitle(stateItem)}
                       </span>
                       <RadioLabel
+                        {...SAMPLE}
                         size={sizeItem}
                         checked
                         state={stateItem}

@@ -30,7 +30,7 @@ export default function TextBlocksPreviewPage() {
     <main
       style={{
         minHeight: '100vh',
-        backgroundColor: colors.primitive.palette.base.white,
+        backgroundColor: colors.semantic.theme.background.surface.default,
         padding: spacing.scale['24'],
         fontFamily: typography.scale.bodyM.medium.fontFamily,
       }}
@@ -56,7 +56,7 @@ export default function TextBlocksPreviewPage() {
           >
             Text Blocks Preview
           </h1>
-          <p style={{ margin: 0, color: colors.primitive.palette.gray['9a'] }}>
+          <p style={{ margin: 0, color: colors.semantic.theme.text.base.secondary }}>
             가로 스택 텍스트 블록 (1~5 blocks). 각 block 에 dot + title + label.
           </p>
         </header>
@@ -86,10 +86,10 @@ export default function TextBlocksPreviewPage() {
 
         <section
           style={{
-            border: `1px solid ${colors.primitive.palette.gray['2']}`,
+            border: `1px solid ${colors.semantic.theme.background.surface.neutralSubtle}`,
             borderRadius: spacing.scale['12'],
             padding: spacing.scale['24'],
-            backgroundColor: colors.primitive.palette.base.white,
+            backgroundColor: colors.semantic.theme.background.surface.default,
             display: 'flex',
             justifyContent: 'center',
           }}
@@ -106,15 +106,15 @@ export default function TextBlocksPreviewPage() {
             style={{
               display: 'grid',
               gap: spacing.scale['16'],
-              border: `1px solid ${colors.primitive.palette.gray['2']}`,
+              border: `1px solid ${colors.semantic.theme.background.surface.neutralSubtle}`,
               borderRadius: spacing.scale['12'],
               padding: spacing.scale['16'],
-              backgroundColor: colors.primitive.palette.base.white,
+              backgroundColor: colors.semantic.theme.background.surface.default,
             }}
           >
             {[1, 2, 3, 4, 5].map((n) => (
               <div key={n} style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['6'] }}>
-                <span style={{ fontSize: 11, color: colors.primitive.palette.gray['9a'] }}>{n} block</span>
+                <span style={{ fontSize: 11, color: colors.semantic.theme.text.base.secondary }}>{n} block</span>
                 <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
                   <TextBlocks blocks={ALL_BLOCKS.slice(0, n)} />
                 </figure>
@@ -129,15 +129,15 @@ export default function TextBlocksPreviewPage() {
             style={{
               display: 'grid',
               gap: spacing.scale['12'],
-              border: `1px solid ${colors.primitive.palette.gray['2']}`,
+              border: `1px solid ${colors.semantic.theme.background.surface.neutralSubtle}`,
               borderRadius: spacing.scale['12'],
               padding: spacing.scale['16'],
-              backgroundColor: colors.primitive.palette.base.white,
+              backgroundColor: colors.semantic.theme.background.surface.default,
             }}
           >
             {COLORS.map((c) => (
               <div key={c} style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['6'] }}>
-                <span style={{ fontSize: 11, color: colors.primitive.palette.gray['9a'] }}>dotColor={c}</span>
+                <span style={{ fontSize: 11, color: colors.semantic.theme.text.base.secondary }}>dotColor={c}</span>
                 <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
                   <TextBlocks
                     blocks={[

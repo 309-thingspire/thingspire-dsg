@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 
 import { border, colors, radius, spacing, typography } from '../../style-tokens';
 import { Button } from '../Button/Button';
+import { IconAppleFill, IconGoogleFill, IconLinkM, IconTwitterFill } from '../icons';
 
 import { Modal } from './Modal';
 import type { ModalProps, ModalType } from './Modal.types';
@@ -56,9 +57,50 @@ function ModalFit({ children }: { children: React.ReactNode }) {
   );
 }
 
-function modalPropsFor(type: ModalType): ModalProps {
-  return type === 'info' ? { type: 'info' } : ({ type } as ModalProps);
-}
+const ICON_STYLE = { width: 16, height: 16, flexShrink: 0, color: colors.semantic.theme.icon.base.secondary };
+const TEXT = {
+  headline: 'Medium length headline',
+  description: 'Design better and spend less time without restricting creative freedom.',
+};
+
+// Content for the showcase; the component itself shows nothing it was not given.
+const SAMPLES: Record<ModalType, ModalProps> = {
+  info: { ...TEXT, type: 'info', primaryAction: { label: 'Button' }, secondaryAction: { label: 'Button' } },
+  payment: {
+    ...TEXT,
+    type: 'payment',
+    plans: [
+      { id: 'monthly', label: 'Monthly' },
+      { id: 'annual', label: 'Annual', badge: 'Save 25%' },
+    ],
+    defaultSelectedPlanId: 'annual',
+    primaryAction: { label: 'Button' },
+  },
+  login: {
+    ...TEXT,
+    type: 'login',
+    primaryAction: { label: 'Button' },
+    socialActions: [
+      { label: 'Google', leftIcon: <IconGoogleFill aria-hidden style={ICON_STYLE} /> },
+      { label: 'Apple', leftIcon: <IconAppleFill aria-hidden style={ICON_STYLE} /> },
+    ],
+  },
+  inviteFriend: {
+    ...TEXT,
+    type: 'inviteFriend',
+    invitedFriends: [
+      { id: 'anna', name: 'Anna Green', email: 'anna@example.com', rewardLabel: '+ €10' },
+      { id: 'george', name: 'George Jones', email: 'george@example.com', rewardLabel: '+ €10' },
+      { id: 'dan', name: 'Dan Shepherd', email: 'dan@example.com', rewardLabel: '+ €10' },
+    ],
+    shareActions: [
+      { label: 'Copy link', leftIcon: <IconLinkM aria-hidden style={ICON_STYLE} /> },
+      { label: 'Share link', rightIcon: <IconTwitterFill aria-hidden style={ICON_STYLE} /> },
+    ],
+  },
+  update: { ...TEXT, type: 'update', dotCount: 6 },
+  slot: { type: 'slot' },
+};
 
 export default function ModalPreviewPage() {
   const [openType, setOpenType] = useState<ModalType | null>(null);
@@ -143,7 +185,7 @@ export default function ModalPreviewPage() {
             >
               <div style={{ display: 'flex', justifyContent: 'center', width: '100%' }}>
                 <ModalFit>
-                  <Modal {...modalPropsFor(type)} inline showDisclosureButton={showDisclosureButton} />
+                  <Modal {...SAMPLES[type]} inline showDisclosureButton={showDisclosureButton} />
                 </ModalFit>
               </div>
               <span style={captionStyle}>
@@ -221,7 +263,7 @@ export default function ModalPreviewPage() {
 
       {openType ? (
         <Modal
-          {...modalPropsFor(openType)}
+          {...SAMPLES[openType]}
           open
           onOpenChange={(next) => {
             if (!next) setOpenType(null);

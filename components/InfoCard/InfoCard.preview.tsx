@@ -5,6 +5,18 @@ import { colors, spacing, typography } from '../../style-tokens';
 import { InfoCard } from './InfoCard';
 import type { InfoCardType } from './InfoCard.types';
 
+// Content for the showcase; the component itself shows nothing it was not given.
+const SAMPLE = {
+  label: 'Label',
+  caption: 'A caption is the words printed underneath a picture or cartoon which explain what it is about.',
+  primaryButtonLabel: 'Button',
+  secondaryButtonLabel: 'Button',
+  showCloseButton: true,
+  progressLabel: 'Free trial',
+  progressState: '15 days left',
+  progressValue: 50,
+};
+
 const TYPES: InfoCardType[] = ['lg', 'sm'];
 
 export default function InfoCardPreviewPage() {
@@ -14,7 +26,7 @@ export default function InfoCardPreviewPage() {
     <main
       style={{
         minHeight: '100vh',
-        backgroundColor: colors.primitive.palette.base.white,
+        backgroundColor: colors.semantic.theme.background.surface.default,
         padding: spacing.scale['24'],
         fontFamily: typography.scale.bodyM.medium.fontFamily,
       }}
@@ -39,7 +51,7 @@ export default function InfoCardPreviewPage() {
           >
             InfoCard Preview
           </h1>
-          <p style={{ margin: 0, color: colors.primitive.palette.gray['9a'] }}>
+          <p style={{ margin: 0, color: colors.semantic.theme.text.base.secondary }}>
             사이드바 하단 안내/업그레이드 카드. lg(warning) / sm(success+ProgressBar).
           </p>
         </header>
@@ -53,30 +65,30 @@ export default function InfoCardPreviewPage() {
 
         <section
           style={{
-            border: `1px solid ${colors.primitive.palette.gray['2']}`,
+            border: `1px solid ${colors.semantic.theme.background.surface.neutralSubtle}`,
             borderRadius: spacing.scale['12'],
             padding: spacing.scale['24'],
-            backgroundColor: colors.primitive.palette.base.white,
+            backgroundColor: colors.semantic.theme.background.surface.default,
             display: 'flex',
             justifyContent: 'center',
           }}
         >
-          <InfoCard type={type} />
+          <InfoCard {...SAMPLE} type={type} />
         </section>
 
         <section
           style={{
-            border: `1px solid ${colors.primitive.palette.gray['2']}`,
+            border: `1px solid ${colors.semantic.theme.background.surface.neutralSubtle}`,
             borderRadius: spacing.scale['12'],
             padding: spacing.scale['24'],
-            backgroundColor: colors.primitive.palette.base.white,
+            backgroundColor: colors.semantic.theme.background.surface.default,
             display: 'flex',
             gap: spacing.scale['24'],
             flexWrap: 'wrap',
           }}
         >
-          <InfoCard type="lg" />
-          <InfoCard type="sm" />
+          <InfoCard {...SAMPLE} type="lg" />
+          <InfoCard {...SAMPLE} type="sm" />
         </section>
       </section>
     </main>

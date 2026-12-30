@@ -50,8 +50,8 @@ export default function PaginationPreviewPage() {
     <main
       style={{
         minHeight: spacing.scale['844'],
-        backgroundColor: colors.primitive.palette.base.white,
-        color: colors.semantic.theme.text.base.staticDark,
+        backgroundColor: colors.semantic.theme.background.surface.default,
+        color: colors.semantic.theme.text.base.primary,
         padding: spacing.scale['24'],
         fontFamily: typography.scale.bodyM.medium.fontFamily,
       }}
@@ -80,7 +80,7 @@ export default function PaginationPreviewPage() {
           <p
             style={{
               margin: spacing.scale['0'],
-              color: colors.semantic.theme.text.base.staticDarkSecondary,
+              color: colors.semantic.theme.text.base.secondary,
               fontFamily: typography.scale.bodyS.regular.fontFamily,
               fontSize: typography.scale.bodyS.regular.fontSize,
               fontWeight: typography.scale.bodyS.regular.fontWeight,
@@ -96,9 +96,9 @@ export default function PaginationPreviewPage() {
           style={{
             borderStyle: 'solid',
             borderWidth: border.width['1'],
-            borderColor: colors.primitive.palette.gray['3'],
+            borderColor: colors.semantic.theme.border.base.neutral,
             borderRadius: radius.scale.xl,
-            backgroundColor: colors.primitive.palette.gray['1'],
+            backgroundColor: colors.semantic.theme.background.surface.neutral,
             padding: spacing.scale['16'],
             display: 'grid',
             gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${spacing.scale['224']}px), 1fr))`,
@@ -114,11 +114,11 @@ export default function PaginationPreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: border.width['1'],
-                borderColor: colors.primitive.palette.gray['3'],
+                borderColor: colors.semantic.theme.border.base.neutral,
                 borderRadius: radius.scale.md,
                 paddingInline: spacing.scale['12'],
-                backgroundColor: colors.primitive.palette.base.white,
-                color: colors.semantic.theme.text.base.staticDark,
+                backgroundColor: colors.semantic.theme.background.surface.default,
+                color: colors.semantic.theme.text.base.primary,
               }}
             >
               {TYPES.map((item) => (
@@ -138,11 +138,11 @@ export default function PaginationPreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: border.width['1'],
-                borderColor: colors.primitive.palette.gray['3'],
+                borderColor: colors.semantic.theme.border.base.neutral,
                 borderRadius: radius.scale.md,
                 paddingInline: spacing.scale['12'],
-                backgroundColor: colors.primitive.palette.base.white,
-                color: colors.semantic.theme.text.base.staticDark,
+                backgroundColor: colors.semantic.theme.background.surface.default,
+                color: colors.semantic.theme.text.base.primary,
               }}
             >
               {SIZES.map((item) => (
@@ -162,11 +162,11 @@ export default function PaginationPreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: border.width['1'],
-                borderColor: colors.primitive.palette.gray['3'],
+                borderColor: colors.semantic.theme.border.base.neutral,
                 borderRadius: radius.scale.md,
                 paddingInline: spacing.scale['12'],
-                backgroundColor: colors.primitive.palette.base.white,
-                color: colors.semantic.theme.text.base.staticDark,
+                backgroundColor: colors.semantic.theme.background.surface.default,
+                color: colors.semantic.theme.text.base.primary,
               }}
             >
               {INTERACTION_STATES.map((item) => (
@@ -187,11 +187,11 @@ export default function PaginationPreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: border.width['1'],
-                borderColor: colors.primitive.palette.gray['3'],
+                borderColor: colors.semantic.theme.border.base.neutral,
                 borderRadius: radius.scale.md,
                 paddingInline: spacing.scale['12'],
-                backgroundColor: type === 'numbers' ? colors.primitive.palette.base.white : colors.primitive.palette.gray['2'],
-                color: colors.semantic.theme.text.base.staticDark,
+                backgroundColor: type === 'numbers' ? colors.semantic.theme.background.surface.default : colors.primitive.palette.gray['2'],
+                color: colors.semantic.theme.text.base.primary,
               }}
             >
               {PAGE_OPTIONS.map((item) => (
@@ -212,11 +212,11 @@ export default function PaginationPreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: border.width['1'],
-                borderColor: colors.primitive.palette.gray['3'],
+                borderColor: colors.semantic.theme.border.base.neutral,
                 borderRadius: radius.scale.md,
                 paddingInline: spacing.scale['12'],
-                backgroundColor: shouldShowDotsToggle ? colors.primitive.palette.base.white : colors.primitive.palette.gray['2'],
-                color: colors.semantic.theme.text.base.staticDark,
+                backgroundColor: shouldShowDotsToggle ? colors.semantic.theme.background.surface.default : colors.primitive.palette.gray['2'],
+                color: colors.semantic.theme.text.base.primary,
               }}
             >
               {DOT_OPTIONS.map((item) => (
@@ -232,14 +232,14 @@ export default function PaginationPreviewPage() {
               minHeight: spacing.scale['40'],
               borderStyle: 'solid',
               borderWidth: border.width['1'],
-              borderColor: colors.primitive.palette.gray['3'],
+              borderColor: colors.semantic.theme.border.base.neutral,
               borderRadius: radius.scale.md,
               paddingInline: spacing.scale['12'],
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: spacing.scale['8'],
-              backgroundColor: shouldShowDotsToggle ? colors.primitive.palette.base.white : colors.primitive.palette.gray['2'],
+              backgroundColor: shouldShowDotsToggle ? colors.semantic.theme.background.surface.default : colors.primitive.palette.gray['2'],
             }}
           >
             <span>Show Dots</span>
@@ -256,9 +256,9 @@ export default function PaginationPreviewPage() {
           style={{
             borderStyle: 'solid',
             borderWidth: border.width['1'],
-            borderColor: colors.primitive.palette.gray['3'],
+            borderColor: colors.semantic.theme.border.base.neutral,
             borderRadius: radius.scale.xl,
-            backgroundColor: colors.primitive.palette.gray['1'],
+            backgroundColor: colors.semantic.theme.background.surface.neutral,
             padding: spacing.scale['24'],
             display: 'grid',
             gap: spacing.scale['12'],
@@ -306,7 +306,7 @@ export default function PaginationPreviewPage() {
           <p
             style={{
               margin: spacing.scale['0'],
-              color: colors.semantic.theme.text.base.staticDarkSecondary,
+              color: colors.semantic.theme.text.base.secondary,
               fontFamily: typography.scale.captionL.regular.fontFamily,
               fontSize: typography.scale.captionL.regular.fontSize,
               fontWeight: typography.scale.captionL.regular.fontWeight,

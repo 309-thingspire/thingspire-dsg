@@ -6,11 +6,16 @@ import { CheckboxLabel } from './CheckboxLabel';
 import type { CheckboxLabelSize, CheckboxLabelType } from './CheckboxLabel.types';
 import type { CheckboxVisualState } from '../Checkbox/Checkbox.types';
 
+// Content for the showcase; the component itself shows nothing it was not given.
+const SAMPLE = {
+  label: 'Checkbox label',
+  caption: 'Caption',
+};
+
 const SIZES: CheckboxLabelSize[] = ['sm', 'md'];
 const TYPES: CheckboxLabelType[] = ['default', 'checked', 'indeterminate'];
 const STATES: Array<'auto' | CheckboxVisualState> = ['auto', 'default', 'hover', 'focus', 'disabled'];
 
-const palette = colors.primitive.palette;
 const textBase = colors.semantic.theme.text.base;
 
 function toTitle(value: string): string {
@@ -27,8 +32,8 @@ export default function CheckboxLabelPreviewPage() {
     <main
       style={{
         minHeight: spacing.scale['844'],
-        backgroundColor: palette.base.white,
-        color: textBase.staticDark,
+        backgroundColor: colors.semantic.theme.background.surface.default,
+        color: textBase.primary,
         padding: spacing.scale['24'],
         fontFamily: typography.scale.bodyM.medium.fontFamily,
       }}
@@ -57,7 +62,7 @@ export default function CheckboxLabelPreviewPage() {
           <p
             style={{
               margin: spacing.scale['0'],
-              color: textBase.staticDarkSecondary,
+              color: textBase.secondary,
               fontFamily: typography.scale.bodyS.regular.fontFamily,
               fontSize: typography.scale.bodyS.regular.fontSize,
               fontWeight: typography.scale.bodyS.regular.fontWeight,
@@ -73,9 +78,9 @@ export default function CheckboxLabelPreviewPage() {
           style={{
             borderStyle: 'solid',
             borderWidth: border.width['1'],
-            borderColor: palette.gray['3'],
+            borderColor: colors.semantic.theme.border.base.neutral,
             borderRadius: radius.scale.xl,
-            backgroundColor: palette.gray['1'],
+            backgroundColor: colors.semantic.theme.background.surface.neutral,
             padding: spacing.scale['16'],
             display: 'grid',
             gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${spacing.scale['224']}px), 1fr))`,
@@ -91,11 +96,11 @@ export default function CheckboxLabelPreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: border.width['1'],
-                borderColor: palette.gray['3'],
+                borderColor: colors.semantic.theme.border.base.neutral,
                 borderRadius: radius.scale.md,
                 paddingInline: spacing.scale['12'],
-                backgroundColor: palette.base.white,
-                color: textBase.staticDark,
+                backgroundColor: colors.semantic.theme.background.surface.default,
+                color: textBase.primary,
               }}
             >
               {SIZES.map((item) => (
@@ -115,11 +120,11 @@ export default function CheckboxLabelPreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: border.width['1'],
-                borderColor: palette.gray['3'],
+                borderColor: colors.semantic.theme.border.base.neutral,
                 borderRadius: radius.scale.md,
                 paddingInline: spacing.scale['12'],
-                backgroundColor: palette.base.white,
-                color: textBase.staticDark,
+                backgroundColor: colors.semantic.theme.background.surface.default,
+                color: textBase.primary,
               }}
             >
               {TYPES.map((item) => (
@@ -139,11 +144,11 @@ export default function CheckboxLabelPreviewPage() {
                 minHeight: spacing.scale['40'],
                 borderStyle: 'solid',
                 borderWidth: border.width['1'],
-                borderColor: palette.gray['3'],
+                borderColor: colors.semantic.theme.border.base.neutral,
                 borderRadius: radius.scale.md,
                 paddingInline: spacing.scale['12'],
-                backgroundColor: palette.base.white,
-                color: textBase.staticDark,
+                backgroundColor: colors.semantic.theme.background.surface.default,
+                color: textBase.primary,
               }}
             >
               {STATES.map((item) => (
@@ -159,14 +164,14 @@ export default function CheckboxLabelPreviewPage() {
               minHeight: spacing.scale['40'],
               borderStyle: 'solid',
               borderWidth: border.width['1'],
-              borderColor: palette.gray['3'],
+              borderColor: colors.semantic.theme.border.base.neutral,
               borderRadius: radius.scale.md,
               paddingInline: spacing.scale['12'],
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: spacing.scale['8'],
-              backgroundColor: palette.base.white,
+              backgroundColor: colors.semantic.theme.background.surface.default,
             }}
           >
             <span>Caption</span>
@@ -178,9 +183,9 @@ export default function CheckboxLabelPreviewPage() {
           style={{
             borderStyle: 'solid',
             borderWidth: border.width['1'],
-            borderColor: palette.gray['3'],
+            borderColor: colors.semantic.theme.border.base.neutral,
             borderRadius: radius.scale.xl,
-            backgroundColor: palette.gray['1'],
+            backgroundColor: colors.semantic.theme.background.surface.neutral,
             padding: spacing.scale['24'],
             display: 'grid',
             gap: spacing.scale['16'],
@@ -200,6 +205,7 @@ export default function CheckboxLabelPreviewPage() {
           </h2>
 
           <CheckboxLabel
+            {...SAMPLE}
             size={size}
             type={type}
             state={state === 'auto' ? undefined : state}
@@ -211,9 +217,9 @@ export default function CheckboxLabelPreviewPage() {
           style={{
             borderStyle: 'solid',
             borderWidth: border.width['1'],
-            borderColor: palette.gray['3'],
+            borderColor: colors.semantic.theme.border.base.neutral,
             borderRadius: radius.scale.xl,
-            backgroundColor: palette.gray['1'],
+            backgroundColor: colors.semantic.theme.background.surface.neutral,
             padding: spacing.scale['24'],
             display: 'grid',
             gap: spacing.scale['16'],
@@ -237,7 +243,7 @@ export default function CheckboxLabelPreviewPage() {
               <div key={sizeItem} style={{ display: 'grid', gap: spacing.scale['12'] }}>
                 <span
                   style={{
-                    color: textBase.staticDarkSecondary,
+                    color: textBase.secondary,
                     fontFamily: typography.scale.captionL.medium.fontFamily,
                     fontSize: typography.scale.captionL.medium.fontSize,
                     fontWeight: typography.scale.captionL.medium.fontWeight,
@@ -259,6 +265,7 @@ export default function CheckboxLabelPreviewPage() {
                     {(STATES.filter((item) => item !== 'auto') as CheckboxVisualState[]).map((stateItem) => (
                       <CheckboxLabel
                         key={`${sizeItem}-${typeItem}-${stateItem}`}
+                        {...SAMPLE}
                         size={sizeItem}
                         type={typeItem}
                         state={stateItem}

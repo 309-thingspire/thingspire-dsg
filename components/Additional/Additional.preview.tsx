@@ -5,6 +5,8 @@ import { colors, spacing, typography } from '../../style-tokens';
 import { Additional } from './Additional';
 import type { AdditionalType } from './Additional.types';
 
+const CAPTION = 'A caption is a brief description accompanying an illustration';
+
 const TYPES: AdditionalType[] = ['divider', 'caption', 'buttonStack', 'label'];
 
 export default function AdditionalPreviewPage() {
@@ -14,7 +16,7 @@ export default function AdditionalPreviewPage() {
     <main
       style={{
         minHeight: '100vh',
-        backgroundColor: colors.primitive.palette.base.white,
+        backgroundColor: colors.semantic.theme.background.surface.default,
         padding: spacing.scale['24'],
         fontFamily: typography.scale.bodyM.medium.fontFamily,
       }}
@@ -39,7 +41,7 @@ export default function AdditionalPreviewPage() {
           >
             Additional Preview
           </h1>
-          <p style={{ margin: 0, color: colors.primitive.palette.gray['9a'] }}>
+          <p style={{ margin: 0, color: colors.semantic.theme.text.base.secondary }}>
             Sidebar 영역에서 보조 정보를 표시하는 4종 sub-shape: divider / caption / buttonStack / label
           </p>
         </header>
@@ -55,15 +57,15 @@ export default function AdditionalPreviewPage() {
 
         <section
           style={{
-            border: `1px solid ${colors.primitive.palette.gray['2']}`,
+            border: `1px solid ${colors.semantic.theme.background.surface.neutralSubtle}`,
             borderRadius: spacing.scale['12'],
             padding: spacing.scale['24'],
-            backgroundColor: colors.primitive.palette.base.white,
+            backgroundColor: colors.semantic.theme.background.surface.default,
           }}
         >
           {/* data-preview-fit: the docs site zooms the 280px instance down when the panel is narrower. */}
           <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
-            <Additional type={type} />
+            <Additional type={type} text={type === 'caption' ? CAPTION : 'Label'} buttons={['Button', 'Button']} tailIcon />
           </figure>
         </section>
 
@@ -71,10 +73,10 @@ export default function AdditionalPreviewPage() {
           <h2 style={{ margin: 0, fontSize: typography.scale.h6.medium.fontSize }}>전체 4종</h2>
           <div
             style={{
-              border: `1px solid ${colors.primitive.palette.gray['2']}`,
+              border: `1px solid ${colors.semantic.theme.background.surface.neutralSubtle}`,
               borderRadius: spacing.scale['12'],
               padding: spacing.scale['16'],
-              backgroundColor: colors.primitive.palette.base.white,
+              backgroundColor: colors.semantic.theme.background.surface.default,
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'flex-start',
@@ -86,13 +88,13 @@ export default function AdditionalPreviewPage() {
               <Additional type="divider" />
             </figure>
             <figure data-preview-fit style={{ margin: spacing.scale['0'], alignSelf: 'stretch' }}>
-              <Additional type="caption" />
+              <Additional type="caption" text={CAPTION} />
             </figure>
             <figure data-preview-fit style={{ margin: spacing.scale['0'], alignSelf: 'stretch' }}>
-              <Additional type="buttonStack" />
+              <Additional type="buttonStack" buttons={['Button', 'Button']} />
             </figure>
             <figure data-preview-fit style={{ margin: spacing.scale['0'], alignSelf: 'stretch' }}>
-              <Additional type="label" />
+              <Additional type="label" text="Label" tailIcon />
             </figure>
           </div>
         </section>

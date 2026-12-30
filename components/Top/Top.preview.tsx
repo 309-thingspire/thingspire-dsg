@@ -4,6 +4,14 @@ import { colors, spacing, typography } from '../../style-tokens';
 
 import { Top } from './Top';
 
+// Content for the showcase; the component itself shows nothing it was not given.
+const SAMPLE = {
+  user: { name: 'James', handle: '@james', proBadge: true, showTailIcon1: true, showTailIcon2: true },
+  captionText: 'A caption is a brief description accompanying an illustration',
+  buttonLabels: ['Button', 'Button'] as [string, string],
+  labelText: 'Label',
+};
+
 export default function TopPreviewPage() {
   const [showUser, setShowUser] = useState(true);
   const [showDivider, setShowDivider] = useState(true);
@@ -15,7 +23,7 @@ export default function TopPreviewPage() {
     <main
       style={{
         minHeight: '100vh',
-        backgroundColor: colors.primitive.palette.base.white,
+        backgroundColor: colors.semantic.theme.background.surface.default,
         padding: spacing.scale['24'],
         fontFamily: typography.scale.bodyM.medium.fontFamily,
       }}
@@ -40,7 +48,7 @@ export default function TopPreviewPage() {
           >
             Top Preview
           </h1>
-          <p style={{ margin: 0, color: colors.primitive.palette.gray['9a'] }}>
+          <p style={{ margin: 0, color: colors.semantic.theme.text.base.secondary }}>
             사이드바 상단 영역 합성: User + Divider + Caption + ButtonStack + Label.
           </p>
         </header>
@@ -55,10 +63,10 @@ export default function TopPreviewPage() {
 
         <section
           style={{
-            border: `1px solid ${colors.primitive.palette.gray['2']}`,
+            border: `1px solid ${colors.semantic.theme.background.surface.neutralSubtle}`,
             borderRadius: spacing.scale['12'],
             padding: spacing.scale['24'],
-            backgroundColor: colors.primitive.palette.base.white,
+            backgroundColor: colors.semantic.theme.background.surface.default,
             display: 'flex',
             justifyContent: 'center',
           }}
@@ -66,6 +74,7 @@ export default function TopPreviewPage() {
           {/* data-preview-fit: the docs site zooms the 280px instance down when the panel is narrower. */}
           <figure data-preview-fit style={{ margin: spacing.scale['0'], minWidth: spacing.scale['0'] }}>
             <Top
+              {...SAMPLE}
               showUser={showUser}
               showDivider={showDivider}
               showCaption={showCaption}

@@ -5,6 +5,29 @@ import React, { useState } from 'react';
 import { colors, spacing, typography } from '../../style-tokens';
 
 import { PageHeader } from './PageHeader';
+import type { PageHeaderProps } from './PageHeader.types';
+import { IconAddLine } from '../icons';
+
+const ADD_ICON = <IconAddLine aria-hidden width={16} height={16} />;
+
+// Content for the showcase; the component itself shows nothing it was not given.
+const SAMPLE: PageHeaderProps = {
+  headline: 'Medium length headline',
+  description: 'Design better and spend less time without restricting creative freedom.',
+  showBackButton: true,
+  topActions: [
+    { id: 'top-1', label: 'Button', variant: 'tertiary', leadIcon: ADD_ICON },
+    { id: 'top-2', label: 'Button', variant: 'primary', leadIcon: ADD_ICON },
+  ],
+  bottomLeftActions: [
+    { id: 'bl-1', label: 'Button', variant: 'secondary', leadIcon: ADD_ICON },
+    { id: 'bl-2', label: 'Button', variant: 'secondary', leadIcon: ADD_ICON },
+  ],
+  bottomRightActions: [
+    { id: 'br-1', label: 'Button', variant: 'ghost', leadIcon: ADD_ICON },
+    { id: 'br-2', label: 'Button', variant: 'secondary', leadIcon: ADD_ICON },
+  ],
+};
 
 export default function PageHeaderPreviewPage() {
   const [showTop, setShowTop] = useState(true);
@@ -16,7 +39,7 @@ export default function PageHeaderPreviewPage() {
     <main
       style={{
         minHeight: '100vh',
-        backgroundColor: colors.primitive.palette.base.white,
+        backgroundColor: colors.semantic.theme.background.surface.default,
         padding: spacing.scale['24'],
         fontFamily: typography.scale.bodyM.medium.fontFamily,
       }}
@@ -42,7 +65,7 @@ export default function PageHeaderPreviewPage() {
           >
             Page Header Preview
           </h1>
-          <p style={{ margin: 0, color: colors.primitive.palette.gray['9a'] }}>
+          <p style={{ margin: 0, color: colors.semantic.theme.text.base.secondary }}>
             페이지 헤더 (back + headline + description + actions / 보조 button row). Top + Bottom 합성.
           </p>
         </header>
@@ -74,15 +97,16 @@ export default function PageHeaderPreviewPage() {
 
         <section
           style={{
-            border: `1px solid ${colors.primitive.palette.gray['2']}`,
+            border: `1px solid ${colors.semantic.theme.background.surface.neutralSubtle}`,
             borderRadius: spacing.scale['12'],
             padding: spacing.scale['24'],
-            backgroundColor: colors.primitive.palette.base.white,
+            backgroundColor: colors.semantic.theme.background.surface.default,
           }}
         >
           {/* data-preview-fit: the docs site zooms the instance down when the panel is narrower. */}
           <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
             <PageHeader
+              {...SAMPLE}
               showTop={showTop}
               showBottom={showBottom}
               showBackButton={showBackButton}
@@ -97,34 +121,34 @@ export default function PageHeaderPreviewPage() {
             style={{
               display: 'grid',
               gap: spacing.scale['16'],
-              border: `1px solid ${colors.primitive.palette.gray['2']}`,
+              border: `1px solid ${colors.semantic.theme.background.surface.neutralSubtle}`,
               borderRadius: spacing.scale['12'],
               padding: spacing.scale['16'],
-              backgroundColor: colors.primitive.palette.base.white,
+              backgroundColor: colors.semantic.theme.background.surface.default,
             }}
           >
             <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['6'] }}>
-              <span style={{ fontSize: 11, color: colors.primitive.palette.gray['9a'] }}>top + bottom</span>
+              <span style={{ fontSize: 11, color: colors.semantic.theme.text.base.secondary }}>top + bottom</span>
               <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
-                <PageHeader />
+                <PageHeader {...SAMPLE} />
               </figure>
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['6'] }}>
-              <span style={{ fontSize: 11, color: colors.primitive.palette.gray['9a'] }}>top only</span>
+              <span style={{ fontSize: 11, color: colors.semantic.theme.text.base.secondary }}>top only</span>
               <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
-                <PageHeader showBottom={false} />
+                <PageHeader {...SAMPLE} showBottom={false} />
               </figure>
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['6'] }}>
-              <span style={{ fontSize: 11, color: colors.primitive.palette.gray['9a'] }}>bottom only</span>
+              <span style={{ fontSize: 11, color: colors.semantic.theme.text.base.secondary }}>bottom only</span>
               <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
-                <PageHeader showTop={false} />
+                <PageHeader {...SAMPLE} showTop={false} />
               </figure>
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: spacing.scale['6'] }}>
-              <span style={{ fontSize: 11, color: colors.primitive.palette.gray['9a'] }}>no description</span>
+              <span style={{ fontSize: 11, color: colors.semantic.theme.text.base.secondary }}>no description</span>
               <figure data-preview-fit style={{ margin: spacing.scale['0'] }}>
-                <PageHeader showBottom={false} showDescription={false} />
+                <PageHeader {...SAMPLE} showBottom={false} showDescription={false} />
               </figure>
             </div>
           </div>
