@@ -1,6 +1,6 @@
 {
   "name": "@309-thingspire/dsg",
-  "version": "0.1.4",
+  "version": "0.2.0",
   "description": "Thingspire design library — 49 React components + 2,278 tree-shakable icons + design tokens.",
   "type": "module",
   "sideEffects": [
@@ -67,7 +67,7 @@
     "@types/node": "^22.10.0",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
-    "next": "16.1.6",
+    "next": "^16.5.3",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
     "tsup": "^8.5.1",
