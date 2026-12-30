@@ -41,6 +41,7 @@ Single Source of Truth:
 - `state`가 없으면 `hover`, `focus` 인터랙션으로 상태를 계산합니다.
 - `disabled` 또는 `state=disabled`면 상호작용이 비활성화됩니다.
 - 클릭 시 선택되지 않은 경우에만 `onCheckedChange(true)`를 호출합니다.
+- `name`을 주면 선택된 동안 숨은 필드가 `value`(기본 `on`)를 폼과 함께 전송합니다. 선택되지 않았거나 `disabled`면 전송하지 않습니다.
 - 선택(활성) 상태는 체크박스처럼 라임으로 채운 원 + 잉크 점입니다. disabled 선택 상태는 회색 링 + 회색 점입니다.
 
 ## Accessibility Notes
