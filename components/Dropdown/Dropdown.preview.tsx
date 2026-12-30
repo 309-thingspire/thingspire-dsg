@@ -422,12 +422,12 @@ export default function DropdownPreviewPage() {
             size={size}
             width={width}
             position={position}
-            open={open}
+            // Checked: the menu stays open while other options change. Unchecked: it works as in a product.
+            open={open || undefined}
             disabled={disabled}
             showScrollbar={showScrollbar}
             selectedIds={selectedIds}
             onSelectedIdsChange={setSelectedIds}
-            onOpenChange={setOpen}
             items={items}
           />
         </section>

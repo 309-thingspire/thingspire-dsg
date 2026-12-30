@@ -1,4 +1,4 @@
-import React, { useId, useMemo, useState } from 'react';
+import React, { forwardRef, useEffect, useId, useImperativeHandle, useMemo, useRef, useState } from 'react';
 
 import { border, colors, radius, shadows, spacing, typography } from '../../style-tokens';
 import {
@@ -199,7 +199,7 @@ function CheckMark({ disabled }: { disabled: boolean }) {
   );
 }
 
-export function Dropdown({
+export const Dropdown = /* @__PURE__ */ forwardRef<HTMLButtonElement, DropdownProps>(function Dropdown({
   id,
   className,
   style,
@@ -221,7 +221,7 @@ export function Dropdown({
   onSelectedIdsChange,
   onOpenChange,
   onItemClick,
-}: DropdownProps) {
+}, ref) {
   const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen);
   const [uncontrolledSelectedIds, setUncontrolledSelectedIds] = useState<string[]>(defaultSelectedIds);
   const [hoveredItemId, setHoveredItemId] = useState<string | null>(null);
@@ -229,6 +229,14 @@ export function Dropdown({
   const [triggerFocused, setTriggerFocused] = useState(false);
 
   const menuId = useId();
+  const triggerId = `${menuId}-trigger`;
+  const rootRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  // Which item takes the focus once a menu opened from the keyboard is on screen.
+  const pendingFocusRef = useRef<'first' | 'last' | null>(null);
+
+  useImperativeHandle(ref, () => triggerRef.current as HTMLButtonElement, []);
 
   const isOpen = open ?? uncontrolledOpen;
   const selectedIds = controlledSelectedIds ?? uncontrolledSelectedIds;
@@ -248,6 +256,10 @@ export function Dropdown({
   const componentDisabled = disabled || state === 'disabled';
 
   const setOpenState = (nextOpen: boolean) => {
+    if (nextOpen === isOpen) {
+      return;
+    }
+
     if (open === undefined) {
       setUncontrolledOpen(nextOpen);
     }
@@ -263,13 +275,95 @@ export function Dropdown({
     onSelectedIdsChange?.(nextSelected);
   };
 
-  const handleTriggerClick = () => {
+  const getEnabledItems = () =>
+    Array.from(menuRef.current?.querySelectorAll<HTMLButtonElement>(`[role="${optionRole}"]:not(:disabled)`) ?? []);
+
+  // Closing removes the focused item from the page, so the focus goes back to the trigger first.
+  const closeAndRestoreFocus = () => {
+    if (menuRef.current?.contains(document.activeElement)) {
+      triggerRef.current?.focus({ preventScroll: true });
+    }
+
+    setOpenState(false);
+  };
+
+  const handleTriggerClick = (event: React.MouseEvent<HTMLButtonElement>) => {
     if (componentDisabled) {
       return;
     }
 
+    // `detail` is 0 when Enter or Space made the click.
+    pendingFocusRef.current = !isOpen && event.detail === 0 ? 'first' : null;
     setOpenState(!isOpen);
   };
+
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (componentDisabled || event.ctrlKey || event.metaKey) {
+      return;
+    }
+
+    if (event.key === 'Escape') {
+      if (isOpen) {
+        // `preventDefault` tells an enclosing Modal that this Esc is already used.
+        event.preventDefault();
+        closeAndRestoreFocus();
+      }
+
+      return;
+    }
+
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+
+      if (!isOpen) {
+        pendingFocusRef.current = event.key === 'ArrowDown' ? 'first' : 'last';
+        setOpenState(true);
+        return;
+      }
+
+      const enabledItems = getEnabledItems();
+      const index = enabledItems.indexOf(document.activeElement as HTMLButtonElement);
+      const step = event.key === 'ArrowDown' ? 1 : -1;
+      const start = index === -1 && step === -1 ? 0 : index;
+      enabledItems[(start + step + enabledItems.length) % enabledItems.length]?.focus();
+      return;
+    }
+
+    if (isOpen && (event.key === 'Home' || event.key === 'End')) {
+      const enabledItems = getEnabledItems();
+      event.preventDefault();
+      enabledItems[event.key === 'Home' ? 0 : enabledItems.length - 1]?.focus();
+    }
+  };
+
+  useEffect(() => {
+    if (!isOpen || !pendingFocusRef.current) {
+      return;
+    }
+
+    const enabledItems = getEnabledItems();
+    const selectedItem = enabledItems.find((node) => node.getAttribute('aria-selected') === 'true');
+    const edgeItem = pendingFocusRef.current === 'first' ? enabledItems[0] : enabledItems[enabledItems.length - 1];
+    pendingFocusRef.current = null;
+    (selectedItem ?? edgeItem)?.focus();
+  }, [isOpen]);
+
+  // A press outside closes the menu. Subscribes again on every render while open, so it always
+  // calls the current `setOpenState`.
+  useEffect(() => {
+    if (!isOpen) {
+      return undefined;
+    }
+
+    const handlePointerDown = (event: PointerEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) {
+        setOpenState(false);
+      }
+    };
+
+    document.addEventListener('pointerdown', handlePointerDown);
+    return () => document.removeEventListener('pointerdown', handlePointerDown);
+  });
 
   const handleItemSelection = (item: DropdownItem, itemDisabled: boolean) => {
     if (itemDisabled) {
@@ -292,7 +386,7 @@ export function Dropdown({
     }
 
     setSelectedState([item.id]);
-    setOpenState(false);
+    closeAndRestoreFocus();
   };
 
   const triggerVisualState = resolveVisualState(state, componentDisabled, false, triggerFocused);
@@ -301,7 +395,15 @@ export function Dropdown({
   return (
     <div
       id={id}
+      ref={rootRef}
       className={className}
+      onKeyDown={handleKeyDown}
+      onBlur={(event) => {
+        // Tab moved on to something outside. A null target (the window lost the focus) keeps the menu.
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+          setOpenState(false);
+        }
+      }}
       style={{
         position: 'relative',
         display: 'inline-flex',
@@ -312,6 +414,8 @@ export function Dropdown({
       }}
     >
       <button
+        ref={triggerRef}
+        id={triggerId}
         type="button"
         aria-haspopup={menuRole}
         aria-expanded={isOpen}
@@ -364,7 +468,9 @@ export function Dropdown({
       {isOpen ? (
         <div
           id={menuId}
+          ref={menuRef}
           role={menuRole}
+          aria-labelledby={triggerId}
           aria-multiselectable={variant === 'select' && selectMode === 'multiple' ? true : undefined}
           style={{
             position: 'absolute',
@@ -690,6 +796,8 @@ export function Dropdown({
                 key={item.id}
                 type="button"
                 role={optionRole}
+                // The arrow keys move between items; Tab leaves the menu.
+                tabIndex={-1}
                 aria-selected={variant === 'select' ? isSelected : undefined}
                 disabled={isDisabled}
                 onMouseEnter={() => setHoveredItemId(item.id)}
@@ -838,4 +946,4 @@ export function Dropdown({
       ) : null}
     </div>
   );
-}
+});
