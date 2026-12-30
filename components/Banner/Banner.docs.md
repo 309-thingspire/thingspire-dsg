@@ -4,7 +4,7 @@
 `Banner`는 Figma `Banner` 컴포넌트(`Direction=Horizontal|Vertical`, `State=Default|Hover`)를 React + TypeScript로 구현한 프로모션/안내 영역 컴포넌트입니다.
 
 Single Source of Truth:
-- `/Users/309agent/cursor/309-design-library/style-tokens.ts`
+- `style-tokens.ts`
 
 ## Token Usage
 아래 토큰만 사용합니다.
@@ -56,6 +56,11 @@ Single Source of Truth:
 - 배너 내 장식 이미지는 `alt=""` + `aria-hidden`으로 처리합니다.
 - Figma 정의상 `focus`, `disabled` variant는 제공되지 않아 별도 스타일은 구현하지 않았습니다.
 
+## 0.2.0에서 바뀐 점
+- 넘기지 않은 글자와 아이콘은 그리지 않습니다. 0.1.x에서는 Figma 견본 문구가 그대로 나왔습니다.
+- 배지 글자색은 `text.accent.greenInverted`입니다.
+- 고정 폭은 그대로이고, 담는 영역이 좁으면 줄어듭니다(`maxWidth: 100%`).
+
 ## Usage Examples
 ```tsx
 import { Banner } from './Banner';
@@ -63,10 +68,10 @@ import { Banner } from './Banner';
 export function Example() {
   return (
     <>
-      <Banner direction="horizontal" state="default" />
-      <Banner direction="horizontal" state="hover" />
-      <Banner direction="vertical" state="default" />
-      <Banner direction="vertical" state="hover" />
+      <Banner direction="horizontal" state="default" badgeLabel="New" headline="Track your progress" description="See where each task stands." />
+      <Banner direction="horizontal" state="hover" badgeLabel="New" headline="Track your progress" description="See where each task stands." />
+      <Banner direction="vertical" state="default" badgeLabel="New" headline="Track your progress" description="See where each task stands." />
+      <Banner direction="vertical" state="hover" badgeLabel="New" headline="Track your progress" description="See where each task stands." />
     </>
   );
 }

@@ -4,7 +4,7 @@
 `SelectInput`은 Figma `Select Input` 컴포넌트(`Size`, `Target`, `Type`, `State`)를 코드로 반영한 선택 입력 컴포넌트입니다.
 
 Single Source of Truth:
-- `/Users/309agent/cursor/309-design-library/style-tokens.ts`
+- `style-tokens.ts`
 
 ## Token Usage
 아래 토큰만 사용합니다.
@@ -118,9 +118,20 @@ Single Source of Truth:
 - 모든 컬러, 타이포그래피, spacing, radius, border, shadow는 `style-tokens.ts` 경로 값만 참조합니다.
 - 하드코딩된 컬러/간격 값 없이 토큰 매핑으로 구현했습니다.
 
+## 0.2.0에서 바뀐 점
+- `items`가 비어 있으면 `emptyText`(기본 `No options`)를 보여 줍니다. 0.1.x에서는 견본 이름 7개가 나왔습니다.
+- 여러 개를 고르면 칩에 이름 전체가 나옵니다. 0.1.x에서는 첫 낱말만 나왔습니다.
+- 메뉴를 화면 맨 위 층에 띄워 `overflow: hidden`인 영역 안에서도 잘리지 않습니다.
+- 보조 글자색이 `text.base.tertiary`에서 `text.base.secondary`로 바뀌었습니다.
+
 ## Usage Examples
 ```tsx
 import { SelectInput } from './SelectInput';
+
+const sites = [
+  { id: 'seoul', label: 'Seoul' },
+  { id: 'busan', label: 'Busan' },
+];
 
 export function Example() {
   return (
@@ -129,6 +140,8 @@ export function Example() {
         type="default"
         size="md"
         target="default"
+        label="Site"
+        items={sites}
       />
 
       <SelectInput
@@ -136,13 +149,16 @@ export function Example() {
         size="md"
         target="destructive"
         state="focus"
-        selectedIds={['option-2', 'option-3', 'option-6', 'option-1', 'option-7']}
+        label="Sites"
+        items={sites}
+        selectedIds={['seoul', 'busan']}
       />
 
       <SelectInput
         type="avatar"
         size="sm"
         target="default"
+        items={sites}
         state="disabled"
       />
     </>

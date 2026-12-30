@@ -42,3 +42,8 @@
 - `topActions`/`bottomLeft`/`bottomRight` 배열 길이 자유 (0개부터 N개)
 - 각 button 의 `leadIcon` 미지정 시 `IconAddLine` placeholder
 - `onBackClick` 으로 back navigation 처리
+
+## 0.2.0에서 바뀐 점
+- 넘기지 않은 글자와 아이콘은 그리지 않습니다. 0.1.x에서는 Figma 견본 문구가 그대로 나왔습니다.
+- 뒤로 가기 버튼은 `onBackClick`을 넘기거나 `showBackButton`을 켰을 때만 나옵니다.
+- 버튼에 더하기 아이콘을 자동으로 붙이지 않습니다. 필요하면 `leadIcon`을 넘깁니다.

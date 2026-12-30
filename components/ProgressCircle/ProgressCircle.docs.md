@@ -4,7 +4,7 @@
 `ProgressCircle`는 Figma `Progress Circle` 컴포넌트(`Size=xs|sm|md|lg`)를 React + TypeScript로 구현한 원형 진행 상태 컴포넌트입니다.
 
 Single Source of Truth:
-- `/Users/309agent/cursor/309-design-library/style-tokens.ts`
+- `style-tokens.ts`
 
 ## Token Usage
 아래 토큰만 사용합니다.
@@ -58,6 +58,10 @@ Single Source of Truth:
 - `interactionState=focus`에서 포커스 링 토큰을 적용합니다.
 - `interactionState=disabled`에서 fill/text 대비를 낮춥니다.
 
+## 0.2.0에서 바뀐 점
+- `progressValue` 기본값이 `0`입니다(0.1.x는 `50`).
+- 시스템에서 동작 줄이기를 켠 사용자에게는 움직임을 멈춥니다.
+
 ## Usage Examples
 ```tsx
 import { ProgressCircle } from './ProgressCircle';
@@ -84,4 +88,3 @@ export function Example() {
   );
 }
 ```
-

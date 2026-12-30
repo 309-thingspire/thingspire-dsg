@@ -54,3 +54,8 @@ Hero / 가입 영역의 CTA 액션 단위. Figma `Actions` 컴포넌트 세트.
 - **button**: primary "Get started" + secondary "Try Blank free" (mobile = full-width 세로 stack)
 - **input**: email field (focus 시 brand focus border + light focus ring) + primary action button. mobile 시 세로 stack, full-width
 - **tabs**: 2-tab pill (default `monthly` / `annual` + `Save 25%` 배지). controlled `activeTabId` 또는 uncontrolled `defaultActiveTabId`
+
+## 0.2.0에서 바뀐 점
+- 넘기지 않은 글자와 아이콘은 그리지 않습니다. 0.1.x에서는 Figma 견본 문구가 그대로 나왔습니다.
+- 처음 선택되는 탭은 첫 번째 탭입니다. 좌우 화살표 키로 탭을 옮길 수 있습니다.
+- 입력칸에 접근성 이름이 붙습니다.

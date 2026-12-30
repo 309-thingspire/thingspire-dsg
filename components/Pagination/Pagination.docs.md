@@ -4,7 +4,7 @@
 `Pagination`은 Figma `Pagination` 컴포넌트(`Type=Arrows|Numbers|Buttons`, `Size=md|sm`)를 React + TypeScript로 구현한 페이지 네비게이션 컴포넌트입니다.
 
 Single Source of Truth:
-- `/Users/309agent/cursor/309-design-library/style-tokens.ts`
+- `style-tokens.ts`
 
 ## Token Usage
 아래 토큰만 사용합니다.
@@ -93,6 +93,9 @@ Single Source of Truth:
 - 숫자 active 항목은 `aria-current="page"` 적용
 - 비활성 요소는 `disabled` + `aria-disabled` 적용
 
+## 0.2.0에서 바뀐 점
+- `numberItems`를 넘기지 않으면 번호를 그리지 않습니다.
+
 ## Usage Examples
 ```tsx
 import { Pagination } from './Pagination';
@@ -124,4 +127,3 @@ export function Example() {
   );
 }
 ```
-

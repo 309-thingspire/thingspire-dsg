@@ -50,3 +50,7 @@ Headline / description / caption 의 3-단 텍스트 블록. Figma `Text Contain
 - `align='center'` 시 `text-align: center` + flex `align-items: center`
 - 기본 너비 400px (`width` prop 으로 변경 가능)
 - 모든 텍스트 노드는 `ReactNode` 라 인라인 마크업/링크 등 자유 삽입 가능
+
+## 0.2.0에서 바뀐 점
+- 넘기지 않은 글자와 아이콘은 그리지 않습니다. 0.1.x에서는 Figma 견본 문구가 그대로 나왔습니다.
+- 보조 글자색이 `text.base.tertiary`에서 `text.base.secondary`로 바뀌었습니다.

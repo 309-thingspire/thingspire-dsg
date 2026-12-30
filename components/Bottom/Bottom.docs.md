@@ -12,3 +12,7 @@
 ## Behavior
 - 각 섹션 boolean prop 으로 토글
 - `card`, `cells`, `user` props 로 자식에 데이터 전달
+
+## 0.2.0에서 바뀐 점
+- 넘기지 않은 글자와 아이콘은 그리지 않습니다. 0.1.x에서는 Figma 견본 문구가 그대로 나왔습니다.
+- `onCellClick(id)`로 줄을 누른 것을 받습니다.

@@ -5,7 +5,7 @@
 구현 기준은 Figma MCP 노드 `977:29134`이며, 스타일은 `style-tokens.ts`만 사용합니다.
 
 Single Source of Truth:
-- `/Users/309agent/cursor/309-design-library/style-tokens.ts`
+- `style-tokens.ts`
 
 ## Token Usage
 아래 토큰만 사용합니다.
@@ -102,6 +102,9 @@ Single Source of Truth:
 - `disabled` 상태 전달을 위해 `aria-disabled` 적용
 - 장식 아이콘 슬롯은 `aria-hidden="true"`
 - 인터랙션(hover/focus)은 시각 강제 검증용 `forceState`로 확인
+
+## 0.2.0에서 바뀐 점
+- 흰 바탕의 빨간 글자와 주황 글자를 대비 4.5:1이 넘도록 조금 진하게 했습니다.
 
 ## Usage Examples
 ```tsx

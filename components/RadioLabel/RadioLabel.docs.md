@@ -4,7 +4,7 @@
 `RadioLabel`은 Figma `Radio label` 컴포넌트(`Size`, `Active`, `State`)를 기준으로 구현한 라디오 + 텍스트 조합 컴포넌트입니다.
 
 Single Source of Truth:
-- `/Users/309agent/cursor/309-design-library/style-tokens.ts`
+- `style-tokens.ts`
 
 ## Token Usage
 
@@ -45,6 +45,11 @@ Single Source of Truth:
 - 키보드 탐색을 위해 `tabIndex` 제어
 - 실제 아이콘 영역은 `Radio` 컴포넌트를 사용해 일관된 접근성 속성 유지
 
+## 0.2.0에서 바뀐 점
+- 넘기지 않은 글자와 아이콘은 그리지 않습니다. 0.1.x에서는 Figma 견본 문구가 그대로 나왔습니다.
+- 루트가 `<label>`입니다. Tab은 라디오에 한 번만 멈추고, 원을 눌러도 콜백은 한 번만 실행됩니다(0.1.x는 두 번).
+- `name`과 `value`를 주면 폼에 값을 전송합니다.
+
 ## Usage Examples
 ```tsx
 import { RadioLabel } from './RadioLabel';
@@ -54,8 +59,8 @@ export function Example() {
     <>
       <RadioLabel size="sm" checked={false} label="옵션 A" caption="설명" />
       <RadioLabel size="md" checked label="옵션 B" caption="설명" />
-      <RadioLabel size="md" checked state="focus" showCaption={false} />
-      <RadioLabel size="sm" checked={false} state="disabled" />
+      <RadioLabel size="md" checked state="focus" label="옵션 C" />
+      <RadioLabel size="sm" checked={false} state="disabled" label="옵션 D" />
     </>
   );
 }

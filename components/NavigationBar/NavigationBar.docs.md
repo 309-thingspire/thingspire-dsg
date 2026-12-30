@@ -4,7 +4,7 @@
 `NavigationBar`는 Figma `Navigation Bar` 컴포넌트(`Type=01~08`)를 React + TypeScript로 구현한 상단 내비게이션 컴포넌트입니다.
 
 Single Source of Truth:
-- `/Users/309agent/cursor/309-design-library/style-tokens.ts`
+- `style-tokens.ts`
 
 ## Token Usage
 아래 토큰만 사용합니다.
@@ -88,6 +88,12 @@ Single Source of Truth:
 - 활성 탭은 `aria-current="page"` 제공
 - disabled 상태는 `disabled` + `aria-disabled` 사용
 
+## 0.2.0에서 바뀐 점
+- 넘기지 않은 글자와 아이콘은 그리지 않습니다. 0.1.x에서는 Figma 견본 문구가 그대로 나왔습니다.
+- 검색창이 실제 입력칸입니다. `searchValue`, `onSearchChange`, `onSearchSubmit`(Enter)을 씁니다.
+- 언어 메뉴는 화면 맨 위 층에 뜨고 Esc, 바깥 누르기, Tab으로 닫힙니다.
+- 버튼은 `ctaLabel`, `helpLabel`을 넘겼을 때만 나옵니다.
+
 ## Usage Examples
 ```tsx
 import { NavigationBar } from './NavigationBar';
@@ -95,7 +101,7 @@ import { NavigationBar } from './NavigationBar';
 export function Example() {
   return (
     <>
-      <NavigationBar type="01" />
+      <NavigationBar type="01" links={[{ id: 'docs', label: 'Docs' }]} ctaLabel="Sign up" />
 
       <NavigationBar
         type="06"
@@ -106,6 +112,7 @@ export function Example() {
 
       <NavigationBar
         type="08"
+        bottomLinks={[{ id: 'library', label: 'Library' }, { id: 'studio', label: 'Studio' }]}
         activeBottomLinkId="studio"
         onBottomLinkClick={(id) => {
           console.log(id);
@@ -115,4 +122,3 @@ export function Example() {
   );
 }
 ```
-

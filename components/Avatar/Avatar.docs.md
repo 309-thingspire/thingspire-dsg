@@ -112,6 +112,11 @@ Figma MCP 기준 노드: `554:6410` (`Avatar` Variant Set)
 - 의미 있는 아바타일 경우 `ariaLabel` 또는 `alt`를 제공
 - `showStatus/showNotification` 점은 시각 보조 요소로 `aria-hidden`
 
+## 0.2.0에서 바뀐 점
+- `showStatus`와 `showNotification`의 기본값이 `false`입니다.
+- `initials`가 비어 있으면 글자를 그리지 않습니다(0.1.x는 `B`).
+- 이니셜 글자색을 다크 테마에서도 읽히는 토큰(`text.accent.*Inverted`)으로 바꿨습니다.
+
 ## Usage Examples
 ```tsx
 import { Avatar } from '@309-thingspire/dsg';

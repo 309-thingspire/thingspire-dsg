@@ -5,7 +5,7 @@
 구현 기준은 Figma MCP 노드 `1428:49982`(Tooltip), `575:31201`(Tooltip Trigger)이며, 툴팁 배치/사이즈와 트리거 활성 상태를 코드로 반영합니다.
 
 Single Source of Truth:
-- `/Users/309agent/cursor/309-design-library/style-tokens.ts`
+- `style-tokens.ts`
 
 ## Token Usage
 아래 토큰만 사용합니다.
@@ -101,6 +101,10 @@ Single Source of Truth:
 - `aria-label`을 줬거나 `lg`면 표시 중에 `aria-describedby`로 tooltip 연결
 - `ref`는 트리거 `<button>`을 가리킴
 - `disabled` 상태에서 토글 차단
+
+## 0.2.0에서 바뀐 점
+- `text`, `headline`, `description`은 넘긴 것만 나옵니다.
+- `ref`를 받습니다.
 
 ## Usage Examples
 ```tsx

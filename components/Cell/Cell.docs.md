@@ -17,3 +17,7 @@
 - `expanded` controlled prop 또는 `defaultExpanded` uncontrolled
 - 헤더 클릭 시 확장 토글 + `onToggleExpanded` 호출
 - 자식 행은 `target=indented`로 렌더, `showLine` 옵션으로 가이드 라인 표시 가능
+
+## 0.2.0에서 바뀐 점
+- 넘기지 않은 글자와 아이콘은 그리지 않습니다. 0.1.x에서는 Figma 견본 문구가 그대로 나왔습니다.
+- 펼침 상태를 `aria-expanded`로 알립니다.

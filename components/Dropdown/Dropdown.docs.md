@@ -4,7 +4,7 @@
 `Dropdown`은 Figma `Dropdown Menu` 컴포넌트( `Dropdown / Button`, `Dropdown / Base`, `Dropdown / Select`, `Dropdown / Extended` )를 기준으로 구현한 선택/확장형 드롭다운 컴포넌트입니다.
 
 Single Source of Truth:
-- `/Users/309agent/cursor/309-design-library/style-tokens.ts`
+- `style-tokens.ts`
 
 ## Token Usage
 
@@ -105,24 +105,40 @@ Single Source of Truth:
 - `↑` `↓` `Home` `End`로 아이템 이동(disabled 아이템은 건너뜀), Enter/Space 키로 아이템 선택
 - `ref`는 트리거 `<button>`을 가리킴
 
+## 0.2.0에서 바뀐 점
+- 항목의 배지, 토글, 뒤 아이콘, 앞 아이콘은 해당 값(`badgeLabel`, `toggleActive`, `tailIcon`, `leadingIcon`)을 넘긴 줄에만 나옵니다. 0.1.x에서는 넘기지 않아도 `Pro` 배지와 토글이 나왔습니다.
+- `items`가 비어 있으면 `emptyText`를 보여 줍니다.
+- 토글을 누르면 `onToggleChange`가 실행됩니다. 0.1.x에서는 실행되지 않았습니다.
+- 메뉴를 화면 맨 위 층에 띄워 `overflow: hidden`인 영역 안에서도 잘리지 않습니다.
+- 아이콘 색이 다크 테마를 따릅니다.
+
 ## Usage Examples
 ```tsx
 import { Dropdown } from './Dropdown';
 
+const items = [
+  { id: 'seoul', label: 'Seoul' },
+  { id: 'busan', label: 'Busan', badgeLabel: 'New' },
+];
+
 export function Example() {
   return (
     <>
-      <Dropdown variant="base" open width="wide" />
+      <Dropdown label="Sort" items={items} variant="base" open width="wide" />
 
       <Dropdown
+        label="Site"
+        items={items}
         variant="select"
         selectMode="single"
         itemType="default"
         open
-        defaultSelectedIds={['option-3']}
+        defaultSelectedIds={['busan']}
       />
 
       <Dropdown
+        label="Sites"
+        items={items}
         variant="select"
         selectMode="multiple"
         itemType="avatar"
@@ -131,6 +147,8 @@ export function Example() {
       />
 
       <Dropdown
+        label="More"
+        items={items}
         variant="extended"
         size="lg"
         itemType="avatar"

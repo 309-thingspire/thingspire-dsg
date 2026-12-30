@@ -4,7 +4,7 @@
 `SearchInput`은 Figma `Search Input` 컴포넌트(`State=Default | Filled | Disabled`)를 반영한 검색 입력 컴포넌트입니다.
 
 Single Source of Truth:
-- `/Users/309agent/cursor/309-design-library/style-tokens.ts`
+- `style-tokens.ts`
 
 ## Token Usage
 아래 토큰만 사용합니다.
@@ -51,6 +51,11 @@ Single Source of Truth:
 ## Token Verification
 - 검색 입력의 배경/텍스트/뱃지/간격/타이포그래피는 `style-tokens.ts` 값만 사용합니다.
 - Figma 상태별 텍스트 톤(default/filled/disabled)을 토큰으로 매핑했습니다.
+
+## 0.2.0에서 바뀐 점
+- `placeholder`와 `badgeLabel`은 넘긴 것만 나옵니다.
+- `ref`를 받습니다.
+- 아이콘 색이 다크 테마를 따릅니다.
 
 ## Usage Examples
 ```tsx

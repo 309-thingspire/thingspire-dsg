@@ -4,7 +4,7 @@
 `ProgressBar`는 Figma `Progress Bar` 컴포넌트(`Direction=Vertical|Horizontal`, `Target=Default|Destructive`)를 React + TypeScript로 구현한 진행 상태 표시 컴포넌트입니다.
 
 Single Source of Truth:
-- `/Users/309agent/cursor/309-design-library/style-tokens.ts`
+- `style-tokens.ts`
 
 ## Token Usage
 아래 토큰만 사용합니다.
@@ -74,6 +74,12 @@ Single Source of Truth:
 - 포커스 상태는 `shadows.focusRing.light.css`로 표시합니다.
 - 비활성 상태(`interactionState=disabled`)는 텍스트/아이콘 대비를 낮추고 인터랙션을 차단합니다.
 
+## 0.2.0에서 바뀐 점
+- 안내 아이콘 색이 다크 테마를 따릅니다.
+- `label`, `optionalLabel`, `helperText`는 넘긴 것만 나옵니다.
+- `progressValue` 기본값이 `0`입니다(0.1.x는 `50`).
+- 시스템에서 동작 줄이기를 켠 사용자에게는 움직임을 멈춥니다.
+
 ## Usage Examples
 ```tsx
 import { ProgressBar } from './ProgressBar';
@@ -81,7 +87,7 @@ import { ProgressBar } from './ProgressBar';
 export function Example() {
   return (
     <>
-      <ProgressBar direction="vertical" target="default" progressValue={50} />
+      <ProgressBar direction="vertical" target="default" label="Upload" progressValue={50} />
 
       <ProgressBar
         direction="horizontal"
@@ -102,4 +108,3 @@ export function Example() {
   );
 }
 ```
-

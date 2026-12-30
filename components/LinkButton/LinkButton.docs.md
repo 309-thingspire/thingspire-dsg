@@ -76,6 +76,12 @@
 - disabled일 때 키보드 포커스 진입 차단 (`tabIndex=-1`)
 - 아이콘 슬롯은 장식용 (`aria-hidden`)
 
+## 0.2.0에서 바뀐 점
+- `destructive`의 글자색과 마우스를 올렸을 때의 색을 진하게 했습니다.
+- `children`을 넘기지 않으면 글자를 그리지 않습니다.
+- `ref`를 받습니다.
+- 초점 테두리는 키보드로 이동했을 때만 나옵니다.
+
 ## Usage Examples
 ```tsx
 import { LinkButton } from '@309-thingspire/dsg';

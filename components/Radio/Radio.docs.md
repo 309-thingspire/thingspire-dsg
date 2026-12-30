@@ -4,7 +4,7 @@
 `Radio`는 Figma `Radio` 컴포넌트(`Size`, `Active`, `State`)를 기준으로 구현한 단일 선택 입력 컴포넌트입니다.
 
 Single Source of Truth:
-- `/Users/309agent/cursor/309-design-library/style-tokens.ts`
+- `style-tokens.ts`
 
 ## Token Usage
 
@@ -48,6 +48,10 @@ Single Source of Truth:
 - 네이티브 `<button>` + `role="radio"` 사용
 - `aria-checked`, `aria-label`, `disabled` 제공
 - 포커스 가능 상태에서 키보드 기본 동작(Enter/Space)을 지원
+
+## 0.2.0에서 바뀐 점
+- 초점 테두리는 키보드로 이동했을 때만 나옵니다.
+- `ref`를 받고, `ariaDescribedBy`로 설명 글을 연결할 수 있습니다.
 
 ## Usage Examples
 ```tsx

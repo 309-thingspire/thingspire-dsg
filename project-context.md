@@ -61,10 +61,10 @@
 
 ### What was built
 - Figma MCP `Navigation Bar`(`Type=01~08`) 구현:
-  - `/Users/309agent/cursor/309-design-library/components/NavigationBar/NavigationBar.tsx`
-  - `/Users/309agent/cursor/309-design-library/components/NavigationBar/NavigationBar.types.ts`
-  - `/Users/309agent/cursor/309-design-library/components/NavigationBar/NavigationBar.preview.tsx`
-  - `/Users/309agent/cursor/309-design-library/components/NavigationBar/NavigationBar.docs.md`
+  - `components/NavigationBar/NavigationBar.tsx`
+  - `components/NavigationBar/NavigationBar.types.ts`
+  - `components/NavigationBar/NavigationBar.preview.tsx`
+  - `components/NavigationBar/NavigationBar.docs.md`
 
 ### Decisions made
 - 스타일 값은 `style-tokens.ts`의 토큰만 사용.
@@ -78,7 +78,7 @@
 ### Tokens created
 - 신규 토큰 생성 없음.
 - Single Source of Truth 유지:
-  - `/Users/309agent/cursor/309-design-library/style-tokens.ts`
+  - `style-tokens.ts`
 
 ### Components created
 - `NavigationBar` (React + TypeScript)
@@ -98,12 +98,12 @@
 
 ### What was built
 - Figma MCP `Pagination` 기반 `Pagination` 컴포넌트 구현:
-  - `/Users/309agent/cursor/309-design-library/components/Pagination/Pagination.tsx`
-  - `/Users/309agent/cursor/309-design-library/components/Pagination/Pagination.types.ts`
-  - `/Users/309agent/cursor/309-design-library/components/Pagination/Pagination.preview.tsx`
-  - `/Users/309agent/cursor/309-design-library/components/Pagination/Pagination.docs.md`
+  - `components/Pagination/Pagination.tsx`
+  - `components/Pagination/Pagination.types.ts`
+  - `components/Pagination/Pagination.preview.tsx`
+  - `components/Pagination/Pagination.docs.md`
 - 아이콘 에셋 저장:
-  - `/Users/309agent/cursor/309-design-library/components/Pagination/assets/*.svg`
+  - `components/Pagination/assets/*.svg`
 
 ### Decisions made
 - 사용자 요청 컴포넌트 명칭(`Pagination`)을 파일/컴포넌트명에 그대로 반영.
@@ -118,7 +118,7 @@
 ### Tokens created
 - 신규 토큰 생성 없음.
 - Single Source of Truth 유지:
-  - `/Users/309agent/cursor/309-design-library/style-tokens.ts`
+  - `style-tokens.ts`
 
 ### Components created
 - `Pagination` (React + TypeScript)
@@ -137,16 +137,16 @@
 
 ### What was built
 - Figma MCP 기반 `ProgressBar`, `ProgressCircle` 컴포넌트 구현:
-  - `/Users/309agent/cursor/309-design-library/components/ProgressBar/ProgressBar.tsx`
-  - `/Users/309agent/cursor/309-design-library/components/ProgressBar/ProgressBar.types.ts`
-  - `/Users/309agent/cursor/309-design-library/components/ProgressBar/ProgressBar.preview.tsx`
-  - `/Users/309agent/cursor/309-design-library/components/ProgressBar/ProgressBar.docs.md`
-  - `/Users/309agent/cursor/309-design-library/components/ProgressCircle/ProgressCircle.tsx`
-  - `/Users/309agent/cursor/309-design-library/components/ProgressCircle/ProgressCircle.types.ts`
-  - `/Users/309agent/cursor/309-design-library/components/ProgressCircle/ProgressCircle.preview.tsx`
-  - `/Users/309agent/cursor/309-design-library/components/ProgressCircle/ProgressCircle.docs.md`
+  - `components/ProgressBar/ProgressBar.tsx`
+  - `components/ProgressBar/ProgressBar.types.ts`
+  - `components/ProgressBar/ProgressBar.preview.tsx`
+  - `components/ProgressBar/ProgressBar.docs.md`
+  - `components/ProgressCircle/ProgressCircle.tsx`
+  - `components/ProgressCircle/ProgressCircle.types.ts`
+  - `components/ProgressCircle/ProgressCircle.preview.tsx`
+  - `components/ProgressCircle/ProgressCircle.docs.md`
 - ProgressBar 아이콘 에셋 저장:
-  - `/Users/309agent/cursor/309-design-library/components/ProgressBar/assets/*.svg`
+  - `components/ProgressBar/assets/*.svg`
 
 ### Decisions made
 - ProgressBar top-level variant는 Figma 노드 기준으로 `Direction × Target`을 기본 축으로 구현.
@@ -159,7 +159,7 @@
 ### Tokens created
 - 신규 토큰 생성 없음.
 - Single Source of Truth 유지:
-  - `/Users/309agent/cursor/309-design-library/style-tokens.ts`
+  - `style-tokens.ts`
 
 ### Components created
 - `ProgressBar` (React + TypeScript)
@@ -179,10 +179,10 @@
 
 ### What was built
 - Figma MCP 기반 `QuantityStepper` 컴포넌트 구현:
-  - `/Users/309agent/cursor/309-design-library/components/QuantityStepper/QuantityStepper.tsx`
-  - `/Users/309agent/cursor/309-design-library/components/QuantityStepper/QuantityStepper.types.ts`
-  - `/Users/309agent/cursor/309-design-library/components/QuantityStepper/QuantityStepper.preview.tsx`
-  - `/Users/309agent/cursor/309-design-library/components/QuantityStepper/QuantityStepper.docs.md`
+  - `components/QuantityStepper/QuantityStepper.tsx`
+  - `components/QuantityStepper/QuantityStepper.types.ts`
+  - `components/QuantityStepper/QuantityStepper.preview.tsx`
+  - `components/QuantityStepper/QuantityStepper.docs.md`
 
 ### Decisions made
 - Figma variant 축:
@@ -197,7 +197,7 @@
 ### Tokens created
 - 신규 토큰 생성 없음.
 - Single Source of Truth 유지:
-  - `/Users/309agent/cursor/309-design-library/style-tokens.ts`
+  - `style-tokens.ts`
 
 ### Components created
 - `QuantityStepper` (React + TypeScript)
@@ -217,14 +217,14 @@
 
 ### What was built
 - Figma MCP 기반 `TableCell`, `TableHeader` 컴포넌트 구현:
-  - `/Users/309agent/cursor/309-design-library/components/TableCell/TableCell.tsx`
-  - `/Users/309agent/cursor/309-design-library/components/TableCell/TableCell.types.ts`
-  - `/Users/309agent/cursor/309-design-library/components/TableCell/TableCell.preview.tsx`
-  - `/Users/309agent/cursor/309-design-library/components/TableCell/TableCell.docs.md`
-  - `/Users/309agent/cursor/309-design-library/components/TableHeader/TableHeader.tsx`
-  - `/Users/309agent/cursor/309-design-library/components/TableHeader/TableHeader.types.ts`
-  - `/Users/309agent/cursor/309-design-library/components/TableHeader/TableHeader.preview.tsx`
-  - `/Users/309agent/cursor/309-design-library/components/TableHeader/TableHeader.docs.md`
+  - `components/TableCell/TableCell.tsx`
+  - `components/TableCell/TableCell.types.ts`
+  - `components/TableCell/TableCell.preview.tsx`
+  - `components/TableCell/TableCell.docs.md`
+  - `components/TableHeader/TableHeader.tsx`
+  - `components/TableHeader/TableHeader.types.ts`
+  - `components/TableHeader/TableHeader.preview.tsx`
+  - `components/TableHeader/TableHeader.docs.md`
 - 빌드 검증:
   - `esbuild`로 `TableCell/TableHeader` 본체 + preview 번들링 성공.
 
@@ -238,7 +238,7 @@
 ### Tokens created
 - 신규 토큰 생성 없음.
 - Single Source of Truth 유지:
-  - `/Users/309agent/cursor/309-design-library/style-tokens.ts`
+  - `style-tokens.ts`
 
 ### Components created
 - `TableCell` (React + TypeScript)

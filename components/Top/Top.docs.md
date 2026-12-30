@@ -13,3 +13,7 @@
 ## Behavior
 - 각 섹션은 boolean prop 으로 토글
 - 너비 280px (`spacing.primitive.256 + spacing.scale.24`)
+
+## 0.2.0에서 바뀐 점
+- 넘기지 않은 글자와 아이콘은 그리지 않습니다. 0.1.x에서는 Figma 견본 문구가 그대로 나왔습니다.
+- `user`, `captionText`, `buttonLabels`, `labelText`를 넘깁니다.

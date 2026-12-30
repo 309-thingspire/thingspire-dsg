@@ -50,3 +50,9 @@
 - 우선순위: `disabled > forceState > state > hovered > default`
 - `target=indented` + `showLine=true` 시 좌측 hairline guide 표시
 - iconOnly 는 280px 너비 무시, fit-content
+
+## 0.2.0에서 바뀐 점
+- 넘기지 않은 글자와 아이콘은 그리지 않습니다. 0.1.x에서는 Figma 견본 문구가 그대로 나왔습니다.
+- `onClick`이 있으면 Enter와 Space로도 눌립니다.
+- 뒤 아이콘을 눌러도 줄의 `onClick`은 실행되지 않습니다.
+- `tailIcon1AriaLabel`(기본 `Add`), `tailIcon2AriaLabel`(기본 `More`)로 뒤 아이콘의 이름을 정합니다.

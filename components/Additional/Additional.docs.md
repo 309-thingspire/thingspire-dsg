@@ -33,3 +33,8 @@ Sidebar 의 그룹 사이에 들어가는 4종 보조 sub-shape (divider / capti
 - `caption`: 12px regular caption text
 - `buttonStack`: secondary `Button` (sm) 두 개를 동등 너비로 배치
 - `label`: 좌측 라벨 + 우측 `TailIcon` (sm) 옵션
+
+## 0.2.0에서 바뀐 점
+- 넘기지 않은 글자와 아이콘은 그리지 않습니다. 0.1.x에서는 Figma 견본 문구가 그대로 나왔습니다.
+- `buttons`를 넘겨야 버튼이 나옵니다.
+- `tailIconAriaLabel`로 뒤 아이콘 버튼의 이름을 정합니다.

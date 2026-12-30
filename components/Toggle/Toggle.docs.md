@@ -5,7 +5,7 @@
 구현 기준은 Figma MCP 노드 `593:4174`이며, `Size(sm/md)`, `Active(True/False)`, `State(Default/Hover/Focus/Disabled)` variant를 그대로 반영합니다.
 
 Single Source of Truth:
-- `/Users/309agent/cursor/309-design-library/style-tokens.ts`
+- `style-tokens.ts`
 
 ## Token Usage
 아래 토큰만 사용합니다.
@@ -74,6 +74,10 @@ Single Source of Truth:
 - `role="switch"`, `aria-checked` 적용
 - `disabled`/`state=disabled` 시 클릭 차단 + `aria-disabled` 적용
 - `button` 기반이라 기본 키보드 조작(Enter/Space) 지원
+
+## 0.2.0에서 바뀐 점
+- 초점 테두리는 키보드로 이동했을 때만 나옵니다.
+- `ref`를 받습니다.
 
 ## Usage Examples
 ```tsx

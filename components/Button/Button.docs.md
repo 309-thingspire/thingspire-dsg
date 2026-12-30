@@ -4,7 +4,7 @@
 `Button` 컴포넌트는 Figma MCP 추출 토큰(`309-design-tokens.tokens.json`, `tokens/Theme/Light.json`)을 기반으로 구현된 액션 트리거 컴포넌트입니다.
 
 Single Source of Truth:
-- `/Users/309agent/cursor/309-design-library/style-tokens.ts`
+- `style-tokens.ts`
 
 ## Token Usage
 아래 토큰만 사용합니다.
@@ -157,6 +157,10 @@ Figma 기준: carbonscope-Library `Button` 컴포넌트 세트(`977:47549`).
 - `disabled` 속성으로 비활성 상태 전달
 - 키보드 포커스 지원(`onFocus`, `onBlur` + focus visual)
 - 장식 아이콘은 `aria-hidden="true"`
+
+## 0.2.0에서 바뀐 점
+- `destructive` 배경색을 흰 글자와 대비 4.5:1이 넘도록 진하게 했습니다.
+- 초점 테두리는 키보드로 이동했을 때만 나옵니다.
 
 ## Usage Examples
 ```tsx

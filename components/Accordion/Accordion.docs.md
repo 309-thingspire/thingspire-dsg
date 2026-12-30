@@ -4,7 +4,7 @@
 `Accordion`는 Figma MCP에서 추출된 Variant(`State`, `Expanded`, `Size`)를 기반으로 구현된 접기/펼치기 컴포넌트입니다.
 
 Single Source of Truth:
-- `/Users/309agent/cursor/309-design-library/style-tokens.ts`
+- `style-tokens.ts`
 
 ## Token Usage
 아래 토큰만 사용합니다.
@@ -89,6 +89,9 @@ Single Source of Truth:
 - `disabled` 상태에서 키보드/포인터 토글 차단
 - 장식 아이콘은 `aria-hidden="true"`
 
+## 0.2.0에서 바뀐 점
+- 아이콘 색이 다크 테마를 따릅니다. 0.1.x에서는 어두운 바탕에 어두운 아이콘이 그려졌습니다.
+
 ## Usage Examples
 ```tsx
 import { Accordion } from './Accordion';
@@ -114,4 +117,3 @@ export function Example() {
   );
 }
 ```
-
